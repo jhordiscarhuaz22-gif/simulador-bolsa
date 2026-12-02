@@ -176,6 +176,27 @@ select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radi
 .srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:10px;color:var(--soft)}
 .srch input{border:0;background:none;padding:0;min-height:48px;outline:none}
 .srch:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 25%,transparent)}
+.actions .act{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--ink);width:100%;font-size:16px}
+.actions .act.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.actions button.act{padding:0 10px}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+.ranges.dark button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#dff5e8}
+.ranges.dark button[aria-pressed=true]{background:#eefaf3;color:#073b24;border-color:#eefaf3}
+.stat small{display:block}
+.donutwrap{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center}
+.donut{width:140px;height:140px}
+.legend.col{flex-direction:column;gap:6px;font-size:14px}
+.legend.col span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6em;gap:10px;font-size:14px;padding:3px 0;align-items:center}
+.trow span:first-child{display:flex;align-items:center;gap:8px}.trow i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.trow span:nth-child(2),.trow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wbar{display:block;height:6px;border-radius:3px;background:var(--hi);overflow:hidden;margin:6px 0 2px}.wbar i{display:block;height:100%;border-radius:3px}
+.item.hold{align-items:start}
+.money{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
+.money span{font:700 22px "Space Grotesk",sans-serif;color:var(--soft)}
+.money input{border:0;padding:0;background:none;font:700 24px "Space Grotesk",sans-serif;outline:none}
+.money:focus-within{border-color:var(--pink)}
+@media(max-width:360px){.donutwrap{grid-template-columns:1fr;justify-items:center}}
 .mixbar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 8px}
 @media(min-width:700px){main .col{padding-top:8px}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
@@ -256,7 +277,7 @@ const LECC=CURSOS.flatMap(c=>c.lecciones.map(l=>({...l,curso:c})));
 
 const cfg=window.APP_CONFIG||{};
 let sb=null;
-let user=null,cuenta=null,pos=[],ops=[],prog=new Set(),mkt=null;
+let user=null,cuenta=null,pos=[],ops=[],movs=[],prog=new Set(),mkt=null,crange=9999;
 let range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',mq='',mres=null;
 const quizState={};
 const RIESGO=[
@@ -333,12 +354,13 @@ async function loadAccount(){
  const c=await sb.rpc('crear_cuenta',{p_nombre:nombre});
  if(c.error)throw c.error;
  cuenta=c.data;
- const [p,o,g]=await Promise.all([
+ const [p,o,g,mv]=await Promise.all([
   sb.from('posiciones').select('*'),
   sb.from('operaciones').select('*').order('fecha',{ascending:false}).limit(1000),
-  sb.from('progreso').select('leccion')]);
+  sb.from('progreso').select('leccion'),
+  sb.from('movimientos').select('*').order('fecha',{ascending:false}).limit(500)]);
  if(p.error)throw p.error;if(o.error)throw o.error;
- pos=p.data||[];ops=o.data||[];prog=new Set((g.data||[]).map(x=>x.leccion));
+ pos=p.data||[];ops=o.data||[];prog=new Set((g.data||[]).map(x=>x.leccion));movs=(mv&&mv.data)||[];
 }
 const held=()=>pos.filter(p=>stock(p.tk)&&stock(p.tk).price);
 const valor=()=>+cuenta.efectivo+held().reduce((a,p)=>a+p.cantidad*pSol(stock(p.tk)),0);
@@ -348,8 +370,9 @@ const comisiones=()=>ops.reduce((a,o)=>a+(+o.comision||0),0);
 
 function serieCartera(){
  const d0=limaDay(cuenta.creado),today=limaDay(Date.now());
- const asc=[...ops].sort((a,b)=>a.fecha<b.fecha?-1:1);
- const tks=[...new Set(asc.map(o=>o.tk))];
+ const asc=[...ops,...movs.map(m=>({...m,_mov:true}))].sort((a,b)=>a.fecha<b.fecha?-1:1);
+ const net=movs.reduce((a,m)=>a+(m.tipo==='deposito'?+m.monto:-m.monto),0);
+ const tks=[...new Set(ops.map(o=>o.tk))];
  const need=tks.filter(t=>!(stock(t)&&stock(t).pts));
  if(need.some(t=>!histTried.has(t))||(!mkt.fx.pts&&!histTried.has('SHY'))){ensureHist(need);return null}
  if(!mkt.fx.pts||tks.some(t=>!(stock(t)&&stock(t).pts)))return {vals:[+cuenta.capital,valor()],labs:[d0,today]};
@@ -357,8 +380,8 @@ function serieCartera(){
  const maps={};for(const t of tks)maps[t]=ff(stock(t).pts);
  const fxm=ff(mkt.fx.pts),last={},lastFx={v:mkt.fx.pts[0][1]};
  const dates=[...new Set([...mkt.fx.pts.map(p=>p[0]),...tks.flatMap(t=>stock(t).pts.map(p=>p[0]))])].sort();
- let cash=+cuenta.capital;const hq={};let k=0;const vals=[],labs=[];
- const apply=o=>{const q=+o.cantidad;if(o.tipo==='compra'){cash-=+o.monto+ +o.comision;hq[o.tk]=(hq[o.tk]||0)+q}else{cash+=+o.monto-+o.comision;hq[o.tk]=(hq[o.tk]||0)-q}};
+ let cash=+cuenta.capital-net;const hq={};let k=0;const vals=[],labs=[];
+ const apply=o=>{if(o._mov){cash+=o.tipo==='deposito'?+o.monto:-o.monto;return}const q=+o.cantidad;if(o.tipo==='compra'){cash-=+o.monto+ +o.comision;hq[o.tk]=(hq[o.tk]||0)+q}else{cash+=+o.monto-+o.comision;hq[o.tk]=(hq[o.tk]||0)-q}};
  for(const d of dates){
   for(const t of tks)if(maps[t].has(d))last[t]=maps[t].get(d);
   if(fxm.has(d))lastFx.v=fxm.get(d);
@@ -369,7 +392,7 @@ function serieCartera(){
  }
  if(labs[labs.length-1]===today){vals.pop();labs.pop()}
  vals.push(valor());labs.push(today);
- if(vals.length<2){vals.unshift(+cuenta.capital);labs.unshift(d0)}
+ if(vals.length<2){vals.unshift(+cuenta.capital-net);labs.unshift(d0)}
  return {vals,labs};
 }
 
@@ -402,6 +425,18 @@ const logo=tk=>`<span class="logo" style="background:${col(tk)}">${esc(tk.slice(
 const stockRow=s=>{const c=chg(s);return `<a class="item" href="#accion/${esc(s.tk)}">${logo(s.tk)}<span><span class="t">${esc(s.nm)}</span><span class="s">${esc(s.tk)} · ${esc(s.sec)}</span></span><span class="r">${money(s.price,s.cur)}<small class="${cls(c)}">${pct(c)}</small></span></a>`};
 const posRow=p=>{const s=stock(p.tk),v=p.cantidad*pSol(s),g=v-p.costo;return `<a class="item" href="#accion/${esc(p.tk)}">${logo(p.tk)}<span><span class="t">${esc(s.nm)}</span><span class="s">${p.cantidad} ${unidad(p.tk,p.cantidad)} · costo ${sol(p.costo/p.cantidad)}</span></span><span class="r">${sol(v)}<small class="${cls(g)}">${sgn(g)} (${pct(g/p.costo)})</small></span></a>`};
 const opRow=o=>{const s=stock(o.tk),buy=o.tipo==='compra';return `<div class="item">${logo(o.tk)}<span><span class="t">${buy?'Compra':'Venta'} de ${o.cantidad} ${esc(o.tk)}</span><span class="s">${money(+o.precio,o.moneda)} c/u · ${dTime.format(new Date(o.fecha))}${o.moneda==='USD'?' · TC '+fx3.format(+o.tc):''}</span></span><span class="r">${buy?'−':'+'}${sol(buy?+o.monto+ +o.comision:+o.monto-+o.comision)}${o.resultado!=null?`<small class="${cls(+o.resultado)}">${+o.resultado>=0?'Ganaste':'Perdiste'} ${sol(Math.abs(+o.resultado))}</small>`:`<small class="soft">Comisión ${sol(+o.comision)}</small>`}</span></div>`};
+const movRow=m=>{const dep=m.tipo==='deposito';return `<div class="item"><span class="logo" style="background:${dep?'var(--up)':'#5b6b7a'}">${dep?'+':'−'}</span><span><span class="t">${dep?'Agregaste dinero':'Retiraste dinero'}</span><span class="s">${dTime.format(new Date(m.fecha))} · dinero ficticio</span></span><span class="r ${dep?'up':''}">${dep?'+':'−'}${sol(+m.monto)}</span></div>`};
+function donutSVG(parts,total){
+ const R=54,C=2*Math.PI*R;let off=0;
+ const segs=parts.map(x=>{const f=x.val/total,len=Math.max(0,f*C-(parts.length>1?2:0));const s=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;off+=f*C;return s}).join('');
+ return `<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="Reparto de tu dinero"><circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hi)" stroke-width="22"/>${segs}<text x="70" y="66" text-anchor="middle" font-size="11" fill="var(--soft)">Total</text><text x="70" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${total>=1e5?'S/ '+Math.round(total/1000)+' mil':'S/ '+Math.round(total).toLocaleString('es-PE')}</text></svg>`;
+}
+function perfilNota(cashPct){
+ const pf=cuenta.riesgo_perfil;if(!pf)return `<p class="soft small" style="margin:10px 0 0"><a href="#riesgo" style="color:var(--pink);font-weight:700">Haz el test de riesgo</a> para comparar tu cartera con tu perfil.</p>`;
+ const meta={Conservador:60,Moderado:30,Arriesgado:10}[pf],now=Math.round(cashPct*100);
+ const ok=Math.abs(now-meta)<=15;
+ return `<p class="small" style="margin:10px 0 0">Tu perfil <b>${esc(pf)}</b> sugiere tener cerca de ${meta} % en efectivo; hoy tienes ${now} %. ${ok?'Vas en línea con tu perfil.':now>meta?'Podrías invertir una parte más.':'Estás asumiendo más riesgo que tu perfil.'}</p>`;
+}
 const statusLine=()=>`<div class="status"><span class="dot ${marketOpen()?'on':''}"></span>${marketOpen()?'Mercado abierto':'Mercado cerrado · se usa el último precio'} · act. ${dTime.format(new Date(mkt.updated))}</div>`;
 const unidad=(tk,n)=>{const s=stock(tk);return (s&&(s.cat==='bonos'||s.cat==='etf'||/ETF/.test(s.sec||'')))?(n===1?'participación':'participaciones'):(n===1?'acción':'acciones')};
 const nextLesson=()=>LECC.find(l=>!prog.has(l.id));
@@ -442,7 +477,7 @@ const screens={
    <div class="row"><span class="${cls(pl)}">${sgn(pl)} (${pct(pl/cuenta.capital)}) en total</span><span class="${cls(d)}">${sgn(d)} hoy</span></div>
    <div class="fig"><svg data-chart="cartera" role="img" aria-label="Evolución del valor de tu cuenta"></svg></div>
   </section>
-  <div class="actions"><a class="main" href="#mercado">Invertir</a><a href="#cartera">Ver mi cartera</a></div>
+  <div class="actions"><a class="main" href="#mercado">Invertir</a><button type="button" class="act" data-fondos="deposito">+ Agregar dinero</button></div>
   ${!cuenta.riesgo_perfil?`<a class="card course" href="#riesgo" style="text-decoration:none;color:inherit"><span class="logo" style="background:#d97706;width:52px;height:52px">?</span><span><span class="soft small">2 minutos</span><h3>Descubre tu perfil de inversionista</h3><span class="soft small">Responde 8 preguntas y conoce cuánto riesgo toleras</span></span></a>`:''}
   ${nl?`<a class="card course" href="#leccion/${nl.id}" style="text-decoration:none;color:inherit"><span class="logo" style="background:${nl.curso.color};width:52px;height:52px">${esc(String(prog.size+1))}</span><span><span class="soft small">Sigue aprendiendo · ${nl.min} min</span><h3>${esc(nl.titulo)}</h3><span class="soft small">${esc(nl.curso.titulo)}</span></span></a>`:''}
   <div class="sec"><h2 style="margin:0">Tus inversiones</h2><a href="#cartera">Ver todo</a></div>
@@ -499,30 +534,61 @@ const screens={
   after(){const sv=document.querySelector('[data-chart=accion]');sv._data={vals,labs,avg:p?p.costo/p.cantidad/rate(s):null}}};
  },
  cartera(){
-  const v=valor(),inv=held().reduce((a,p)=>a+p.cantidad*pSol(stock(p.tk)),0),costo=held().reduce((a,p)=>a+ +p.costo,0);
-  const parts=held().map(p=>({tk:p.tk,v:p.cantidad*pSol(stock(p.tk))})).sort((a,b)=>b.v-a.v);
-  const list=ops.filter(o=>filt==='todas'||o.tipo===filt);
-  const byDay={};for(const o of list)(byDay[limaDay(o.fecha)]=byDay[limaDay(o.fecha)]||[]).push(o);
-  return {title:'Cartera',html:`
-  <div class="seg" role="group" aria-label="Vista"><button type="button" data-tabc="posiciones" aria-pressed="${tabCartera==='posiciones'}">Mis acciones</button><button type="button" data-tabc="historial" aria-pressed="${tabCartera==='historial'}">Historial</button></div>
-  ${tabCartera==='posiciones'?`
-  <div class="stats" style="margin-top:10px">
-   <div class="stat"><small>Valor total</small><b>${sol(v)}</b></div>
-   <div class="stat"><small>Efectivo</small><b>${sol(+cuenta.efectivo)}</b></div>
-   <div class="stat"><small>Invertido hoy</small><b>${sol(inv)}</b></div>
-   <div class="stat"><small>Ganancia no realizada</small><b class="${cls(inv-costo)}">${sgn(inv-costo)}</b></div>
-  </div>
-  ${parts.length?`<div class="card"><h3>Cómo está repartido tu dinero</h3>
-   <div class="bar">${parts.map(p=>`<i style="width:${(p.v/v*100).toFixed(2)}%;background:${col(p.tk)}"></i>`).join('')}<i style="width:${(+cuenta.efectivo/v*100).toFixed(2)}%;background:var(--line)"></i></div>
-   <div class="legend">${parts.map(p=>`<span><i style="background:${col(p.tk)}"></i>${esc(p.tk)} ${fmt.format(p.v/v*100)}%</span>`).join('')}<span><i style="background:var(--line)"></i>Efectivo ${fmt.format(+cuenta.efectivo/v*100)}%</span></div>
-   ${parts.length===1?'<p class="soft small" style="margin:10px 0 0">Todo tu dinero invertido está en una sola empresa. Diversificar reduce el riesgo.</p>':''}</div>
-   <div class="list">${held().map(posRow).join('')}</div>`:`<div class="card empty">Aún no tienes acciones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Ir al mercado</a></div>`}`:`
-  <div class="stats" style="margin-top:10px">
-   <div class="stat"><small>Ganancia realizada</small><b class="${cls(realizado())}">${sgn(realizado())}</b></div>
-   <div class="stat"><small>Comisiones pagadas</small><b>${sol(comisiones())}</b></div>
-  </div>
-  <div class="chips" role="group" aria-label="Filtrar">${[['todas','Todas'],['compra','Compras'],['venta','Ventas']].map(([k,l])=>`<button type="button" data-filt="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')}</div>
-  ${list.length?Object.entries(byDay).map(([d,a])=>`<div class="day">${esc(dDay.format(D(d)))}</div><div class="list">${a.map(opRow).join('')}</div>`).join(''):'<div class="card empty">Todavía no hay operaciones.</div>'}`}`};
+  const v=valor(),hp=held(),inv=hp.reduce((a,p)=>a+p.cantidad*pSol(stock(p.tk)),0),costo=hp.reduce((a,p)=>a+ +p.costo,0);
+  const nr=inv-costo,re=realizado(),tot=v-cuenta.capital,cash=+cuenta.efectivo;
+  const parts=hp.map(p=>{const s=stock(p.tk),val=p.cantidad*pSol(s);return {tk:p.tk,nm:s.nm,cat:s.cat,val,g:val-p.costo,gp:(val-p.costo)/p.costo,q:p.cantidad,costo:+p.costo}}).sort((a,b)=>b.val-a.val);
+  const TIPOS={lima:['Acciones de Lima','#12a150'],eeuu:['Acciones de EE. UU.','#2f6fb5'],etf:['ETF','#7a4bc2'],bonos:['Bonos','#d97706'],otros:['Otras','#5b6b7a']};
+  const byT={};for(const x of parts){const k=TIPOS[x.cat]?x.cat:'otros';byT[k]=(byT[k]||0)+x.val}
+  const tseg=[...Object.entries(byT).map(([k,val])=>({l:TIPOS[k][0],c:TIPOS[k][1],val})),{l:'Efectivo',c:'#b9cfc2',val:cash}].filter(x=>x.val>0);
+  const best=parts.length?[...parts].sort((a,b)=>b.gp-a.gp)[0]:null,worst=parts.length>1?[...parts].sort((a,b)=>a.gp-b.gp)[0]:null;
+  const segBtn=(k,l)=>`<button type="button" data-tabc="${k}" aria-pressed="${tabCartera===k}">${l}</button>`;
+  let body='';
+  if(tabCartera==='posiciones'){
+   const donut=[...parts.map(x=>({l:x.tk,c:col(x.tk),val:x.val})),{l:'Efectivo',c:'#b9cfc2',val:cash}].filter(x=>x.val>0);
+   body=`
+   <section class="hero" aria-label="Resumen">
+    <small>Valor total</small><div class="big">${sol(v)}</div>
+    <div class="row"><span class="${cls(tot)}">${sgn(tot)} (${pct(tot/cuenta.capital)}) desde que empezaste</span></div>
+    <div class="fig"><svg data-chart="cartera" role="img" aria-label="Evolución del valor de tu cuenta"></svg></div>
+    <div class="ranges dark" role="group" aria-label="Periodo">${[[7,'1S'],[30,'1M'],[90,'3M'],[9999,'Todo']].map(([r,l])=>`<button type="button" data-crange="${r}" aria-pressed="${r===crange}">${l}</button>`).join('')}</div>
+   </section>
+   <div class="actions"><button type="button" class="act main" data-fondos="deposito">+ Agregar dinero</button><button type="button" class="act" data-fondos="retiro">Retirar</button></div>
+   <div class="stats">
+    <div class="stat"><small>Efectivo disponible</small><b>${sol(cash)}</b></div>
+    <div class="stat"><small>Invertido hoy</small><b>${sol(inv)}</b></div>
+    <div class="stat"><small>Ganancia no realizada</small><b class="${cls(nr)}">${sgn(nr)}</b><small class="${cls(nr)}">${costo?pct(nr/costo):'—'}</small></div>
+    <div class="stat"><small>Ganancia realizada</small><b class="${cls(re)}">${sgn(re)}</b><small class="soft">por ventas</small></div>
+   </div>
+   <div class="card"><h2>¿Dónde está tu dinero?</h2>
+    <div class="donutwrap">${donutSVG(donut,v)}<div class="legend col">${donut.map(x=>`<span><i style="background:${x.c}"></i><b>${esc(x.l)}</b>&nbsp;${fmt.format(x.val/v*100)}%</span>`).join('')}</div></div>
+    <h3 style="margin-top:14px">Por tipo de inversión</h3>
+    <div class="bar" style="height:16px">${tseg.map(x=>`<i style="width:${(x.val/v*100).toFixed(2)}%;background:${x.c}"></i>`).join('')}</div>
+    ${tseg.map(x=>`<div class="trow"><span><i style="background:${x.c}"></i>${esc(x.l)}</span><span>${sol(x.val)}</span><b>${fmt.format(x.val/v*100)}%</b></div>`).join('')}
+    ${perfilNota(cash/v)}
+    ${parts.length===1?'<p class="soft small" style="margin:10px 0 0">Todo lo que invertiste está en una sola empresa. Diversificar reduce el riesgo.</p>':''}
+   </div>
+   ${best?`<div class="stats">
+    <div class="stat"><small>Mejor inversión</small><b style="font-size:18px">${esc(best.tk)}</b><small class="${cls(best.g)}">${pct(best.gp)} · ${sgn(best.g)}</small></div>
+    ${worst?`<div class="stat"><small>Peor inversión</small><b style="font-size:18px">${esc(worst.tk)}</b><small class="${cls(worst.g)}">${pct(worst.gp)} · ${sgn(worst.g)}</small></div>`:'<div class="stat"><small>Inversiones</small><b style="font-size:18px">1</b><small class="soft">compra otra para comparar</small></div>'}
+   </div>`:''}
+   ${parts.length?'':`<div class="card empty">Aún no tienes inversiones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Ir al mercado</a></div>`}`;
+  }else if(tabCartera==='activos'){
+   body=parts.length?`<div class="list">${parts.map(x=>`<a class="item hold" href="#accion/${esc(x.tk)}">${logo(x.tk)}<span><span class="t">${esc(x.nm)}</span><span class="s">${x.q} ${unidad(x.tk,x.q)} · costo ${sol(x.costo/x.q)} c/u</span><span class="wbar"><i style="width:${(x.val/v*100).toFixed(1)}%;background:${col(x.tk)}"></i></span><span class="s">${fmt.format(x.val/v*100)}% de tu cartera</span></span><span class="r">${sol(x.val)}<small class="${cls(x.g)}">${sgn(x.g)}</small><small class="${cls(x.g)}">${pct(x.gp)}</small></span></a>`).join('')}</div>
+    <div class="card"><div class="kv"><span>Costo total de tus inversiones</span><span>${sol(costo)}</span><span>Valor hoy</span><span>${sol(inv)}</span><span>Diferencia</span><span class="${cls(nr)}">${sgn(nr)}</span></div></div>`
+    :`<div class="card empty">Aún no tienes inversiones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Ir al mercado</a></div>`;
+  }else{
+   const evs=[...ops.map(o=>({...o,_k:'op'})),...movs.map(m=>({...m,_k:'mov'}))].filter(e=>filt==='todas'||(filt==='fondos'?e._k==='mov':e.tipo===filt)).sort((a,b)=>a.fecha<b.fecha?1:-1);
+   const byDay={};for(const e of evs)(byDay[limaDay(e.fecha)]=byDay[limaDay(e.fecha)]||[]).push(e);
+   body=`<div class="stats">
+    <div class="stat"><small>Ganancia realizada</small><b class="${cls(re)}">${sgn(re)}</b></div>
+    <div class="stat"><small>Comisiones pagadas</small><b>${sol(comisiones())}</b></div></div>
+   <div class="chips" role="group" aria-label="Filtrar">${[['todas','Todo'],['compra','Compras'],['venta','Ventas'],['fondos','Depósitos y retiros']].map(([k,l])=>`<button type="button" data-filt="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')}</div>
+   ${evs.length?Object.entries(byDay).map(([d,a])=>`<div class="day">${esc(dDay.format(D(d)))}</div><div class="list">${a.map(e=>e._k==='op'?opRow(e):movRow(e)).join('')}</div>`).join(''):'<div class="card empty">Todavía no hay movimientos.</div>'}`;
+  }
+  return {title:'Cartera',html:`<div class="seg seg3" role="group" aria-label="Vista">${segBtn('posiciones','Resumen')}${segBtn('activos','Activos')}${segBtn('historial','Historial')}</div><div style="height:10px"></div>${body}`,
+   after(){const sv=document.querySelector('[data-chart=cartera]');if(!sv)return;const r=serieCartera();if(!r)return;let {vals,labs}=r;
+    if(crange<9999){const cut=limaDay(Date.now()-crange*864e5);let i=labs.findIndex(d=>d>=cut);if(i>0&&labs.length-i>=2){vals=vals.slice(i);labs=labs.slice(i)}}
+    sv._data={vals,labs,dark:true}}};
  },
  aprende(){
   const total=LECC.length,done=LECC.filter(l=>prog.has(l.id)).length;
@@ -627,7 +693,7 @@ const screens={
    <div class="card"><h3>¿Puedo ver mi contraseña actual?</h3><p class="small" style="margin:6px 0 0">No. Por seguridad, tu contraseña se guarda cifrada y nadie puede verla, ni siquiera el administrador de la app. Así funcionan también los bancos y los brókers reales. Si la olvidaste, usa "Olvidé mi contraseña" al iniciar sesión o cámbiala aquí. Toca el ojo 👁 para ver lo que escribes.</p></div>`};
  },
  reiniciar(){
-  return {title:'Empezar de nuevo',back:true,html:`<div class="card"><p>Borra tus acciones y tu historial y empieza con el capital que elijas. Tu avance en Aprende, tus datos y tu perfil de riesgo se mantienen.</p>
+  return {title:'Empezar de nuevo',back:true,html:`<div class="card"><p>Si solo quieres más dinero, usa <b>Agregar dinero</b> en Cartera. Reiniciar borra tus acciones, tu historial y tus depósitos, y empiezas con el capital que elijas. Tu avance en Aprende, tus datos y tu perfil de riesgo se mantienen.</p>
    <label for="pCap">Capital inicial (S/)</label><input id="pCap" type="number" inputmode="numeric" min="100" step="100" value="${+cuenta.capital}">
    <div class="err" id="pErr"></div><button type="button" id="pReset" style="width:100%">Reiniciar mi cuenta</button></div>`};
  }
@@ -655,51 +721,91 @@ let order=null;
 function openSheet(tipo){
  const s=stock(curTk());if(!s)return;
  const p=pos.find(x=>x.tk===s.tk);
- order={tipo,tk:s.tk,q:tipo==='venta'&&p?p.cantidad:Math.max(1,Math.floor(1000/pSol(s)))};
+ order={kind:'orden',tipo,tk:s.tk,mode:'cant',q:tipo==='venta'&&p?p.cantidad:Math.max(1,Math.floor(1000/pSol(s))),amt:tipo==='compra'?100:''};
  drawSheet();
 }
 const curTk=()=>{const h=location.hash.slice(1).split('/');return h[0]==='accion'?decodeURIComponent(h[1]):null};
+const maxBuy=s=>Math.max(0,Math.floor(Math.min((+cuenta.efectivo-5)/pSol(s),+cuenta.efectivo/(pSol(s)*1.005))));
+const qtyFromAmt=(s,amt,buy)=>{const ps=pSol(s);if(!(amt>0))return 0;if(buy){let q=Math.floor(amt/ps);while(q>0&&q*ps+fee(q*ps)>amt)q--;return q}return Math.floor(amt/ps)};
+function orderQty(){const s=stock(order.tk);return order.mode==='cant'?Math.max(0,Math.floor(order.q||0)):qtyFromAmt(s,+order.amt,order.tipo==='compra')}
 function drawSheet(msg){
- const s=stock(order.tk),buy=order.tipo==='compra',p=pos.find(x=>x.tk===s.tk);
- const q=Math.max(0,Math.floor(order.q||0)),m=q*pSol(s),f=q?fee(m):0;
+ const s=stock(order.tk),buy=order.tipo==='compra',p=pos.find(x=>x.tk===s.tk),u=unidad(s.tk,2);
  $('sheetRoot').innerHTML=`<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="${buy?'Comprar':'Vender'} ${esc(s.tk)}">
   <div class="grab"></div>
   <h2>${buy?'Comprar':'Vender'} ${esc(s.nm)}</h2>
-  <div class="soft small">${buy?`Efectivo disponible: ${sol(+cuenta.efectivo)}`:`Tienes ${p?p.cantidad:0} ${unidad(s.tk,2)}`}</div>
-  <label for="oq">Cantidad de ${unidad(s.tk,2)}</label>
-  <div class="stepper"><button type="button" id="om" aria-label="Menos">−</button><input id="oq" type="number" inputmode="numeric" min="1" step="1" value="${q}"><button type="button" id="op" aria-label="Más">+</button><button type="button" id="ox">Máx</button></div>
-  <div class="lines">
-   <div><span>Precio por acción</span><span>${money(s.price,s.cur)}</span></div>
-   ${s.cur==='USD'?`<div><span>Tipo de cambio</span><span>S/ ${fx3.format(mkt.fx.now)}</span></div>`:''}
-   <div><span>Monto</span><span>${sol(m)}</span></div>
-   <div><span>Comisión (0,5 %, mín. S/ 5)</span><span>${sol(f)}</span></div>
-   <div class="tot"><span>${buy?'Total a pagar':'Recibirás'}</span><span>${sol(buy?m+f:Math.max(0,m-f))}</span></div>
-  </div>
+  <div class="soft small">${buy?`Efectivo disponible: ${sol(+cuenta.efectivo)}`:`Tienes ${p?p.cantidad:0} ${u}`} · ${money(s.price,s.cur)} c/u</div>
+  <div class="seg" role="group" aria-label="Forma de ingresar la orden" style="margin-top:12px"><button type="button" id="mCant" aria-pressed="${order.mode==='cant'}">Por cantidad</button><button type="button" id="mAmt" aria-pressed="${order.mode==='monto'}">Por monto en soles</button></div>
+  ${order.mode==='cant'?`<label for="oq">Cantidad de ${u}</label>
+  <div class="stepper"><button type="button" id="om" aria-label="Menos">−</button><input id="oq" type="number" inputmode="numeric" min="1" step="1" value="${Math.max(0,Math.floor(order.q||0))}"><button type="button" id="op" aria-label="Más">+</button><button type="button" id="ox">Máx</button></div>`
+  :`<label for="oa">¿Cuántos soles quieres ${buy?'invertir':'recibir aprox.'}?</label>
+  <div class="money"><span>S/</span><input id="oa" type="number" inputmode="decimal" min="1" step="any" value="${esc(order.amt)}" placeholder="100"></div>
+  <div class="chips" style="margin-top:8px">${[50,100,500,1000].map(v=>`<button type="button" data-amt="${v}">S/ ${v}</button>`).join('')}<button type="button" data-amt="max">Máx</button></div>`}
+  <div class="lines" id="olines"></div>
   ${!marketOpen()?'<p class="soft small">El mercado está cerrado: la orden se ejecuta al último precio disponible.</p>':''}
   <div class="err" id="oe" role="alert">${esc(msg||'')}</div>
   <button type="button" class="pri" id="oc" style="background:${buy?'var(--up)':'var(--dn)'};border-color:${buy?'var(--up)':'var(--dn)'}">Confirmar ${buy?'compra':'venta'}</button>
   <button type="button" class="ghost" id="ok0" style="width:100%;margin-top:6px;color:var(--soft)">Cancelar</button>
  </div></div>`;
- const inp=$('oq');
- inp.addEventListener('input',()=>{order.q=+inp.value;const pos2=inp.selectionStart;drawSheet();const n=$('oq');n.focus();try{n.setSelectionRange(pos2,pos2)}catch(e){}});
- $('om').onclick=()=>{order.q=Math.max(1,q-1);drawSheet()};
- $('op').onclick=()=>{order.q=q+1;drawSheet()};
- $('ox').onclick=()=>{order.q=buy?Math.max(0,Math.floor(Math.min((+cuenta.efectivo-5)/pSol(s),+cuenta.efectivo/(pSol(s)*1.005)))):(p?p.cantidad:0);drawSheet()};
+ const upd=()=>{
+  const q=orderQty(),m=q*pSol(s),f=q?fee(m):0;
+  $('olines').innerHTML=`${order.mode==='monto'?`<div><span>${u[0].toUpperCase()+u.slice(1)} que ${buy?'compras':'vendes'}</span><span>${q}</span></div>`:''}
+   ${s.cur==='USD'?`<div><span>Tipo de cambio</span><span>S/ ${fx3.format(mkt.fx.now)}</span></div>`:''}
+   <div><span>Monto</span><span>${sol(m)}</span></div>
+   <div><span>Comisión (0,5 %, mín. S/ 5)</span><span>${sol(f)}</span></div>
+   <div class="tot"><span>${buy?'Total a pagar':'Recibirás'}</span><span>${sol(buy?m+f:Math.max(0,m-f))}</span></div>
+   ${order.mode==='monto'&&+order.amt>0&&q===0?`<div class="err" style="margin:0">Con ese monto no alcanza para ${unidad(s.tk,1)==='acción'?'una acción':'una participación'} (cuesta ${sol(pSol(s))} más comisión).</div>`:''}`;
+ };
+ upd();
+ $('mCant').onclick=()=>{order.mode='cant';drawSheet()};
+ $('mAmt').onclick=()=>{order.mode='monto';drawSheet()};
+ if(order.mode==='cant'){
+  const inp=$('oq');inp.addEventListener('input',()=>{order.q=+inp.value;upd()});
+  $('om').onclick=()=>{order.q=Math.max(1,orderQty()-1);inp.value=order.q;upd()};
+  $('op').onclick=()=>{order.q=orderQty()+1;inp.value=order.q;upd()};
+  $('ox').onclick=()=>{order.q=buy?maxBuy(s):(p?p.cantidad:0);inp.value=order.q;upd()};
+ }else{
+  const inp=$('oa');inp.addEventListener('input',()=>{order.amt=inp.value;upd()});
+  for(const b of document.querySelectorAll('[data-amt]'))b.onclick=()=>{const v=b.dataset.amt;order.amt=v==='max'?(buy?Math.floor(+cuenta.efectivo*100)/100:Math.floor((p?p.cantidad:0)*pSol(s)*100)/100):+v;inp.value=order.amt;upd()};
+ }
  $('ok0').onclick=closeSheet;
  $('veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
- $('oc').onclick=()=>submitOrder(q);
+ $('oc').onclick=()=>submitOrder(orderQty());
 }
 function closeSheet(){$('sheetRoot').innerHTML='';order=null}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&order)closeSheet()});
 async function submitOrder(q){
  const s=stock(order.tk);
- if(q<1)return drawSheet('Escribe una cantidad de al menos 1 acción.');
+ if(q<1)return drawSheet(order.mode==='monto'?'Aumenta el monto: no alcanza para una unidad.':'Escribe una cantidad de al menos 1.');
  $('oc').disabled=true;$('oc').textContent='Enviando…';
  const {data,error}=await sb.rpc('operar',{p_tipo:order.tipo,p_tk:s.tk,p_cantidad:q,p_precio:s.price,p_moneda:s.cur,p_tc:mkt.fx.now});
- if(error)return drawSheet(error.message.replace(/^.*?:\s*(?=Saldo|Solo)/,''));
+ if(error)return drawSheet(error.message);
  const tipo=order.tipo;closeSheet();
  await loadAccount();render();
  toast(tipo==='compra'?`Compraste ${q} ${s.tk} por ${sol(data.monto+data.comision)}`:`Vendiste ${q} ${s.tk}: ${data.resultado>=0?'ganaste':'perdiste'} ${sol(Math.abs(data.resultado))}`);
+}
+function openFondos(tipo){order={kind:'fondos',tipo:tipo||'deposito',amt:''};drawFondos()}
+function drawFondos(msg){
+ const dep=order.tipo==='deposito';
+ $('sheetRoot').innerHTML=`<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="Mover dinero">
+  <div class="grab"></div><h2>${dep?'Agregar dinero':'Retirar dinero'}</h2>
+  <div class="seg" role="group" aria-label="Tipo"><button type="button" id="fDep" aria-pressed="${dep}">Agregar</button><button type="button" id="fRet" aria-pressed="${!dep}">Retirar</button></div>
+  <p class="soft small" style="margin:10px 0 0">${dep?'Suma dinero ficticio a tu efectivo, como cuando depositas en un bróker. No cuenta como ganancia.':`Puedes retirar hasta ${sol(+cuenta.efectivo)} (tu efectivo disponible).`}</p>
+  <label for="fa">Monto</label><div class="money"><span>S/</span><input id="fa" type="number" inputmode="decimal" min="1" step="any" placeholder="${dep?'1000':'100'}" value="${esc(order.amt)}"></div>
+  <div class="chips" style="margin-top:8px">${(dep?[100,500,1000,5000,10000]:[100,500,1000]).map(v=>`<button type="button" data-famt="${v}">S/ ${fmt.format(v).replace(/[.,]00$/,'')}</button>`).join('')}${dep?'':'<button type="button" data-famt="max">Todo</button>'}</div>
+  <div class="err" id="fe" role="alert">${esc(msg||'')}</div>
+  <button type="button" class="pri" id="fc">${dep?'Agregar dinero':'Retirar dinero'}</button>
+  <button type="button" class="ghost" id="ok0" style="width:100%;margin-top:6px;color:var(--soft)">Cancelar</button></div></div>`;
+ const inp=$('fa');inp.addEventListener('input',()=>order.amt=inp.value);
+ $('fDep').onclick=()=>{order.tipo='deposito';drawFondos()};$('fRet').onclick=()=>{order.tipo='retiro';drawFondos()};
+ for(const b of document.querySelectorAll('[data-famt]'))b.onclick=()=>{order.amt=b.dataset.famt==='max'?Math.floor(+cuenta.efectivo*100)/100:+b.dataset.famt;inp.value=order.amt};
+ $('ok0').onclick=closeSheet;$('veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
+ $('fc').onclick=async()=>{
+  const v=+order.amt;if(!(v>=1))return drawFondos('Escribe un monto de al menos S/ 1.');
+  $('fc').disabled=true;
+  const r=await sb.rpc('mover_fondos',{p_tipo:order.tipo,p_monto:v});
+  if(r.error)return drawFondos(r.error.message);
+  const t=order.tipo;closeSheet();await loadAccount();render();toast(t==='deposito'?`Agregaste ${sol(v)} a tu cuenta`:`Retiraste ${sol(v)}`);
+ };
 }
 
 /* ---------- clicks in views ---------- */
@@ -708,6 +814,8 @@ $('view').addEventListener('click',async e=>{
  if(t.dataset.order)return openSheet(t.dataset.order);
  if(t.dataset.range){range=+t.dataset.range;return render()}
  if(t.dataset.mcat){mcat=t.dataset.mcat;return render()}
+ if(t.dataset.crange){crange=+t.dataset.crange;return render()}
+ if(t.dataset.fondos)return openFondos(t.dataset.fondos);
  if(t.dataset.tabc){tabCartera=t.dataset.tabc;return render()}
  if(t.dataset.filt){filt=t.dataset.filt;return render()}
  if(t.dataset.q!=null){
