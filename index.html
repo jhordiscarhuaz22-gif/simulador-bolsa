@@ -349,7 +349,10 @@ function merge(j){
  for(const it of j.items){it.tk=it.id;const old=mkt.items[it.id];mkt.items[it.id]=Object.assign(old||{},it)}
 }
 async function loadMarket(){
- merge(await fetchMarket(null,false));
+ let j;
+ try{j=await fetchMarket(null,false);try{localStorage.setItem('ci-mkt',JSON.stringify(j))}catch(e){}}
+ catch(e){let c=null;try{c=JSON.parse(localStorage.getItem('ci-mkt'))}catch(_){}if(!c)throw e;j=c;j.stale=true}
+ merge(j);if(mkt)mkt.stale=!!j.stale;
  const extra=pos.map(p=>p.tk).filter(t=>!mkt.items[t]);
  if(extra.length)merge(await fetchMarket(extra,false));
 }
@@ -358,8 +361,8 @@ async function ensureHist(ids){
  ids=ids.filter(t=>!(mkt.items[t]&&mkt.items[t].pts)&&!histPending.has(t)&&!histTried.has(t));
  if(!ids.length){if(mkt.fx.pts||histTried.has('SHY')||histPending.has('SHY'))return;ids=['SHY']}
  ids.forEach(t=>{histPending.add(t);histTried.add(t)});
- try{merge(await fetchMarket(ids,true))}catch(e){console.warn(e)}
- finally{ids.forEach(t=>histPending.delete(t))}
+ await Promise.all(ids.map(async t=>{try{merge(await fetchMarket([t],true))}catch(e){console.warn(e)}}));
+ ids.forEach(t=>histPending.delete(t));
  render();
 }
 
@@ -452,7 +455,7 @@ function perfilNota(cashPct){
  const ok=Math.abs(now-meta)<=15;
  return `<p class="small" style="margin:10px 0 0">Tu perfil <b>${esc(pf)}</b> sugiere tener cerca de ${meta} % en efectivo; hoy tienes ${now} %. ${ok?'Vas en línea con tu perfil.':now>meta?'Podrías invertir una parte más.':'Estás asumiendo más riesgo que tu perfil.'}</p>`;
 }
-const statusLine=()=>`<div class="status"><span class="dot ${marketOpen()?'on':''}"></span>${marketOpen()?'Mercado abierto':'Mercado cerrado · se usa el último precio'} · act. ${dTime.format(new Date(mkt.updated))}</div>`;
+const statusLine=()=>mkt.stale?`<div class="status"><span class="dot"></span>Sin conexión con la fuente de precios · mostrando los últimos guardados</div>`:`<div class="status"><span class="dot ${marketOpen()?'on':''}"></span>${marketOpen()?'Mercado abierto':'Mercado cerrado · se usa el último precio'} · act. ${dTime.format(new Date(mkt.updated))}</div>`;
 const unidad=(tk,n)=>{const s=stock(tk);return (s&&(s.cat==='bonos'||s.cat==='etf'||/ETF/.test(s.sec||'')))?(n===1?'participación':'participaciones'):(n===1?'acción':'acciones')};
 const nextLesson=()=>LECC.find(l=>!prog.has(l.id));
 const CATINFO={bonos:'Fondos que reúnen cientos de bonos. Su precio sube cuando bajan las tasas de interés y baja cuando suben. Suelen moverse menos que las acciones y pagan intereses mensuales.',etf:'Un ETF es un fondo que compras como una acción y que contiene muchas empresas a la vez: diversificas con una sola compra.',eeuu:'Empresas de la bolsa de Nueva York. Cotizan en dólares: tu resultado también depende del tipo de cambio.',lima:'Principales empresas que cotizan en la Bolsa de Valores de Lima.'};
