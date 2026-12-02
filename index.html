@@ -197,6 +197,10 @@ select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radi
 .money input{border:0;padding:0;background:none;font:700 24px "Space Grotesk",sans-serif;outline:none}
 .money:focus-within{border-color:var(--pink)}
 @media(max-width:360px){.donutwrap{grid-template-columns:1fr;justify-items:center}}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:14px 0 0;line-height:1.4}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--pink)}
+.chk a{color:var(--pink);font-weight:700}
+textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;resize:vertical}
 .mixbar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 8px}
 @media(min-width:700px){main .col{padding-top:8px}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
@@ -218,11 +222,12 @@ select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radi
       <div id="nameWrap" hidden><label for="aName">Tu nombre</label><input id="aName" autocomplete="given-name" maxlength="60"></div>
       <label for="aMail">Correo</label><input id="aMail" type="email" autocomplete="email" inputmode="email" required>
       <div id="passWrap"><label for="aPass">Contraseña</label><div class="pw"><input id="aPass" type="password" autocomplete="current-password" minlength="6" required><button type="button" class="eye" aria-label="Mostrar contraseña"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <label class="chk" id="termWrap" hidden><input type="checkbox" id="aTerm"> <span>Acepto los <a href="/terminos.html" target="_blank" rel="noopener">Términos de uso y la Política de privacidad</a></span></label>
       <div class="err" id="aErr" role="alert"></div>
       <button class="pri" id="aGo" type="submit">Iniciar sesión</button>
     </form>
     <p style="text-align:center;margin-top:10px"><button type="button" class="ghost" id="aForgot">Olvidé mi contraseña</button></p>
-    <p class="note">Recibes S/ 10 000 ficticios para practicar. Nada de lo que hagas aquí usa dinero real.</p>
+    <p class="note">Recibes S/ 10 000 ficticios para practicar. Nada de lo que hagas aquí usa dinero real.<br><a href="/terminos.html" style="color:var(--soft)">Términos y privacidad</a></p>
   </div>
 </div>
 
@@ -233,6 +238,16 @@ select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radi
     <div class="err" id="npErr" role="alert"></div>
     <button class="pri" type="submit">Guardar contraseña</button>
   </form>
+</div>
+
+<div id="consent" class="center" hidden>
+  <div class="authbox">
+    <div class="brand"><img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Antes de seguir</h1><div class="soft small">Actualizamos nuestros términos</div></div></div>
+    <div class="card small"><p>Carhuaz Invest es un simulador educativo con dinero ficticio. No es asesoría de inversión. Guardamos tus datos solo para que la app funcione y puedes eliminar tu cuenta cuando quieras.</p><a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Leer los Términos y la Política de privacidad</a></div>
+    <div class="err" id="cErr"></div>
+    <button class="pri" type="button" id="cOk">Acepto y continuar</button>
+    <p style="text-align:center"><button type="button" class="ghost" id="cOut" style="color:var(--soft)">Cerrar sesión</button></p>
+  </div>
 </div>
 
 <div id="app" hidden>
@@ -278,7 +293,7 @@ const LECC=CURSOS.flatMap(c=>c.lecciones.map(l=>({...l,curso:c})));
 const cfg=window.APP_CONFIG||{};
 let sb=null;
 let user=null,cuenta=null,pos=[],ops=[],movs=[],prog=new Set(),mkt=null,crange=9999;
-let range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',mq='',mres=null;
+let ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',mq='',mres=null;
 const quizState={};
 const RIESGO=[
  {q:'¿Cuál es tu principal objetivo al invertir?',ops:['Proteger mi dinero, aunque gane poco','Hacerlo crecer de forma moderada','Hacerlo crecer lo más posible, aunque haya altibajos']},
@@ -312,7 +327,7 @@ async function resizeImage(file){
 
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3200)};
-const show=id=>{for(const k of ['boot','auth','newpass','app'])$(k).hidden=k!==id};
+const show=id=>{for(const k of ['boot','auth','newpass','consent','app'])$(k).hidden=k!==id};
 
 /* ---------- market ---------- */
 const stock=tk=>mkt&&mkt.items[tk];
@@ -639,9 +654,12 @@ const screens={
    <a href="#datos"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><span class="t">Mis datos personales</span><span class="s">${filled} de 8 datos completados</span></span><span class="soft">›</span></a>
    <a href="#riesgo"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-6"/></svg></span><span><span class="t">Test de perfil de riesgo</span><span class="s">${pf?'Tu perfil: '+esc(pf)+' · repetir test':'Descubre qué tipo de inversionista eres'}</span></span><span class="soft">›</span></a>
    <a href="#seguridad"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><span class="t">Seguridad y contraseña</span><span class="s">Cambiar tu contraseña</span></span><span class="soft">›</span></a>
+   <a href="#comentarios"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><span class="t">Enviar comentarios</span><span class="s">Reporta un error o cuéntanos una idea</span></span><span class="soft">›</span></a>
    <a href="#reiniciar"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></span><span><span class="t">Empezar de nuevo</span><span class="s">Reiniciar tu cartera con otro capital</span></span><span class="soft">›</span></a>
   </div>
   <div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="small"><b>Instálala en tu celular</b><br>Android: menú ⋮ → Agregar a pantalla principal. iPhone: Compartir → Agregar a inicio.</div></div></div>
+  <div class="list menu"><a href="/terminos.html" target="_blank" rel="noopener"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></span><span><span class="t">Términos y privacidad</span><span class="s">Cómo usamos tus datos</span></span><span class="soft">›</span></a>
+   <a href="#eliminar"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><span class="t">Eliminar mi cuenta</span><span class="s">Borra tus datos de forma permanente</span></span><span class="soft">›</span></a></div>
   <div class="list menu"><button type="button" class="mi" id="pOut"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="t" style="color:var(--dn)">Cerrar sesión</span><span></span></button></div>
   <p class="note">Carhuaz Invest es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
  },
@@ -692,6 +710,21 @@ const screens={
    <button class="pri" type="submit">Guardar nueva contraseña</button></form>
    <div class="card"><h3>¿Puedo ver mi contraseña actual?</h3><p class="small" style="margin:6px 0 0">No. Por seguridad, tu contraseña se guarda cifrada y nadie puede verla, ni siquiera el administrador de la app. Así funcionan también los bancos y los brókers reales. Si la olvidaste, usa "Olvidé mi contraseña" al iniciar sesión o cámbiala aquí. Toca el ojo 👁 para ver lo que escribes.</p></div>`};
  },
+ comentarios(){
+  return {title:'Comentarios',back:true,html:`<form class="card" id="fCom" novalidate>
+   <p>Estás probando una versión nueva. Cuéntanos qué falló o qué te gustaría que tenga la app.</p>
+   <div class="chips" role="group" aria-label="Tipo">${[['error','Algo falló'],['idea','Tengo una idea'],['otro','Otro']].map(([k,l])=>`<button type="button" data-ctipo="${k}" aria-pressed="${ctipo===k}">${l}</button>`).join('')}</div>
+   <label for="cMsg">Tu mensaje</label><textarea id="cMsg" maxlength="2000" rows="6" placeholder="${ctipo==='error'?'¿Qué pasó? ¿En qué pantalla? ¿Qué esperabas que pasara?':'Escribe aquí…'}"></textarea>
+   <div class="err" id="cmErr" role="alert"></div>
+   <button class="pri" type="submit">Enviar</button></form>`};
+ },
+ eliminar(){
+  return {title:'Eliminar cuenta',back:true,html:`<div class="card"><h2 style="color:var(--dn)">Esto no se puede deshacer</h2>
+   <p>Se borrarán de forma permanente tu cuenta, tu cartera, tu historial, tus depósitos, tus datos personales, tu foto, tu perfil de riesgo y tu avance en Aprende.</p>
+   <label for="delTxt">Escribe <b>ELIMINAR</b> para confirmar</label><input id="delTxt" autocomplete="off" autocapitalize="characters">
+   <div class="err" id="delErr" role="alert"></div>
+   <button type="button" id="delGo" class="pri" style="background:var(--dn);border-color:var(--dn)">Eliminar mi cuenta para siempre</button></div>`};
+ },
  reiniciar(){
   return {title:'Empezar de nuevo',back:true,html:`<div class="card"><p>Si solo quieres más dinero, usa <b>Agregar dinero</b> en Cartera. Reiniciar borra tus acciones, tu historial y tus depósitos, y empiezas con el capital que elijas. Tu avance en Aprende, tus datos y tu perfil de riesgo se mantienen.</p>
    <label for="pCap">Capital inicial (S/)</label><input id="pCap" type="number" inputmode="numeric" min="100" step="100" value="${+cuenta.capital}">
@@ -707,7 +740,7 @@ function render(){
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
  $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
- const tab={accion:'mercado',curso:'aprende',leccion:'aprende',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil'}[name]||(screens[name]?name:'inicio');
+ const tab={accion:'mercado',curso:'aprende',leccion:'aprende',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
@@ -814,6 +847,14 @@ $('view').addEventListener('click',async e=>{
  if(t.dataset.order)return openSheet(t.dataset.order);
  if(t.dataset.range){range=+t.dataset.range;return render()}
  if(t.dataset.mcat){mcat=t.dataset.mcat;return render()}
+ if(t.dataset.ctipo){ctipo=t.dataset.ctipo;for(const b of document.querySelectorAll('[data-ctipo]'))b.setAttribute('aria-pressed',b.dataset.ctipo===ctipo);return}
+ if(t.id==='delGo'){
+  if($('delTxt').value.trim().toUpperCase()!=='ELIMINAR'){$('delErr').textContent='Escribe ELIMINAR para confirmar.';return}
+  t.disabled=true;t.textContent='Eliminando…';
+  try{const l=await sb.storage.from('avatars').list(user.id);if(l.data&&l.data.length)await sb.storage.from('avatars').remove(l.data.map(f=>user.id+'/'+f.name))}catch(e){}
+  const r=await sb.rpc('eliminar_mi_cuenta');
+  if(r.error){t.disabled=false;t.textContent='Eliminar mi cuenta para siempre';$('delErr').textContent='No se pudo eliminar: '+r.error.message;return}
+  await sb.auth.signOut();toast('Tu cuenta fue eliminada');return}
  if(t.dataset.crange){crange=+t.dataset.crange;return render()}
  if(t.dataset.fondos)return openFondos(t.dataset.fondos);
  if(t.dataset.tabc){tabCartera=t.dataset.tabc;return render()}
@@ -868,6 +909,13 @@ $('view').addEventListener('submit',async e=>{
   if(r.error){$('dErr').textContent=r.error.message;return}
   Object.assign(cuenta,r.data);toast('Datos guardados');location.hash='#perfil';
  }
+ if(e.target.id==='fCom'){
+  const m=$('cMsg').value.trim(),er=$('cmErr');er.className='err';
+  if(m.length<3){er.textContent='Escribe un poco más.';return}
+  const r=await sb.from('comentarios').insert({user_id:user.id,tipo:ctipo,mensaje:m,pantalla:'perfil'});
+  if(r.error){er.textContent='No se pudo enviar. Intenta de nuevo.';return}
+  $('cMsg').value='';er.className='ok';er.textContent='¡Gracias! Recibimos tu comentario.';
+ }
  if(e.target.id==='fPass'){
   const a=$('sNew').value,b=$('sNew2').value,er=$('sErr');er.className='err';
   if(a.length<6){er.textContent='La contraseña debe tener al menos 6 caracteres.';return}
@@ -881,7 +929,7 @@ $('view').addEventListener('submit',async e=>{
 /* ---------- auth ---------- */
 function setAuth(m){
  authMode=m;$('aLogin').setAttribute('aria-pressed',m==='login');$('aSign').setAttribute('aria-pressed',m==='signup');
- $('nameWrap').hidden=m!=='signup';$('passWrap').hidden=m==='reset';
+ $('nameWrap').hidden=m!=='signup';$('termWrap').hidden=m!=='signup';$('passWrap').hidden=m==='reset';
  $('aPass').autocomplete=m==='signup'?'new-password':'current-password';
  $('aGo').textContent={login:'Iniciar sesión',signup:'Crear mi cuenta',reset:'Enviar enlace para cambiar contraseña'}[m];
  $('aErr').textContent='';$('aErr').className='err';
@@ -895,13 +943,16 @@ $('aForm').addEventListener('submit',async e=>{
  if(!/^\S+@\S+\.\S+$/.test(mail))return err('Escribe un correo válido.');
  if(authMode!=='reset'&&pass.length<6)return err('La contraseña debe tener al menos 6 caracteres.');
  if(authMode==='signup'&&!name)return err('Escribe tu nombre.');
+ if(authMode==='signup'&&!$('aTerm').checked)return err('Para crear tu cuenta debes aceptar los Términos y la Política de privacidad.');
  $('aGo').disabled=true;
  try{
   if(authMode==='login'){const r=await sb.auth.signInWithPassword({email:mail,password:pass});if(r.error)err(authMsg(r.error.message))}
-  else if(authMode==='signup'){const r=await sb.auth.signUp({email:mail,password:pass,options:{data:{nombre:name},emailRedirectTo:location.origin}});if(r.error)err(authMsg(r.error.message));else if(!r.data.session){$('aErr').className='ok';$('aErr').textContent='Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.'}}
+  else if(authMode==='signup'){const r=await sb.auth.signUp({email:mail,password:pass,options:{data:{nombre:name,acepto_terminos:new Date().toISOString()},emailRedirectTo:location.origin}});if(r.error)err(authMsg(r.error.message));else if(!r.data.session){$('aErr').className='ok';$('aErr').textContent='Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.'}}
   else{const r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin});if(r.error)err(authMsg(r.error.message));else{$('aErr').className='ok';$('aErr').textContent='Si el correo tiene cuenta, te llegará un enlace para cambiar tu contraseña.'}}
  }finally{$('aGo').disabled=false}
 });
+$('cOk').onclick=async()=>{const r=await sb.rpc('aceptar_terminos');if(r.error){$('cErr').textContent='No se pudo guardar. Intenta de nuevo.';return}cuenta.acepto_terminos=new Date().toISOString();show('app');render()};
+$('cOut').onclick=()=>sb.auth.signOut();
 $('npForm').addEventListener('submit',async e=>{
  e.preventDefault();const p=$('npPass').value;if(p.length<6){$('npErr').textContent='Mínimo 6 caracteres.';return}
  const r=await sb.auth.updateUser({password:p});if(r.error){$('npErr').textContent=authMsg(r.error.message);return}
@@ -914,6 +965,10 @@ async function start(){
  try{
   show('boot');$('boot').innerHTML='<div class="soft">Cargando tu cuenta…</div>';
   await Promise.all([mkt?null:loadMarket(),loadAccount()]);
+  if(!cuenta.acepto_terminos){
+   if(user.user_metadata?.acepto_terminos){const r=await sb.rpc('aceptar_terminos');if(!r.error)cuenta.acepto_terminos=new Date().toISOString()}
+   if(!cuenta.acepto_terminos){show('consent');return}
+  }
   show('app');render();
  }catch(e){
   console.error(e);show('boot');
