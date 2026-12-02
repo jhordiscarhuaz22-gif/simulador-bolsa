@@ -1,0 +1,8 @@
+{
+  "name": "simulador-bolsa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulador educativo de inversión en acciones peruanas con precios reales y dinero ficticio",
+  "engines": { "node": ">=18" }
+}

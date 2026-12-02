@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de bolsa</title>
+<meta name="description" content="Aprende a invertir en acciones peruanas con precios reales y dinero ficticio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for young learners: calm, precise, a broker's screen for practice
+   IDEA a broker terminal: list of quotes, one big price chart, an order ticket
+   PICTURE the selected stock's real price chart drawn large, with your average cost line
+   COLOUR ice ground, ink, hot pink for actions; green up, red down
+   TYPE Space Grotesk for figures and titles + Inter for text
+   LAYOUT mode switch and summary on top; watchlist | chart | ticket; holdings, history, glossary below */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);
+--card:light-dark(#ffffff,#0c3040);
+--ink:light-dark(#06222e,#e4f3f8);
+--soft:light-dark(#4b6470,#9dbac6);
+--line:light-dark(#c4dde6,#1c4556);
+--pink:#ff2e7e;
+--up:light-dark(#0a8a5a,#3ad69a);
+--dn:light-dark(#d3343b,#ff6b70);
+--hi:light-dark(#f0f8fb,#0f3a4c)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+.app{max-width:1280px;margin:0 auto;padding:16px max(2.5vw,14px) 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.date{color:var(--soft);font-weight:600}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:560px;margin-bottom:14px}
+.modes button{min-height:56px;text-align:left;padding:8px 14px;line-height:1.25}
+.modes small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kpi small{color:var(--soft);font-weight:600;font-size:13px}
+.kpi b{display:block;font:700 clamp(22px,2.6vw,30px)/1.15 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpi.main small{color:inherit;opacity:.75}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.grid{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) minmax(0,19em);gap:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.list{display:grid;gap:4px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 54px auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;width:100%;min-height:52px}
+.q:hover{background:var(--hi);border-color:var(--line)}
+.q[aria-pressed=true]{background:var(--hi);border-color:var(--ink);color:var(--ink)}
+.q .tk{font-weight:700;display:block}
+.q .nm{font-size:13px;color:var(--soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.q .pr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q .pr small{display:block;font-size:13px;font-weight:600}
+.q svg{width:54px;height:24px}
+.src{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--hi);font-size:13px;color:var(--soft)}
+.chead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.chead .big{font:700 clamp(32px,4vw,44px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.chead .sub{color:var(--soft);font-size:14px}
+.fig{position:relative;height:clamp(260px,34vw,380px);margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.range{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.range button{min-height:36px;padding:0 12px;font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tabs button{min-height:46px;font-size:16px}
+.tabs .buy[aria-pressed=true]{background:var(--up);border-color:var(--up);color:#fff}
+.tabs .sell[aria-pressed=true]{background:var(--dn);border-color:var(--dn);color:#fff}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.qty{display:flex;gap:6px}
+input{font:500 16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.qty button{flex:none}
+.lines{margin:12px 0;display:grid;gap:4px}
+.lines div{display:flex;justify-content:space-between;gap:10px}
+.lines span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.lines .tot{border-top:1px solid var(--line);padding-top:6px;font-size:17px}
+.go{width:100%;background:var(--pink);border-color:var(--pink);color:#fff;font-size:17px;min-height:50px}
+.go:hover{filter:brightness(1.05);border-color:var(--pink)}
+.msg{min-height:22px;font-size:14px;font-weight:600;margin-top:8px}
+.own{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.low{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--soft);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr.sel td{background:var(--hi)}
+tbody tr{cursor:pointer}
+.empty{color:var(--soft);padding:14px 0}
+.ops{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.ops li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.ops .t{font-weight:700;font-size:12px;padding:2px 8px;border-radius:6px;color:#fff}
+.ops li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.learn div{background:var(--hi);border-radius:12px;padding:12px 14px}
+.learn b{display:block;margin-bottom:2px}
+.learn p{margin:0;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center;font-size:13px;color:var(--soft)}
+.reset{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reset input{width:9em}
+.state{padding:40px 16px;text-align:center;font-size:17px}
+@media(max-width:1060px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,19em)}.wl{grid-column:1/-1;order:3}.wl .list{grid-template-columns:repeat(auto-fill,minmax(15em,1fr))}}
+@media(max-width:760px){.grid,.low{grid-template-columns:minmax(0,1fr)}.wl{order:3}}
+@media(max-width:600px){.ctrl button{padding:0 10px}th,td{padding:6px 4px;font-size:13px}.modes small{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div><h1>Simulador de bolsa</h1><div class="date" id="date">Cargando precios reales…</div></div>
+    <div class="ctrl" id="speed" role="group" aria-label="Velocidad del tiempo" hidden>
+      <button type="button" data-s="0">Pausa</button>
+      <button type="button" data-s="1">Normal</button>
+      <button type="button" data-s="2">Rápido</button>
+      <button type="button" id="skip">+1 mes</button>
+    </div>
+  </div>
+
+  <div class="modes" role="group" aria-label="Modo">
+    <button type="button" data-m="live">En vivo<small>Precios reales de hoy</small></button>
+    <button type="button" data-m="past">Máquina del tiempo<small>Invierte desde hace 1 año, día a día</small></button>
+  </div>
+
+  <div id="main" hidden>
+  <div class="sum">
+    <div class="kpi main"><small>Valor de tu cartera</small><b class="num" id="kTot"></b></div>
+    <div class="kpi"><small>Ganancia total</small><b class="num" id="kPl"></b></div>
+    <div class="kpi"><small>Rentabilidad</small><b class="num" id="kRet"></b></div>
+    <div class="kpi"><small>Efectivo disponible</small><b class="num" id="kCash"></b></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel wl" aria-label="Acciones">
+      <h2>Mercado</h2>
+      <div class="list" id="list"></div>
+      <div class="src" id="src"></div>
+    </section>
+
+    <section class="panel">
+      <div class="chead">
+        <div><h2 id="cName" style="margin:0"></h2><div class="sub" id="cSec"></div></div>
+        <div style="text-align:right"><div class="big" id="cPrice"></div><div id="cChg" style="font-weight:600"></div></div>
+      </div>
+      <div class="fig"><svg id="chart" role="img" aria-label="Gráfico del precio"></svg></div>
+      <div class="range" role="group" aria-label="Periodo">
+        <button type="button" data-r="22">1 mes</button><button type="button" data-r="66">3 meses</button><button type="button" data-r="132">6 meses</button><button type="button" data-r="260">1 año</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Orden">
+      <div class="tabs"><button type="button" class="buy" id="tBuy">Comprar</button><button type="button" class="sell" id="tSell">Vender</button></div>
+      <label for="qty">Cantidad de acciones</label>
+      <div class="qty"><input id="qty" type="number" min="1" step="1" inputmode="numeric" value="10"><button type="button" id="max">Máx</button></div>
+      <div class="lines">
+        <div><span>Precio por acción</span><span id="oP"></span></div>
+        <div id="oFxRow"><span>Tipo de cambio</span><span id="oFx"></span></div>
+        <div><span>Monto en soles</span><span id="oM"></span></div>
+        <div><span>Comisión (0,5%, mín. S/ 5)</span><span id="oF"></span></div>
+        <div class="tot"><span id="oTl">Total a pagar</span><span id="oT"></span></div>
+      </div>
+      <button type="button" class="go" id="go">Comprar</button>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="own" id="own"></div>
+    </section>
+  </div>
+
+  <div class="low">
+    <section class="panel">
+      <h2>Tus acciones</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Acción</th><th>Cant.</th><th>Costo prom. S/</th><th>Valor S/</th><th>Ganancia</th></tr></thead>
+        <tbody id="hold"></tbody>
+      </table></div>
+      <div class="empty" id="noHold" hidden>Aún no tienes acciones. Elige una y cómprala.</div>
+    </section>
+    <section class="panel">
+      <h2>Operaciones</h2>
+      <ul class="ops" id="ops"></ul>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:14px">
+    <h2>Aprende mientras inviertes</h2>
+    <div class="learn">
+      <div><b>Diversificar</b><p>Repartir tu dinero en varias empresas y sectores reduce el golpe si a una le va mal.</p></div>
+      <div><b>Costo promedio</b><p>Si compras la misma acción a distintos precios, tu costo es el promedio. La línea rosada del gráfico lo marca.</p></div>
+      <div><b>Comisiones</b><p>Cada compra y venta cuesta. Operar muy seguido con montos pequeños se come tu ganancia.</p></div>
+      <div><b>Tipo de cambio</b><p>Credicorp, Southern, Buenaventura e Intercorp cotizan en dólares. Si el dólar sube, tu inversión vale más en soles.</p></div>
+      <div><b>Ganancia no realizada</b><p>Mientras no vendas, la ganancia o pérdida solo existe en papel.</p></div>
+      <div><b>Horizonte</b><p>En la máquina del tiempo verás que en semanas el precio salta mucho, pero en un año la tendencia se aclara.</p></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Dinero ficticio con fines educativos. Precios con retraso desde Yahoo Finance. No es una recomendación de inversión.</span>
+    <div class="reset"><label for="cap" style="margin:0">Capital inicial S/</label><input id="cap" type="number" min="100" step="100" value="10000"><button type="button" id="rst">Reiniciar este modo</button></div>
+  </div>
+  </div>
+  <div class="panel state" id="state">Cargando precios reales…</div>
+</div>
+
+<script>
+{
+const KEY='simbolsa-real-v1';
+const fmt=new Intl.NumberFormat('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fx3=new Intl.NumberFormat('es-PE',{minimumFractionDigits:3,maximumFractionDigits:3});
+const sol=x=>'S/ '+fmt.format(x);
+const cur=(x,c)=>(c==='USD'?'US$ ':'S/ ')+fmt.format(x);
+const pct=x=>(x>=0?'+':'')+fmt.format(x*100)+'%';
+const sgn=x=>(x>=0?'+':'−')+'S/ '+fmt.format(Math.abs(x));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const dLong=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const dShort=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'});
+const dTime=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const D=s=>new Date(s+'T12:00:00Z');
+const fee=m=>Math.max(5,m*.005);
+const book=cap=>({cap,cash:cap,pos:{},ops:[],i:21});
+
+let data=null;
+let st={mode:'live',sel:'BAP',side:'buy',range:132,speed:0,live:book(10000),past:book(10000)};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.live&&s.past)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const B=()=>st[st.mode];
+const N=()=>data.dates.length;
+const idx=()=>st.mode==='live'?N()-1:Math.min(B().i,N()-1);
+const stock=tk=>data.stocks.find(s=>s.tk===tk);
+const native=tk=>{const s=stock(tk);return st.mode==='live'?s.price:s.hist[idx()]};
+const fxNow=()=>st.mode==='live'?data.fx.now:data.fx.hist[idx()];
+const rate=tk=>stock(tk).cur==='USD'?fxNow():1;
+const pS=tk=>native(tk)*rate(tk);
+const dayChg=tk=>{const s=stock(tk);if(st.mode==='live')return s.price/s.prev-1;const i=idx();return i?s.hist[i]/s.hist[i-1]-1:0};
+const series=tk=>{const s=stock(tk),h=s.hist.slice(0,idx()+1);if(st.mode==='live')h[h.length-1]=s.price;return h};
+const value=()=>B().cash+Object.entries(B().pos).reduce((a,[tk,p])=>stock(tk)?a+p.q*pS(tk):a,0);
+const today=()=>st.mode==='live'?new Date().toISOString().slice(0,10):data.dates[idx()];
+
+const spark=tk=>{const h=series(tk).slice(-30),n=h.length-1||1,mn=Math.min(...h),mx=Math.max(...h),r=mx-mn||1;return h.map((x,i)=>`${i?'L':'M'}${(i/n*52+1).toFixed(1)} ${(22-(x-mn)/r*20).toFixed(1)}`).join('')};
+
+const chart=$('chart');
+const draw=()=>{
+ if(!data)return;
+ const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)return;
+ let all=series(st.sel),ad=data.dates.slice(0,idx()+1);if(all.length<2){all=[all[0],all[0]];ad=[ad[0],ad[0]]}
+ const n=Math.min(st.range,all.length),h=all.slice(-n),dts=ad.slice(-n);
+ const s=stock(st.sel),pos=B().pos[st.sel];
+ const avg=pos?pos.c/pos.q/rate(st.sel):null;
+ let mn=Math.min(...h),mx=Math.max(...h);if(avg){mn=Math.min(mn,avg);mx=Math.max(mx,avg)}
+ const pad=(mx-mn)*.08||mx*.02;mn-=pad;mx+=pad;
+ const L=6,R=W<520?58:72,T=12,Bm=26,w=W-L-R,hh=H-T-Bm;
+ const X=i=>L+i/(h.length-1)*w,Y=v=>T+(1-(v-mn)/(mx-mn))*hh;
+ const upc=h[h.length-1]>=h[0],col=upc?'var(--up)':'var(--dn)',hex=upc?'#0a8a5a':'#d3343b';
+ let g=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hex}" stop-opacity=".22"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient></defs>`;
+ for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${W-4}" y="${y+4}" text-anchor="end" fill="var(--soft)">${fmt.format(v)}</text>`}
+ const d=h.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+ g+=`<path d="${d}L${X(h.length-1)} ${T+hh}L${L} ${T+hh}Z" fill="url(#ar)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`;
+ if(avg){const y=Y(avg);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="var(--pink)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${L+6}" y="${y-7}" fill="var(--pink)" font-weight="600">Tu costo promedio ${fmt.format(avg)}</text>`}
+ g+=`<circle cx="${X(h.length-1)}" cy="${Y(h[h.length-1])}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`;
+ g+=`<text x="${L}" y="${H-6}" fill="var(--soft)">${dShort.format(D(dts[0]))}</text><text x="${L+w}" y="${H-6}" text-anchor="end" fill="var(--soft)">${dShort.format(D(dts[dts.length-1]))}</text>`;
+ chart.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(chart);
+
+const renderOrder=()=>{
+ const s=stock(st.sel),q=Math.max(0,Math.floor(+$('qty').value||0)),p=pS(st.sel),m=q*p,f=q?fee(m):0,buy=st.side==='buy';
+ $('tBuy').setAttribute('aria-pressed',buy);$('tSell').setAttribute('aria-pressed',!buy);
+ $('oP').textContent=cur(native(st.sel),s.cur);
+ $('oFxRow').hidden=s.cur!=='USD';$('oFx').textContent='S/ '+fx3.format(fxNow());
+ $('oM').textContent=sol(m);$('oF').textContent=sol(f);
+ $('oTl').textContent=buy?'Total a pagar':'Recibes';$('oT').textContent=sol(buy?m+f:Math.max(0,m-f));
+ $('go').textContent=`${buy?'Comprar':'Vender'} ${s.tk}`;
+ const pos=B().pos[st.sel];
+ $('own').innerHTML=pos?`Tienes <b>${pos.q}</b> acciones de ${esc(s.nm)}, costo promedio ${sol(pos.c/pos.q)}.`:`No tienes acciones de ${esc(s.nm)}.`};
+
+const render=()=>{
+ if(!data)return;
+ if(!stock(st.sel))st.sel=data.stocks[0].tk;
+ for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===st.mode);
+ $('speed').hidden=st.mode!=='past';
+ for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',+b.dataset.s===st.speed);
+ for(const b of document.querySelectorAll('[data-r]'))b.setAttribute('aria-pressed',+b.dataset.r===st.range);
+ const tot=value(),pl=tot-B().cap;
+ $('date').textContent=st.mode==='live'?`Precios al ${dTime.format(new Date(data.updated))} · tipo de cambio S/ ${fx3.format(data.fx.now)}`:`${dLong.format(D(today()))} · día ${idx()+1} de ${N()}${idx()>=N()-1?' · ¡llegaste a hoy!':''}`;
+ $('kTot').textContent=sol(tot);
+ $('kPl').textContent=sgn(pl);$('kPl').className='num '+(pl>=0?'up':'dn');
+ $('kRet').textContent=pct(pl/B().cap);$('kRet').className='num '+(pl>=0?'up':'dn');
+ $('kCash').textContent=sol(B().cash);
+ $('list').innerHTML=data.stocks.map(s=>{const c=dayChg(s.tk),h=series(s.tk),c30=h[h.length-1]/h[Math.max(0,h.length-30)]-1;return `<button type="button" class="q" data-tk="${esc(s.tk)}" aria-pressed="${st.sel===s.tk}"><span><span class="tk">${esc(s.tk)}</span><span class="nm">${esc(s.nm)}</span></span><svg viewBox="0 0 54 24" aria-hidden="true"><path d="${spark(s.tk)}" fill="none" stroke="var(${c30>=0?'--up':'--dn'})" stroke-width="1.8"/></svg><span class="pr">${esc(cur(native(s.tk),s.cur))}<small class="${c>=0?'up':'dn'}">${pct(c)}</small></span></button>`}).join('');
+ const s=stock(st.sel),c=dayChg(st.sel),h=series(st.sel),cr=h[h.length-1]/h[Math.max(0,h.length-st.range)]-1;
+ $('cName').textContent=`${s.nm} (${s.tk})`;
+ $('cSec').textContent=`Sector ${s.sec} · cotiza en ${s.cur==='USD'?'dólares':'soles'} · ${pct(cr)} en el periodo`;
+ $('cPrice').textContent=cur(native(st.sel),s.cur);
+ $('cChg').textContent=pct(c)+(st.mode==='live'?' hoy':' ese día');$('cChg').className=c>=0?'up':'dn';
+ draw();renderOrder();
+ const rows=Object.entries(B().pos).filter(([tk])=>stock(tk));
+ $('noHold').hidden=rows.length>0;
+ $('hold').innerHTML=rows.map(([tk,p])=>{const v=p.q*pS(tk),g=v-p.c;return `<tr data-tk="${esc(tk)}" class="${tk===st.sel?'sel':''}"><td><b>${esc(tk)}</b></td><td>${p.q}</td><td>${fmt.format(p.c/p.q)}</td><td>${fmt.format(v)}</td><td class="${g>=0?'up':'dn'}">${sgn(g)}<br><small>${pct(g/p.c)}</small></td></tr>`}).join('');
+ const ops=B().ops;
+ $('ops').innerHTML=ops.length?ops.slice(0,80).map(o=>`<li><span class="t" style="background:var(${o.t==='Compra'?'--up':'--dn'})">${o.t}</span><span><b>${o.q} ${esc(o.tk)}</b> por ${sol(o.m)}${o.r!=null?` · <span class="${o.r>=0?'up':'dn'}">${sgn(o.r)}</span>`:''}</span><span>${dShort.format(D(o.d))}</span></li>`).join(''):'<li class="empty">Sin operaciones todavía.</li>';
+ $('src').textContent=(data.errors&&data.errors.length?`No cargaron algunas acciones (${data.errors.length}). `:'')+(st.mode==='live'?'Precios reales con retraso de unos 15 minutos; se actualizan solos cada minuto.':'Cierres reales de cada día. No puedes ver el futuro: avanza el tiempo y decide.');
+};
+
+const msg=(t,ok)=>{$('msg').textContent=t;$('msg').className='msg '+(ok?'up':'dn')};
+const trade=()=>{
+ const q=Math.floor(+$('qty').value||0),tk=st.sel,b=B();
+ if(q<1)return msg('Escribe una cantidad de al menos 1 acción.');
+ const m=q*pS(tk),f=fee(m);
+ if(st.side==='buy'){
+  if(m+f>b.cash)return msg(`No te alcanza: necesitas ${sol(m+f)} y tienes ${sol(b.cash)}.`);
+  b.cash-=m+f;const p=b.pos[tk]||{q:0,c:0};p.q+=q;p.c+=m+f;b.pos[tk]=p;
+  b.ops.unshift({d:today(),t:'Compra',tk,q,m:m+f});msg(`Compraste ${q} ${tk} por ${sol(m+f)}.`,true);
+ }else{
+  const p=b.pos[tk];if(!p||p.q<q)return msg(`Solo tienes ${p?p.q:0} acciones de ${tk}.`);
+  const avg=p.c/p.q,r=m-f-avg*q;b.cash+=m-f;p.q-=q;p.c-=avg*q;if(!p.q)delete b.pos[tk];
+  b.ops.unshift({d:today(),t:'Venta',tk,q,m:m-f,r});msg(`Vendiste ${q} ${tk}: ${r>=0?'ganaste':'perdiste'} ${sol(Math.abs(r))}.`,r>=0);
+ }
+ save();render()};
+
+let timer=null;
+const step=n=>{const b=st.past;if(b.i>=N()-1){setSpeed(0);return}b.i=Math.min(N()-1,b.i+n);if(b.i>=N()-1)setSpeed(0);render();save()};
+const setSpeed=v=>{st.speed=v;clearInterval(timer);timer=null;if(v&&st.mode==='past')timer=setInterval(()=>step(1),v===1?1500:300);render();save()};
+
+const load=async()=>{
+ try{
+  const r=await fetch('/api/quotes',{cache:'no-store'});
+  const j=await r.json();
+  if(!r.ok||!j.stocks)throw new Error((j.errors||[]).join(' · ')||'Sin datos');
+  const first=!data;data=j;
+  if(first){$('state').hidden=true;$('main').hidden=false;$('cap').value=B().cap}
+  render();
+ }catch(e){
+  if(!data){$('state').textContent='No se pudieron cargar los precios. Revisa tu conexión y recarga la página.';$('date').textContent='Sin conexión con la fuente de precios'}
+ }};
+
+document.addEventListener('click',e=>{
+ const q=e.target.closest('.q,tbody tr[data-tk]');if(q&&data){st.sel=q.dataset.tk;$('msg').textContent='';render();save();return}
+ const r=e.target.closest('[data-r]');if(r&&data){st.range=+r.dataset.r;render();save();return}
+ const m=e.target.closest('[data-m]');if(m&&data){st.mode=m.dataset.m;$('msg').textContent='';$('cap').value=B().cap;setSpeed(0);return}
+ const sp=e.target.closest('[data-s]');if(sp&&data)setSpeed(+sp.dataset.s)});
+$('skip').addEventListener('click',()=>data&&step(21));
+$('tBuy').addEventListener('click',()=>{st.side='buy';renderOrder()});
+$('tSell').addEventListener('click',()=>{st.side='sell';const p=B().pos[st.sel];if(p)$('qty').value=p.q;renderOrder()});
+$('qty').addEventListener('input',renderOrder);
+$('max').addEventListener('click',()=>{const p=pS(st.sel);$('qty').value=st.side==='buy'?Math.max(0,Math.floor(Math.min((B().cash-5)/p,B().cash/(p*1.005)))):(B().pos[st.sel]?.q||0);renderOrder()});
+$('go').addEventListener('click',trade);
+let armed=false;
+$('rst').addEventListener('click',()=>{
+ if(!armed){armed=true;$('rst').textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{armed=false;$('rst').textContent='Reiniciar este modo'},3000);return}
+ armed=false;$('rst').textContent='Reiniciar este modo';
+ st[st.mode]=book(Math.max(100,+$('cap').value||10000));msg('');setSpeed(0);
+ msg(`Empiezas con ${sol(B().cap)} en efectivo.`,true)});
+
+load();
+setInterval(()=>{if(st.mode==='live')load()},60000);
+}
+</script>
+</body>
+</html>
