@@ -710,7 +710,7 @@ function setAuth(m){
  $('aErr').textContent='';$('aErr').className='err';
 }
 $('aLogin').onclick=()=>setAuth('login');$('aSign').onclick=()=>setAuth('signup');$('aForgot').onclick=()=>setAuth('reset');
-const authMsg=m=>({'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','Email not confirmed':'Confirma tu correo antes de entrar.','Password should be at least 6 characters.':'La contraseña debe tener al menos 6 caracteres.','New password should be different from the old password.':'La nueva contraseña debe ser distinta de la anterior.'}[m]||m);
+const authMsg=m=>({'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','Email not confirmed':'Confirma tu correo antes de entrar.','Password should be at least 6 characters.':'La contraseña debe tener al menos 6 caracteres.','New password should be different from the old password.':'La nueva contraseña debe ser distinta de la anterior.'}[m]||(/rate limit/i.test(m)?'Se enviaron demasiados correos en poco tiempo. Espera una hora e inténtalo de nuevo.':/security purposes.*after (\d+) seconds/i.test(m)?'Por seguridad, espera '+m.match(/after (\d+) seconds/i)[1]+' segundos antes de volver a intentarlo.':m));
 $('aForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const mail=$('aMail').value.trim(),pass=$('aPass').value,name=$('aName').value.trim();
