@@ -1,4 +1,6 @@
-# Simulador de bolsa
+# Carhuaz Invest
+
+Simulador de bolsa
 
 App educativa tipo bróker (como Trii o Hapi) para que los jóvenes aprendan a invertir en acciones peruanas con **precios reales** y **dinero ficticio**.
 

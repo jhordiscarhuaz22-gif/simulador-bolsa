@@ -1,16 +1,16 @@
 {
-  "name": "Simulador de bolsa",
-  "short_name": "Simulador",
+  "name": "Carhuaz Invest",
+  "short_name": "Carhuaz",
   "description": "Aprende a invertir en acciones peruanas con precios reales y dinero ficticio.",
   "lang": "es-PE",
   "start_url": "/#inicio",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#dff1f7",
-  "theme_color": "#06222e",
+  "background_color": "#e9f5ee",
+  "theme_color": "#073b24",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

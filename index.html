@@ -3,35 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulador de bolsa</title>
+<title>Carhuaz Invest</title>
 <meta name="description" content="Aprende a invertir en acciones peruanas con precios reales y dinero ficticio.">
-<meta name="theme-color" content="#06222e">
+<meta name="theme-color" content="#073b24">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon-192.png">
+<link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Simulador">
+<meta name="apple-mobile-web-app-title" content="Carhuaz Invest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE a broker app for first-time investors: calm, clear, encouraging
+/* VOICE a broker app for first-time investors: calm, clear, encouraging (brand: Carhuaz Invest)
    IDEA a pocket broker like the apps they will use later: balance card, market list, order sheet
    PICTURE the portfolio value line on Inicio; the stock price chart on each detail screen
-   COLOUR ice ground, deep ink card, hot pink for actions; green up, red down
+   COLOUR mint ground, deep Andean green card, green actions, gold accent; green up, red down
    TYPE Space Grotesk for figures and titles + Inter for text
    LAYOUT one phone column (max 560px) with a fixed bottom tab bar; same column centred on a laptop */
 :root{color-scheme:light dark;
---bg:light-dark(#dff1f7,#06222e);
---card:light-dark(#ffffff,#0c3040);
---ink:light-dark(#06222e,#e4f3f8);
---soft:light-dark(#4b6470,#9dbac6);
---line:light-dark(#c4dde6,#1c4556);
---pink:#ff2e7e;
---up:light-dark(#0a8a5a,#3ad69a);
+--bg:light-dark(#e9f5ee,#05241a);
+--card:light-dark(#ffffff,#0b3123);
+--ink:light-dark(#0b2e1f,#e3f3ea);
+--soft:light-dark(#4d6b5c,#9cc2ad);
+--line:light-dark(#cfe5d8,#1d4a35);
+--pink:light-dark(#12a150,#2fbf75);
+--gold:#f5c542;
+--up:light-dark(#0a8a4a,#3ddc8a);
 --dn:light-dark(#d3343b,#ff6b70);
---hi:light-dark(#f0f8fb,#0f3a4c);
---hero:#06222e}
+--hi:light-dark(#f2faf5,#0f3b2a);
+--hero:#073b24}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
@@ -58,7 +59,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 /* boot and auth */
 .center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.brand svg{width:52px;height:52px;flex:none}
+.brand img{width:60px;height:60px;flex:none;box-shadow:0 6px 18px rgba(7,59,36,.25)}
 .authbox{width:100%;max-width:420px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--hi);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:6px}
 .seg button{border:0;background:none;min-height:40px;border-radius:10px;font-size:15px}
@@ -75,13 +76,13 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:var(--pink)}
 /* hero balance */
-.hero{background:var(--hero);color:#e9f6fa;border-radius:22px;padding:18px 18px 12px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#0f7a45,#073b24 70%);color:#eefaf3;border-radius:22px;padding:18px 18px 12px;margin-bottom:12px}
 .hero small{opacity:.75;font-weight:600;font-size:13px}
 .hero .big{font:700 clamp(34px,10vw,44px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:4px 0 6px;white-space:nowrap}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:15px}
-.hero .up{color:#3ad69a}.hero .dn{color:#ff8a8e}
+.hero .up{color:#7ef0b0}.hero .dn{color:#ffb0a8}
 .hero .fig{height:150px;margin:10px -6px 0}
-.hero .fig text{stroke:var(--hero);fill:#9dc3cf}
+.hero .fig text{stroke:#0a4a2e;fill:#bfe6cf}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .stat small{color:var(--soft);font-weight:600;font-size:13px}
@@ -167,8 +168,7 @@ nav.tabs a[aria-current=page]{color:var(--pink)}
 <div id="auth" class="center" hidden>
   <div class="authbox">
     <div class="brand">
-      <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#06222e"/><path d="M10 36 L21 25 L28 31 L42 16" fill="none" stroke="#ff2e7e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="16" r="4" fill="#3ad69a"/></svg>
-      <div><h1>Simulador de bolsa</h1><div class="soft small">Aprende a invertir con precios reales y dinero ficticio</div></div>
+      <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Carhuaz <span style="color:var(--pink);font-weight:500">Invest</span></h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
     </div>
     <div class="seg" role="group" aria-label="Acceso">
       <button type="button" id="aLogin" aria-pressed="true">Iniciar sesión</button>
@@ -196,7 +196,7 @@ nav.tabs a[aria-current=page]{color:var(--pink)}
 </div>
 
 <div id="app" hidden>
-  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="title">Inicio</h1></div></header>
+  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><img id="hLogo" src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"><h1 id="title">Inicio</h1></div></header>
   <main><div class="col" id="view"></div></main>
   <nav class="tabs" aria-label="Secciones"><div class="col">
     <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
@@ -302,15 +302,15 @@ function drawChart(svg){
  const L=4,R=56,T=10,B=24,w=W-L-R,hh=H-T-B;
  const X=i=>L+(vals.length<2?w:i/(vals.length-1)*w),Y=v=>T+(1-(v-mn)/(mx-mn))*hh;
  const upc=vals[vals.length-1]>=vals[0];
- const c=dark?(upc?'#3ad69a':'#ff8a8e'):(upc?'var(--up)':'var(--dn)'),hex=upc?'#0a8a5a':'#d3343b';
+ const c=dark?(upc?'#f5c542':'#ffb0a8'):(upc?'var(--up)':'var(--dn)'),hex=upc?'#0a8a5a':'#d3343b';
  const gid='g'+Math.random().toString(36).slice(2,7);
- let g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?(upc?'#3ad69a':'#ff8a8e'):hex}" stop-opacity=".25"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient></defs>`;
- for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${dark?'rgba(255,255,255,.12)':'var(--line)'}"/><text x="${W-2}" y="${y+4}" text-anchor="end" fill="${dark?'#9dc3cf':'var(--soft)'}">${fmt.format(v)}</text>`}
+ let g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?(upc?'#f5c542':'#ffb0a8'):hex}" stop-opacity=".25"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient></defs>`;
+ for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${dark?'rgba(255,255,255,.12)':'var(--line)'}"/><text x="${W-2}" y="${y+4}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${fmt.format(v)}</text>`}
  const d=vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
  g+=`<path d="${d}L${X(vals.length-1)} ${T+hh}L${L} ${T+hh}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`;
- if(avg){const y=Y(avg);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="#ff2e7e" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${L+4}" y="${y-7}" fill="#ff2e7e" font-weight="600">Tu costo ${fmt.format(avg)}</text>`}
- g+=`<circle cx="${X(vals.length-1)}" cy="${Y(vals[vals.length-1])}" r="5" fill="${c}" stroke="${dark?'#06222e':'var(--card)'}" stroke-width="2"/>`;
- g+=`<text x="${L}" y="${H-5}" fill="${dark?'#9dc3cf':'var(--soft)'}">${dShort.format(D(labs[0]))}</text><text x="${L+w}" y="${H-5}" text-anchor="end" fill="${dark?'#9dc3cf':'var(--soft)'}">${dShort.format(D(labs[labs.length-1]))}</text>`;
+ if(avg){const y=Y(avg);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 5"/><text x="${L+4}" y="${y-7}" fill="#d97706" font-weight="600">Tu costo ${fmt.format(avg)}</text>`}
+ g+=`<circle cx="${X(vals.length-1)}" cy="${Y(vals[vals.length-1])}" r="5" fill="${c}" stroke="${dark?'#0a4a2e':'var(--card)'}" stroke-width="2"/>`;
+ g+=`<text x="${L}" y="${H-5}" fill="${dark?'#bfe6cf':'var(--soft)'}">${dShort.format(D(labs[0]))}</text><text x="${L+w}" y="${H-5}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${dShort.format(D(labs[labs.length-1]))}</text>`;
  svg.innerHTML=g;
 }
 const ro=new ResizeObserver(es=>{for(const e of es)drawChart(e.target)});
@@ -450,7 +450,7 @@ const screens={
    <div class="err" id="pErr"></div><button type="button" id="pReset" style="width:100%">Reiniciar mi cuenta</button></div>
   <div class="card"><h2>Instálala en tu celular</h2><p class="small"><b>Android (Chrome):</b> menú ⋮ → Agregar a pantalla principal.<br><b>iPhone (Safari):</b> botón Compartir → Agregar a inicio.</p></div>
   <button type="button" id="pOut" style="width:100%;margin-bottom:12px">Cerrar sesión</button>
-  <p class="note">Simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
+  <p class="note">Carhuaz Invest es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
  }
 };
 
@@ -461,12 +461,12 @@ function render(){
  const h=(location.hash||'#inicio').slice(1),[name,arg]=h.split('/');
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
- $('title').innerHTML=r.title;$('back').hidden=!r.back;
+ $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;
  const tab={accion:'mercado',curso:'aprende',leccion:'aprende'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
- document.title=($('title').textContent||'Simulador')+' · Simulador de bolsa';
+ document.title=($('title').textContent||'Inicio')+' · Carhuaz Invest';
 }
 addEventListener('hashchange',()=>{closeSheet();render()});
 $('back').addEventListener('click',()=>history.length>1?history.back():(location.hash='#inicio'));
