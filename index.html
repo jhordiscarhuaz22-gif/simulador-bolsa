@@ -173,6 +173,9 @@ select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radi
 .mic{width:36px;height:36px;border-radius:10px;background:var(--hi);display:grid;place-items:center;color:var(--pink)}
 .menu .t{font-weight:700;display:block}.menu .s{font-size:13px;color:var(--soft);display:block}
 .qprog{height:6px;border-radius:3px;background:var(--hi);overflow:hidden;margin:4px 0 16px}.qprog i{display:block;height:100%;background:var(--pink);transition:width .2s}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:10px;color:var(--soft)}
+.srch input{border:0;background:none;padding:0;min-height:48px;outline:none}
+.srch:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 25%,transparent)}
 .mixbar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 8px}
 @media(min-width:700px){main .col{padding-top:8px}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
@@ -246,14 +249,15 @@ const dDay=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'
 const dTime=new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
 const fee=m=>Math.max(5,m*.005);
 const COLORS={BAP:'#1d4e9e',IFS:'#0a8a8a',SCCO:'#c0612b',BVN:'#b08a1e',FERREYC1:'#d4a017',ALICORC1:'#d3343b',UNACEMC1:'#5b6b7a',CPACASC1:'#3c8d5a'};
-const col=tk=>COLORS[tk]||'#5b5fc7';
+const PAL=['#1d4e9e','#0a8a8a','#c0612b','#b08a1e','#7a4bc2','#d3343b','#2f7d4f','#5b6b7a','#c2417a','#3a6fd8'];
+const col=tk=>COLORS[tk]||PAL[[...String(tk)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%PAL.length];
 const CURSOS=window.CURSOS||[];
 const LECC=CURSOS.flatMap(c=>c.lecciones.map(l=>({...l,curso:c})));
 
 const cfg=window.APP_CONFIG||{};
 let sb=null;
 let user=null,cuenta=null,pos=[],ops=[],prog=new Set(),mkt=null;
-let range=132,filt='todas',tabCartera='posiciones',authMode='login';
+let range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',mq='',mres=null;
 const quizState={};
 const RIESGO=[
  {q:'¿Cuál es tu principal objetivo al invertir?',ops:['Proteger mi dinero, aunque gane poco','Hacerlo crecer de forma moderada','Hacerlo crecer lo más posible, aunque haya altibajos']},
@@ -290,16 +294,37 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(t
 const show=id=>{for(const k of ['boot','auth','newpass','app'])$(k).hidden=k!==id};
 
 /* ---------- market ---------- */
-const stock=tk=>mkt&&mkt.stocks.find(s=>s.tk===tk);
+const stock=tk=>mkt&&mkt.items[tk];
 const rate=s=>s.cur==='USD'?mkt.fx.now:1;
 const pSol=s=>s.price*rate(s);
 const chg=s=>s.price/s.prev-1;
 const marketOpen=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Lima'}));const d=n.getDay(),m=n.getHours()*60+n.getMinutes();return d>0&&d<6&&m>=510&&m<=900};
-async function loadMarket(){
- const r=await fetch('/api/quotes',{cache:'no-store'});
+async function fetchMarket(ids,hist){
+ const qs=new URLSearchParams();if(ids)qs.set('ids',ids.join(','));if(hist)qs.set('hist','1');
+ const r=await fetch('/api/market?'+qs,{cache:'no-store'});
  const j=await r.json();
- if(!r.ok||!j.stocks)throw new Error('No se pudieron cargar los precios');
- mkt=j;
+ if(!r.ok||!j.items)throw new Error(j.error||'No se pudieron cargar los precios');
+ return j;
+}
+function merge(j){
+ if(!mkt)mkt={items:{},fx:{}};
+ mkt.updated=j.updated;mkt.errors=j.errors;
+ mkt.fx=Object.assign(mkt.fx||{},j.fx);
+ for(const it of j.items){it.tk=it.id;const old=mkt.items[it.id];mkt.items[it.id]=Object.assign(old||{},it)}
+}
+async function loadMarket(){
+ merge(await fetchMarket(null,false));
+ const extra=pos.map(p=>p.tk).filter(t=>!mkt.items[t]);
+ if(extra.length)merge(await fetchMarket(extra,false));
+}
+const histPending=new Set(),histTried=new Set();
+async function ensureHist(ids){
+ ids=ids.filter(t=>!(mkt.items[t]&&mkt.items[t].pts)&&!histPending.has(t)&&!histTried.has(t));
+ if(!ids.length){if(mkt.fx.pts||histTried.has('SHY')||histPending.has('SHY'))return;ids=['SHY']}
+ ids.forEach(t=>{histPending.add(t);histTried.add(t)});
+ try{merge(await fetchMarket(ids,true))}catch(e){console.warn(e)}
+ finally{ids.forEach(t=>histPending.delete(t))}
+ render();
 }
 
 /* ---------- account ---------- */
@@ -315,22 +340,32 @@ async function loadAccount(){
  if(p.error)throw p.error;if(o.error)throw o.error;
  pos=p.data||[];ops=o.data||[];prog=new Set((g.data||[]).map(x=>x.leccion));
 }
-const held=()=>pos.filter(p=>stock(p.tk));
+const held=()=>pos.filter(p=>stock(p.tk)&&stock(p.tk).price);
 const valor=()=>+cuenta.efectivo+held().reduce((a,p)=>a+p.cantidad*pSol(stock(p.tk)),0);
 const hoy=()=>held().reduce((a,p)=>{const s=stock(p.tk);return a+p.cantidad*(s.price-s.prev)*rate(s)},0);
 const realizado=()=>ops.reduce((a,o)=>a+(+o.resultado||0),0);
 const comisiones=()=>ops.reduce((a,o)=>a+(+o.comision||0),0);
 
 function serieCartera(){
- const d0=limaDay(cuenta.creado),dates=mkt.dates,today=limaDay(Date.now());
+ const d0=limaDay(cuenta.creado),today=limaDay(Date.now());
  const asc=[...ops].sort((a,b)=>a.fecha<b.fecha?-1:1);
- let cash=+cuenta.capital;const h={};let k=0;const vals=[],labs=[];
- const apply=o=>{const q=+o.cantidad;if(o.tipo==='compra'){cash-=+o.monto+ +o.comision;h[o.tk]=(h[o.tk]||0)+q}else{cash+=+o.monto-+o.comision;h[o.tk]=(h[o.tk]||0)-q}};
- for(let i=0;i<dates.length;i++){
-  if(dates[i]<d0)continue;
-  while(k<asc.length&&limaDay(asc[k].fecha)<=dates[i])apply(asc[k++]);
-  let v=cash;for(const tk in h){const s=stock(tk);if(s&&h[tk])v+=h[tk]*s.hist[i]*(s.cur==='USD'?mkt.fx.hist[i]:1)}
-  vals.push(v);labs.push(dates[i]);
+ const tks=[...new Set(asc.map(o=>o.tk))];
+ const need=tks.filter(t=>!(stock(t)&&stock(t).pts));
+ if(need.some(t=>!histTried.has(t))||(!mkt.fx.pts&&!histTried.has('SHY'))){ensureHist(need);return null}
+ if(!mkt.fx.pts||tks.some(t=>!(stock(t)&&stock(t).pts)))return {vals:[+cuenta.capital,valor()],labs:[d0,today]};
+ const ff=pts=>{const m=new Map(pts);return m};
+ const maps={};for(const t of tks)maps[t]=ff(stock(t).pts);
+ const fxm=ff(mkt.fx.pts),last={},lastFx={v:mkt.fx.pts[0][1]};
+ const dates=[...new Set([...mkt.fx.pts.map(p=>p[0]),...tks.flatMap(t=>stock(t).pts.map(p=>p[0]))])].sort();
+ let cash=+cuenta.capital;const hq={};let k=0;const vals=[],labs=[];
+ const apply=o=>{const q=+o.cantidad;if(o.tipo==='compra'){cash-=+o.monto+ +o.comision;hq[o.tk]=(hq[o.tk]||0)+q}else{cash+=+o.monto-+o.comision;hq[o.tk]=(hq[o.tk]||0)-q}};
+ for(const d of dates){
+  for(const t of tks)if(maps[t].has(d))last[t]=maps[t].get(d);
+  if(fxm.has(d))lastFx.v=fxm.get(d);
+  if(d<d0)continue;
+  while(k<asc.length&&limaDay(asc[k].fecha)<=d)apply(asc[k++]);
+  let v=cash;for(const t in hq){if(hq[t]&&last[t]!=null)v+=hq[t]*last[t]*(stock(t).cur==='USD'?lastFx.v:1)}
+  vals.push(v);labs.push(d);
  }
  if(labs[labs.length-1]===today){vals.pop();labs.pop()}
  vals.push(valor());labs.push(today);
@@ -365,16 +400,39 @@ function mountCharts(){for(const s of document.querySelectorAll('svg[data-chart]
 /* ---------- pieces ---------- */
 const logo=tk=>`<span class="logo" style="background:${col(tk)}">${esc(tk.slice(0,3))}</span>`;
 const stockRow=s=>{const c=chg(s);return `<a class="item" href="#accion/${esc(s.tk)}">${logo(s.tk)}<span><span class="t">${esc(s.nm)}</span><span class="s">${esc(s.tk)} · ${esc(s.sec)}</span></span><span class="r">${money(s.price,s.cur)}<small class="${cls(c)}">${pct(c)}</small></span></a>`};
-const posRow=p=>{const s=stock(p.tk),v=p.cantidad*pSol(s),g=v-p.costo;return `<a class="item" href="#accion/${esc(p.tk)}">${logo(p.tk)}<span><span class="t">${esc(s.nm)}</span><span class="s">${p.cantidad} acciones · costo ${sol(p.costo/p.cantidad)}</span></span><span class="r">${sol(v)}<small class="${cls(g)}">${sgn(g)} (${pct(g/p.costo)})</small></span></a>`};
+const posRow=p=>{const s=stock(p.tk),v=p.cantidad*pSol(s),g=v-p.costo;return `<a class="item" href="#accion/${esc(p.tk)}">${logo(p.tk)}<span><span class="t">${esc(s.nm)}</span><span class="s">${p.cantidad} ${unidad(p.tk,p.cantidad)} · costo ${sol(p.costo/p.cantidad)}</span></span><span class="r">${sol(v)}<small class="${cls(g)}">${sgn(g)} (${pct(g/p.costo)})</small></span></a>`};
 const opRow=o=>{const s=stock(o.tk),buy=o.tipo==='compra';return `<div class="item">${logo(o.tk)}<span><span class="t">${buy?'Compra':'Venta'} de ${o.cantidad} ${esc(o.tk)}</span><span class="s">${money(+o.precio,o.moneda)} c/u · ${dTime.format(new Date(o.fecha))}${o.moneda==='USD'?' · TC '+fx3.format(+o.tc):''}</span></span><span class="r">${buy?'−':'+'}${sol(buy?+o.monto+ +o.comision:+o.monto-+o.comision)}${o.resultado!=null?`<small class="${cls(+o.resultado)}">${+o.resultado>=0?'Ganaste':'Perdiste'} ${sol(Math.abs(+o.resultado))}</small>`:`<small class="soft">Comisión ${sol(+o.comision)}</small>`}</span></div>`};
 const statusLine=()=>`<div class="status"><span class="dot ${marketOpen()?'on':''}"></span>${marketOpen()?'Mercado abierto':'Mercado cerrado · se usa el último precio'} · act. ${dTime.format(new Date(mkt.updated))}</div>`;
+const unidad=(tk,n)=>{const s=stock(tk);return (s&&(s.cat==='bonos'||s.cat==='etf'||/ETF/.test(s.sec||'')))?(n===1?'participación':'participaciones'):(n===1?'acción':'acciones')};
 const nextLesson=()=>LECC.find(l=>!prog.has(l.id));
+const CATINFO={bonos:'Fondos que reúnen cientos de bonos. Su precio sube cuando bajan las tasas de interés y baja cuando suben. Suelen moverse menos que las acciones y pagan intereses mensuales.',etf:'Un ETF es un fondo que compras como una acción y que contiene muchas empresas a la vez: diversificas con una sola compra.',eeuu:'Empresas de la bolsa de Nueva York. Cotizan en dólares: tu resultado también depende del tipo de cambio.',lima:'Principales empresas que cotizan en la Bolsa de Valores de Lima.'};
+function marketList(){
+ const all=Object.values(mkt.items).filter(s=>s.price);
+ if(mq){
+  const n=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=n(mq);
+  const local=all.filter(s=>n(s.id).includes(q)||n(s.nm).includes(q));
+  const ids=new Set(local.map(s=>s.id));
+  const remote=(mres&&mres.q===mq?mres.results:[]).filter(r=>!ids.has(r.id));
+  if(!local.length&&!remote.length)return `<div class="card empty">${mres&&mres.q===mq?'No encontramos resultados. Prueba con el nombre en inglés o el ticker (por ejemplo, AAPL).':'Buscando…'}</div>`;
+  return `${local.length?`<div class="list">${local.map(stockRow).join('')}</div>`:''}${remote.length?`<div class="sec"><h3>Más resultados en EE. UU.</h3></div><div class="list">${remote.map(r=>`<a class="item" href="#accion/${encodeURIComponent(r.id)}">${logo(r.id)}<span><span class="t">${esc(r.nm)}</span><span class="s">${esc(r.id)} · ${esc(r.sec)}</span></span><span class="r soft">Ver ›</span></a>`).join('')}</div>`:''}${mres&&mres.q===mq?'':'<p class="note">Buscando más resultados…</p>'}`;
+ }
+ if(mcat==='mias'){const hp=held();return hp.length?`<div class="list">${hp.map(p=>stockRow(stock(p.tk))).join('')}</div>`:'<div class="card empty">Aún no tienes inversiones.</div>'}
+ const list=all.filter(s=>s.cat===mcat);
+ const g={};for(const s of list)(g[s.sec]=g[s.sec]||[]).push(s);
+ return `<p class="soft small" style="margin:0 2px 8px">${esc(CATINFO[mcat]||'')}</p>`+Object.entries(g).map(([k,a])=>`<div class="sec"><h3>${esc(k)}</h3></div><div class="list">${a.map(stockRow).join('')}</div>`).join('');
+}
+let searchT=null;
+function doSearch(){
+ const q=mq;clearTimeout(searchT);
+ if(!q){mres=null;return}
+ searchT=setTimeout(async()=>{try{const r=await fetch('/api/search?q='+encodeURIComponent(q));const j=await r.json();if(q===mq){mres={q,results:j.results||[]};const el=$('mlist');if(el)el.innerHTML=marketList()}}catch(e){mres={q,results:[]}}},350);
+}
 
 /* ---------- screens ---------- */
 const screens={
  inicio(){
   const v=valor(),pl=v-cuenta.capital,d=hoy(),nm=cuenta.nombre||user.user_metadata?.nombre||'';
-  const top=[...mkt.stocks].sort((a,b)=>Math.abs(chg(b))-Math.abs(chg(a))).slice(0,3);
+  const top=Object.values(mkt.items).filter(s=>s.cat==='lima'&&s.price&&s.prev).sort((a,b)=>Math.abs(chg(b))-Math.abs(chg(a))).slice(0,3);
   const nl=nextLesson();
   const hp=held().sort((a,b)=>b.cantidad*pSol(stock(b.tk))-a.cantidad*pSol(stock(a.tk))).slice(0,3);
   return {title:nm?`Hola, ${esc(nm.split(' ')[0])}`:'Inicio',html:`
@@ -389,39 +447,48 @@ const screens={
   ${nl?`<a class="card course" href="#leccion/${nl.id}" style="text-decoration:none;color:inherit"><span class="logo" style="background:${nl.curso.color};width:52px;height:52px">${esc(String(prog.size+1))}</span><span><span class="soft small">Sigue aprendiendo · ${nl.min} min</span><h3>${esc(nl.titulo)}</h3><span class="soft small">${esc(nl.curso.titulo)}</span></span></a>`:''}
   <div class="sec"><h2 style="margin:0">Tus inversiones</h2><a href="#cartera">Ver todo</a></div>
   ${hp.length?`<div class="list">${hp.map(posRow).join('')}</div>`:`<div class="card empty">Aún no tienes acciones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Haz tu primera compra</a></div>`}
-  <div class="sec"><h2 style="margin:0">Lo que más se movió hoy</h2><a href="#mercado">Mercado</a></div>
+  <div class="sec"><h2 style="margin:0">Lo que más se movió hoy en Lima</h2><a href="#mercado">Mercado</a></div>
   <div class="list">${top.map(stockRow).join('')}</div>`,
-  after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();s._data={vals:r.vals,labs:r.labs,dark:true}}};
+  after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();if(r)s._data={vals:r.vals,labs:r.labs,dark:true}}};
  },
  mercado(){
-  const g={};for(const s of mkt.stocks)(g[s.sec]=g[s.sec]||[]).push(s);
+  const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['etf','ETF'],['bonos','Bonos'],['mias','Mis inversiones']];
   return {title:'Mercado',html:`${statusLine()}
-  ${Object.entries(g).map(([k,a])=>`<div class="sec"><h3>${esc(k)}</h3></div><div class="list">${a.map(stockRow).join('')}</div>`).join('')}
-  <p class="note">Tipo de cambio: S/ ${fx3.format(mkt.fx.now)} por dólar. Precios con unos 15 minutos de retraso.${mkt.errors&&mkt.errors.length?' Algunas acciones no cargaron.':''}</p>`};
+  <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Busca una empresa, ticker o fondo" value="${esc(mq)}" autocomplete="off" enterkeyhint="search" aria-label="Buscar"></div>
+  <div class="chips" role="group" aria-label="Categoría" id="mcats" ${mq?'hidden':''}>${CATS.map(([k,l])=>`<button type="button" data-mcat="${k}" aria-pressed="${mcat===k}">${l}</button>`).join('')}</div>
+  <div id="mlist">${marketList()}</div>
+  <p class="note">Tipo de cambio: S/ ${fx3.format(mkt.fx.now)} por dólar. Precios con unos 15 minutos de retraso. En el buscador encuentras miles de acciones y ETF de EE. UU.</p>`};
  },
  accion(tk){
-  const s=stock(tk);if(!s)return screens.mercado();
-  const p=pos.find(x=>x.tk===tk),n=Math.min(range,s.hist.length);
-  const vals=s.hist.slice(-n);if(mkt.dates[mkt.dates.length-1]===limaDay(Date.now()))vals[vals.length-1]=s.price;else vals.push(s.price);
-  const labs=mkt.dates.slice(-n);if(labs.length<vals.length)labs.push(limaDay(Date.now()));
+  const s=stock(tk);
+  if(!s||!s.pts){
+   if(!histPending.has(tk)&&!histTried.has(tk))ensureHist([tk]).then(()=>{if(!stock(tk)||!stock(tk).pts){mkt.items[tk]=Object.assign(stock(tk)||{id:tk,tk},{_fail:true});render()}});
+   return {title:esc(tk),back:true,html:(s&&s._fail)?'<div class="card empty">No pudimos cargar este instrumento. Puede que no cotice en soles ni en dólares o que no esté disponible.</div>':'<div class="card empty">Cargando precios…</div>'};
+  }
+  const p=pos.find(x=>x.tk===tk),n=Math.min(range,s.pts.length);
+  const today=limaDay(Date.now()),sl=s.pts.slice(-n);
+  const vals=sl.map(x=>x[1]),labs=sl.map(x=>x[0]);
+  if(labs[labs.length-1]===today)vals[vals.length-1]=s.price;else{vals.push(s.price);labs.push(today)}
   const rr=vals[vals.length-1]/vals[0]-1,c=chg(s);
-  const hi=Math.max(...s.hist),lo=Math.min(...s.hist);
+  const closes=s.pts.map(x=>x[1]),hi=Math.max(...closes),lo=Math.min(...closes);
   const mine=ops.filter(o=>o.tk===tk).slice(0,5);
   return {title:esc(s.tk),back:true,html:`<div class="withdock">
   <div class="card dhead">
    <div class="soft small">${esc(s.nm)} · ${esc(s.sec)}</div>
+   ${CATINFO[s.cat]&&s.cat!=='lima'?`<p class="soft small" style="margin:4px 0 0">${esc(CATINFO[s.cat])}</p>`:''}
    <div class="big">${money(s.price,s.cur)}</div>
    <div style="font-weight:600"><span class="${cls(c)}">${pct(c)} hoy</span> · <span class="${cls(rr)}">${pct(rr)} en el periodo</span></div>
    <div class="fig" style="margin-top:8px"><svg data-chart="accion" role="img" aria-label="Precio de ${esc(s.nm)}"></svg></div>
    <div class="ranges" role="group" aria-label="Periodo">${[[22,'1M'],[66,'3M'],[132,'6M'],[260,'1A']].map(([r,l])=>`<button type="button" data-range="${r}" aria-pressed="${r===range}">${l}</button>`).join('')}</div>
   </div>
   ${p?`<div class="card"><h2>Tu posición</h2><div class="kv">
-   <span>Acciones</span><span>${p.cantidad}</span>
+   <span>Cantidad</span><span>${p.cantidad} ${unidad(tk,p.cantidad)}</span>
    <span>Costo promedio</span><span>${sol(p.costo/p.cantidad)}</span>
    <span>Valor actual</span><span>${sol(p.cantidad*pSol(s))}</span>
    <span>Ganancia</span><span class="${cls(p.cantidad*pSol(s)-p.costo)}">${sgn(p.cantidad*pSol(s)-p.costo)}</span></div></div>`:''}
   <div class="card"><h2>Datos</h2><div class="kv">
    <span>Moneda</span><span>${s.cur==='USD'?'Dólares (US$)':'Soles (S/)'}</span>
+   ${s.exch?`<span>Bolsa</span><span>${esc(s.exch)}</span>`:''}
    ${s.cur==='USD'?`<span>Precio en soles</span><span>${sol(pSol(s))}</span>`:''}
    <span>Cierre anterior</span><span>${money(s.prev,s.cur)}</span>
    <span>Máximo del año</span><span>${money(hi,s.cur)}</span>
@@ -598,8 +665,8 @@ function drawSheet(msg){
  $('sheetRoot').innerHTML=`<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="${buy?'Comprar':'Vender'} ${esc(s.tk)}">
   <div class="grab"></div>
   <h2>${buy?'Comprar':'Vender'} ${esc(s.nm)}</h2>
-  <div class="soft small">${buy?`Efectivo disponible: ${sol(+cuenta.efectivo)}`:`Tienes ${p?p.cantidad:0} acciones`}</div>
-  <label for="oq">Cantidad de acciones</label>
+  <div class="soft small">${buy?`Efectivo disponible: ${sol(+cuenta.efectivo)}`:`Tienes ${p?p.cantidad:0} ${unidad(s.tk,2)}`}</div>
+  <label for="oq">Cantidad de ${unidad(s.tk,2)}</label>
   <div class="stepper"><button type="button" id="om" aria-label="Menos">−</button><input id="oq" type="number" inputmode="numeric" min="1" step="1" value="${q}"><button type="button" id="op" aria-label="Más">+</button><button type="button" id="ox">Máx</button></div>
   <div class="lines">
    <div><span>Precio por acción</span><span>${money(s.price,s.cur)}</span></div>
@@ -640,6 +707,7 @@ $('view').addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.order)return openSheet(t.dataset.order);
  if(t.dataset.range){range=+t.dataset.range;return render()}
+ if(t.dataset.mcat){mcat=t.dataset.mcat;return render()}
  if(t.dataset.tabc){tabCartera=t.dataset.tabc;return render()}
  if(t.dataset.filt){filt=t.dataset.filt;return render()}
  if(t.dataset.q!=null){
@@ -665,6 +733,7 @@ $('view').addEventListener('click',async e=>{
  }
 });
 
+$('view').addEventListener('input',e=>{if(e.target.id!=='mq')return;mq=e.target.value.trim();$('mcats').hidden=!!mq;doSearch();$('mlist').innerHTML=marketList()});
 $('view').addEventListener('change',async e=>{
  if(e.target.id!=='fFoto'||!e.target.files[0])return;
  const f=e.target.files[0],er=$('fErr');er.textContent='';

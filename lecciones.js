@@ -359,3 +359,60 @@ window.CURSOS = [
     ],
   },
 ];
+
+window.CURSOS.splice(2, 0, {
+  id: 'bonos',
+  titulo: 'Bonos y renta fija',
+  desc: 'Prestarle a un gobierno o empresa a cambio de intereses.',
+  color: '#2f6fb5',
+  lecciones: [
+    {
+      id: 'bono',
+      titulo: '¿Qué es un bono?',
+      min: 3,
+      texto: [
+        'Un bono es un préstamo que tú le haces a un gobierno o a una empresa. A cambio, te pagan intereses periódicos (llamados cupones) y te devuelven el dinero en una fecha fija, el vencimiento.',
+        'Por eso se llama renta fija: sabes de antemano cuánto te pagarán si esperas hasta el vencimiento y el emisor cumple.',
+        'El Perú emite Bonos Soberanos en soles a través del Ministerio de Economía y Finanzas, y muchas empresas peruanas emiten bonos corporativos.',
+      ],
+      ejemplo: 'Compras un bono de S/ 1 000 con cupón de 6 % anual a 5 años: recibes S/ 60 cada año y, al final del quinto año, te devuelven tus S/ 1 000.',
+      clave: 'Con una acción eres socio; con un bono eres prestamista.',
+      quiz: [
+        { q: '¿Qué es el cupón de un bono?', ops: ['El interés que paga el bono', 'Un descuento para comprar acciones', 'Un impuesto'], ok: 0, exp: 'El cupón es el interés periódico que recibe quien tiene el bono.' },
+        { q: 'Si compras un bono, eres…', ops: ['Socio de la empresa', 'Prestamista del emisor', 'Cliente del banco'], ok: 1, exp: 'El bono es una deuda: le prestas dinero al emisor.' },
+      ],
+    },
+    {
+      id: 'tasas',
+      titulo: 'Precio del bono y tasas de interés',
+      min: 3,
+      texto: [
+        'Si vendes un bono antes de su vencimiento, su precio puede haber cambiado. La regla principal: cuando las tasas de interés suben, el precio de los bonos que ya existen baja, y cuando las tasas bajan, sube.',
+        'Pasa porque un bono antiguo con cupón bajo se vuelve menos atractivo frente a bonos nuevos que pagan más.',
+        'Los bonos de largo plazo reaccionan mucho más a los cambios de tasa que los de corto plazo. En el simulador puedes compararlo: SHY (1 a 3 años) se mueve poco y TLT (más de 20 años) se mueve mucho.',
+      ],
+      ejemplo: 'Tienes un bono que paga 4 %. Si salen bonos nuevos que pagan 6 %, nadie querrá el tuyo al mismo precio: para venderlo tendrás que bajarlo.',
+      clave: 'Tasas arriba, precios de bonos abajo (y al revés).',
+      quiz: [
+        { q: 'Si las tasas de interés suben, el precio de los bonos existentes tiende a…', ops: ['Subir', 'Bajar', 'No cambiar'], ok: 1, exp: 'Los bonos antiguos pagan menos que los nuevos, así que su precio cae.' },
+        { q: '¿Qué bono se mueve más cuando cambian las tasas?', ops: ['Uno que vence en 1 año', 'Uno que vence en 25 años', 'Se mueven igual'], ok: 1, exp: 'Mientras más largo el plazo, más sensible es el precio a las tasas.' },
+      ],
+    },
+    {
+      id: 'riesgobonos',
+      titulo: 'Riesgo de crédito y fondos de bonos',
+      min: 3,
+      texto: [
+        'El riesgo de crédito es la posibilidad de que el emisor no pague. Las agencias calificadoras ponen notas: las más altas indican menos riesgo y pagan menos interés; las más bajas (alto rendimiento) pagan más porque arriesgas más.',
+        'Comprar un bono suelto suele requerir montos altos. Por eso muchas personas usan fondos de bonos (ETF), que reúnen cientos de bonos en una sola compra y pagan intereses cada mes.',
+        'En el simulador, la sección Bonos tiene fondos reales: del Tesoro de EE. UU., de empresas y de países emergentes, que incluyen bonos del Perú.',
+      ],
+      ejemplo: 'Un fondo de bonos de alto rendimiento (HYG) paga más interés que uno del Tesoro (SHY), pero puede caer más si la economía empeora.',
+      clave: 'Más interés significa más riesgo de no cobrar.',
+      quiz: [
+        { q: '¿Por qué un bono de alto rendimiento paga más interés?', ops: ['Porque es más seguro', 'Porque hay más riesgo de que no paguen', 'Porque vence antes'], ok: 1, exp: 'El mayor interés compensa el mayor riesgo de impago.' },
+        { q: '¿Qué ventaja tiene un fondo de bonos (ETF)?', ops: ['Garantiza ganancias', 'Diversifica entre muchos bonos con poco dinero', 'No tiene riesgo'], ok: 1, exp: 'Con una compra tienes una parte de cientos de bonos.' },
+      ],
+    },
+  ],
+});
