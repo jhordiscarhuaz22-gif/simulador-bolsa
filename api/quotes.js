@@ -31,7 +31,9 @@ async function chart(sym) {
   const time = m.regularMarketTime ?? Math.floor(Date.now() / 1000);
   const lastIsToday = pts[pts.length - 1][0] === day(time);
   const prev = lastIsToday && pts.length > 1 ? pts[pts.length - 2][1] : pts[pts.length - 1][1];
-  return { cur: m.currency || 'USD', price, prev, time, pts };
+  // Yahoo a veces marca las acciones de Lima (.LM) en USD aunque coticen en soles.
+  const cur = sym.endsWith('.LM') ? 'PEN' : (m.currency || 'USD');
+  return { cur, price, prev, time, pts };
 }
 
 // Alinea una serie a la lista común de fechas, rellenando huecos con el último valor conocido.
