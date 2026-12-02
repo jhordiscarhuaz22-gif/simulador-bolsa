@@ -158,6 +158,22 @@ nav.tabs a[aria-current=page]{color:var(--pink)}
 .opt.wrong{border-color:var(--dn);background:color-mix(in srgb,var(--dn) 12%,var(--card))}
 .badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--up)}
 .note{font-size:13px;color:var(--soft);text-align:center;margin:18px 8px}
+select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.pw{position:relative}.pw input{padding-right:52px}
+.eye{position:absolute;right:4px;top:2px;min-height:44px;width:44px;padding:0;border:0;background:none;color:var(--soft);display:grid;place-items:center}
+.av{border-radius:50%;object-fit:cover;background:var(--pink);color:#fff;display:inline-grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;flex:none;overflow:hidden}
+.avbtn{margin-left:auto;padding:0;border:0;background:none;min-height:40px;border-radius:50%}
+.phead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 0 4px}
+.phead .av{width:96px;height:96px;font-size:34px;border:4px solid var(--card);box-shadow:0 6px 18px rgba(7,59,36,.18)}
+.camb{position:relative;display:inline-block}
+.camb label{position:absolute;right:-2px;bottom:-2px;margin:0;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;cursor:pointer;border:3px solid var(--card)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
+.menu a,.menu button.mi{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);text-decoration:none;color:inherit;min-height:60px;width:100%;background:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;text-align:left;font-weight:500}
+.menu>:first-child{border-top:0}
+.mic{width:36px;height:36px;border-radius:10px;background:var(--hi);display:grid;place-items:center;color:var(--pink)}
+.menu .t{font-weight:700;display:block}.menu .s{font-size:13px;color:var(--soft);display:block}
+.qprog{height:6px;border-radius:3px;background:var(--hi);overflow:hidden;margin:4px 0 16px}.qprog i{display:block;height:100%;background:var(--pink);transition:width .2s}
+.mixbar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 8px}
 @media(min-width:700px){main .col{padding-top:8px}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
 </style>
@@ -177,7 +193,7 @@ nav.tabs a[aria-current=page]{color:var(--pink)}
     <form id="aForm" novalidate>
       <div id="nameWrap" hidden><label for="aName">Tu nombre</label><input id="aName" autocomplete="given-name" maxlength="60"></div>
       <label for="aMail">Correo</label><input id="aMail" type="email" autocomplete="email" inputmode="email" required>
-      <div id="passWrap"><label for="aPass">Contraseña</label><input id="aPass" type="password" autocomplete="current-password" minlength="6" required></div>
+      <div id="passWrap"><label for="aPass">Contraseña</label><div class="pw"><input id="aPass" type="password" autocomplete="current-password" minlength="6" required><button type="button" class="eye" aria-label="Mostrar contraseña"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <div class="err" id="aErr" role="alert"></div>
       <button class="pri" id="aGo" type="submit">Iniciar sesión</button>
     </form>
@@ -189,14 +205,14 @@ nav.tabs a[aria-current=page]{color:var(--pink)}
 <div id="newpass" class="center" hidden>
   <form class="authbox" id="npForm">
     <h1>Nueva contraseña</h1>
-    <label for="npPass">Escribe tu nueva contraseña</label><input id="npPass" type="password" autocomplete="new-password" minlength="6" required>
+    <label for="npPass">Escribe tu nueva contraseña</label><div class="pw"><input id="npPass" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" aria-label="Mostrar contraseña"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="err" id="npErr" role="alert"></div>
     <button class="pri" type="submit">Guardar contraseña</button>
   </form>
 </div>
 
 <div id="app" hidden>
-  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><img id="hLogo" src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"><h1 id="title">Inicio</h1></div></header>
+  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><img id="hLogo" src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"><h1 id="title">Inicio</h1><a href="#perfil" class="avbtn" id="hAv" aria-label="Mi perfil"></a></div></header>
   <main><div class="col" id="view"></div></main>
   <nav class="tabs" aria-label="Secciones"><div class="col">
     <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
@@ -239,6 +255,36 @@ let sb=null;
 let user=null,cuenta=null,pos=[],ops=[],prog=new Set(),mkt=null;
 let range=132,filt='todas',tabCartera='posiciones',authMode='login';
 const quizState={};
+const RIESGO=[
+ {q:'¿Cuál es tu principal objetivo al invertir?',ops:['Proteger mi dinero, aunque gane poco','Hacerlo crecer de forma moderada','Hacerlo crecer lo más posible, aunque haya altibajos']},
+ {q:'¿En cuánto tiempo crees que necesitarás el dinero que inviertes?',ops:['En menos de 1 año','Entre 1 y 5 años','En más de 5 años']},
+ {q:'Si tu inversión cae 20 % en un mes, ¿qué harías?',ops:['Vendo todo para no perder más','Espero a que se recupere','Aprovecho y compro más']},
+ {q:'¿Qué experiencia tienes invirtiendo?',ops:['Ninguna','Cuentas de ahorro, depósitos a plazo o fondos mutuos','Acciones, ETF u otros instrumentos de bolsa']},
+ {q:'¿Qué resultado posible para un año prefieres?',ops:['Ganar entre 2 % y 4 %, sin perder nunca','Ganar hasta 10 % o perder hasta 5 %','Ganar hasta 25 % o perder hasta 15 %']},
+ {q:'¿Tienes un fondo de emergencia?',ops:['No','Sí, pero cubre menos de 3 meses de gastos','Sí, cubre 3 meses de gastos o más']},
+ {q:'¿Qué parte de tus ingresos podrías invertir sin afectar tus gastos?',ops:['Menos del 5 %','Entre 5 % y 15 %','Más del 15 %']},
+ {q:'Cuando escuchas la palabra "riesgo", piensas en…',ops:['Pérdida','Incertidumbre','Oportunidad']},
+];
+const PERFILES={
+ Conservador:{color:'#2f6fb5',txt:'Priorizas cuidar tu dinero sobre ganar mucho. Las caídas fuertes te incomodan y prefieres resultados estables.',mix:[['Efectivo y depósitos',60],['Acciones estables (bancos y consumo)',40]],tips:['Empieza con montos pequeños y empresas grandes y conocidas.','Revisa la lección "Riesgo y rentabilidad" en Aprende.']},
+ Moderado:{color:'#12a150',txt:'Aceptas algunas subidas y bajadas a cambio de una mejor rentabilidad, pensando en el mediano plazo.',mix:[['Efectivo',30],['Acciones de 3 o 4 sectores distintos',70]],tips:['Diversifica entre banca, consumo, industria y minería.','Mantén una parte en efectivo para aprovechar caídas.']},
+ Arriesgado:{color:'#d97706',txt:'Toleras caídas fuertes y piensas a largo plazo. Buscas el mayor crecimiento posible.',mix:[['Efectivo',10],['Acciones, incluidas mineras más volátiles',90]],tips:['Aunque toleres el riesgo, no pongas todo en una sola empresa.','Invierte solo dinero que no necesitarás en varios años.']},
+};
+
+let riesgoResp=[];
+const EYE_SVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const initials=()=>{const n=(cuenta&&cuenta.nombre)||user?.user_metadata?.nombre||user?.email||'?';return esc(n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())};
+const avatar=s=>cuenta&&cuenta.avatar_url?`<img class="av" src="${esc(cuenta.avatar_url)}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`:`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px">${initials()}</span>`;
+const pwField=(id,ac,lab)=>`<label for="${id}">${lab}</label><div class="pw"><input id="${id}" type="password" autocomplete="${ac}" minlength="6"><button type="button" class="eye" aria-label="Mostrar contraseña">${EYE_SVG}</button></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.eye');if(!b)return;const i=b.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña');b.style.color=show?'var(--pink)':''});
+async function resizeImage(file){
+ const img=await new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('No se pudo leer la imagen'));i.src=u});
+ const S=400,c=document.createElement('canvas');c.width=S;c.height=S;
+ const m=Math.min(img.naturalWidth,img.naturalHeight),sx=(img.naturalWidth-m)/2,sy=(img.naturalHeight-m)/2;
+ c.getContext('2d').drawImage(img,sx,sy,m,m,0,0,S,S);
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',.86));
+}
+
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3200)};
 const show=id=>{for(const k of ['boot','auth','newpass','app'])$(k).hidden=k!==id};
@@ -339,6 +385,7 @@ const screens={
    <div class="fig"><svg data-chart="cartera" role="img" aria-label="Evolución del valor de tu cuenta"></svg></div>
   </section>
   <div class="actions"><a class="main" href="#mercado">Invertir</a><a href="#cartera">Ver mi cartera</a></div>
+  ${!cuenta.riesgo_perfil?`<a class="card course" href="#riesgo" style="text-decoration:none;color:inherit"><span class="logo" style="background:#d97706;width:52px;height:52px">?</span><span><span class="soft small">2 minutos</span><h3>Descubre tu perfil de inversionista</h3><span class="soft small">Responde 8 preguntas y conoce cuánto riesgo toleras</span></span></a>`:''}
   ${nl?`<a class="card course" href="#leccion/${nl.id}" style="text-decoration:none;color:inherit"><span class="logo" style="background:${nl.curso.color};width:52px;height:52px">${esc(String(prog.size+1))}</span><span><span class="soft small">Sigue aprendiendo · ${nl.min} min</span><h3>${esc(nl.titulo)}</h3><span class="soft small">${esc(nl.curso.titulo)}</span></span></a>`:''}
   <div class="sec"><h2 style="margin:0">Tus inversiones</h2><a href="#cartera">Ver todo</a></div>
   ${hp.length?`<div class="list">${hp.map(posRow).join('')}</div>`:`<div class="card empty">Aún no tienes acciones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Haz tu primera compra</a></div>`}
@@ -441,16 +488,81 @@ const screens={
   ${nx?`<a class="pri" href="#leccion/${nx.id}" style="display:flex;align-items:center;justify-content:center;border-radius:12px;text-decoration:none;font-weight:700">Siguiente: ${esc(nx.titulo)}</a>`:`<a class="pri" href="#aprende" style="display:flex;align-items:center;justify-content:center;border-radius:12px;text-decoration:none;font-weight:700">Volver a Aprende</a>`}`};
  },
  perfil(){
+  const pf=cuenta.riesgo_perfil,full=[cuenta.nombre,cuenta.apellidos].filter(Boolean).join(' ')||user.email;
+  const filled=['nombre','apellidos','celular','ciudad','ocupacion','institucion','nacimiento','objetivo'].filter(k=>cuenta[k]).length;
   return {title:'Perfil',html:`
-  <div class="card"><h2>Tu cuenta</h2>
-   <label for="pName">Nombre</label><div style="display:flex;gap:8px"><input id="pName" maxlength="60" value="${esc(cuenta.nombre||'')}"><button type="button" id="pSave">Guardar</button></div>
-   <div class="kv" style="margin-top:14px"><span>Correo</span><span style="overflow-wrap:anywhere;white-space:normal">${esc(user.email)}</span><span>Capital inicial</span><span>${sol(+cuenta.capital)}</span><span>Cuenta creada</span><span>${esc(dDay.format(new Date(cuenta.creado)))}</span><span>Lecciones completadas</span><span>${prog.size} de ${LECC.length}</span></div></div>
-  <div class="card"><h2>Empezar de nuevo</h2><p class="soft small">Borra tus acciones y tu historial y empieza con el capital que elijas. Tu avance en Aprende se mantiene.</p>
-   <label for="pCap">Capital inicial (S/)</label><input id="pCap" type="number" inputmode="numeric" min="100" step="100" value="${+cuenta.capital}">
-   <div class="err" id="pErr"></div><button type="button" id="pReset" style="width:100%">Reiniciar mi cuenta</button></div>
-  <div class="card"><h2>Instálala en tu celular</h2><p class="small"><b>Android (Chrome):</b> menú ⋮ → Agregar a pantalla principal.<br><b>iPhone (Safari):</b> botón Compartir → Agregar a inicio.</p></div>
-  <button type="button" id="pOut" style="width:100%;margin-bottom:12px">Cerrar sesión</button>
+  <div class="phead">
+   <div class="camb">${avatar(96)}<label for="fFoto" aria-label="Cambiar foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label><input id="fFoto" type="file" accept="image/*" hidden></div>
+   <h2 style="margin:6px 0 0">${esc(full)}</h2>
+   <div class="soft small" style="overflow-wrap:anywhere">${esc(user.email)}</div>
+   ${pf?`<span class="tag" style="background:${PERFILES[pf].color}">Perfil ${esc(pf)}</span>`:''}
+   <div class="err" id="fErr"></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><small>Valor de tu cuenta</small><b>${sol(valor())}</b></div>
+   <div class="stat"><small>Lecciones</small><b>${prog.size} de ${LECC.length}</b></div>
+  </div>
+  <div class="list menu">
+   <a href="#datos"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><span class="t">Mis datos personales</span><span class="s">${filled} de 8 datos completados</span></span><span class="soft">›</span></a>
+   <a href="#riesgo"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-6"/></svg></span><span><span class="t">Test de perfil de riesgo</span><span class="s">${pf?'Tu perfil: '+esc(pf)+' · repetir test':'Descubre qué tipo de inversionista eres'}</span></span><span class="soft">›</span></a>
+   <a href="#seguridad"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><span class="t">Seguridad y contraseña</span><span class="s">Cambiar tu contraseña</span></span><span class="soft">›</span></a>
+   <a href="#reiniciar"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></span><span><span class="t">Empezar de nuevo</span><span class="s">Reiniciar tu cartera con otro capital</span></span><span class="soft">›</span></a>
+  </div>
+  <div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="small"><b>Instálala en tu celular</b><br>Android: menú ⋮ → Agregar a pantalla principal. iPhone: Compartir → Agregar a inicio.</div></div></div>
+  <div class="list menu"><button type="button" class="mi" id="pOut"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="t" style="color:var(--dn)">Cerrar sesión</span><span></span></button></div>
   <p class="note">Carhuaz Invest es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
+ },
+ datos(){
+  const v=k=>esc(cuenta[k]||'');
+  const OC=['Estudiante universitario','Estudiante de instituto','Trabajador dependiente','Trabajador independiente','Emprendedor','Otro'];
+  return {title:'Mis datos',back:true,html:`<form class="card" id="fDatos" novalidate>
+   <label for="dNombre">Nombres</label><input id="dNombre" maxlength="60" autocomplete="given-name" value="${v('nombre')}">
+   <label for="dApe">Apellidos</label><input id="dApe" maxlength="80" autocomplete="family-name" value="${v('apellidos')}">
+   <label for="dNac">Fecha de nacimiento</label><input id="dNac" type="date" value="${v('nacimiento')}" max="${limaDay(Date.now())}">
+   <label for="dCel">Celular</label><input id="dCel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="9XX XXX XXX" value="${v('celular')}">
+   <label for="dCiu">Ciudad o distrito</label><input id="dCiu" maxlength="60" autocomplete="address-level2" value="${v('ciudad')}">
+   <label for="dOcu">Ocupación</label><select id="dOcu"><option value="">Elige una opción</option>${OC.map(o=>`<option ${cuenta.ocupacion===o?'selected':''}>${o}</option>`).join('')}</select>
+   <label for="dIns">Universidad, instituto o empresa</label><input id="dIns" maxlength="80" value="${v('institucion')}">
+   <label for="dObj">¿Para qué quieres aprender a invertir?</label><input id="dObj" maxlength="160" placeholder="Ej.: ahorrar para una maestría" value="${v('objetivo')}">
+   <label>Correo</label><input value="${esc(user.email)}" disabled>
+   <div class="err" id="dErr" role="alert"></div>
+   <button class="pri" type="submit">Guardar mis datos</button>
+  </form><p class="note">Tus datos solo los ves tú. No pedimos DNI ni datos bancarios: es un simulador.</p>`};
+ },
+ riesgo(){
+  const pf=cuenta.riesgo_perfil;
+  if(pf&&riesgoResp.length===0&&!cuenta._again){const P=PERFILES[pf];return {title:'Tu perfil',back:true,html:`
+   <div class="card" style="text-align:center"><div class="soft small">Tu perfil de inversionista</div><h1 style="color:${P.color};font-size:34px;margin:6px 0">${esc(pf)}</h1><div class="soft small">Puntaje ${cuenta.riesgo_puntaje} de 24 · ${esc(dDay.format(new Date(cuenta.riesgo_fecha)))}</div>
+    <div class="qprog" style="margin:14px 0 4px"><i style="width:${(cuenta.riesgo_puntaje-8)/16*100}%;background:${P.color}"></i></div>
+    <div class="soft small" style="display:flex;justify-content:space-between"><span>Conservador</span><span>Moderado</span><span>Arriesgado</span></div></div>
+   <div class="card"><p>${esc(P.txt)}</p><h3>Ejemplo de cómo repartir tu dinero</h3>
+    <div class="mixbar">${P.mix.map((m,i)=>`<i style="width:${m[1]}%;background:${i?P.color:'var(--line)'}"></i>`).join('')}</div>
+    ${P.mix.map((m,i)=>`<div style="display:flex;justify-content:space-between;font-size:15px"><span>${esc(m[0])}</span><b>${m[1]} %</b></div>`).join('')}
+    <ul style="padding-left:20px;margin:12px 0 0">${P.tips.map(t=>`<li style="margin-bottom:4px">${esc(t)}</li>`).join('')}</ul>
+    <p class="soft small" style="margin:12px 0 0">Ejemplo educativo, no una recomendación personal. En la vida real, tu intermediario te hará un test similar antes de invertir.</p></div>
+   <button type="button" class="pri" id="rAgain">Repetir el test</button>`}}
+  const i=riesgoResp.length;
+  if(i>=RIESGO.length)return {title:'Calculando…',back:true,html:'<div class="card empty">Guardando tu resultado…</div>'};
+  const q=RIESGO[i];
+  return {title:'Test de riesgo',back:true,html:`<div class="card">
+   <div class="soft small">Pregunta ${i+1} de ${RIESGO.length}</div><div class="qprog"><i style="width:${i/RIESGO.length*100}%"></i></div>
+   <h2>${esc(q.q)}</h2>${q.ops.map((o,k)=>`<button type="button" class="opt" data-r="${k+1}">${esc(o)}</button>`).join('')}
+   ${i?'<button type="button" class="ghost" id="rPrev" style="margin-top:6px">← Pregunta anterior</button>':''}</div>
+   <p class="note">No hay respuestas correctas ni incorrectas. Responde pensando en cómo eres hoy.</p>`};
+ },
+ seguridad(){
+  return {title:'Seguridad',back:true,html:`<form class="card" id="fPass" novalidate>
+   <h2>Cambiar contraseña</h2>
+   ${pwField('sNew','new-password','Nueva contraseña')}
+   ${pwField('sNew2','new-password','Repite la nueva contraseña')}
+   <div class="err" id="sErr" role="alert"></div>
+   <button class="pri" type="submit">Guardar nueva contraseña</button></form>
+   <div class="card"><h3>¿Puedo ver mi contraseña actual?</h3><p class="small" style="margin:6px 0 0">No. Por seguridad, tu contraseña se guarda cifrada y nadie puede verla, ni siquiera el administrador de la app. Así funcionan también los bancos y los brókers reales. Si la olvidaste, usa "Olvidé mi contraseña" al iniciar sesión o cámbiala aquí. Toca el ojo 👁 para ver lo que escribes.</p></div>`};
+ },
+ reiniciar(){
+  return {title:'Empezar de nuevo',back:true,html:`<div class="card"><p>Borra tus acciones y tu historial y empieza con el capital que elijas. Tu avance en Aprende, tus datos y tu perfil de riesgo se mantienen.</p>
+   <label for="pCap">Capital inicial (S/)</label><input id="pCap" type="number" inputmode="numeric" min="100" step="100" value="${+cuenta.capital}">
+   <div class="err" id="pErr"></div><button type="button" id="pReset" style="width:100%">Reiniciar mi cuenta</button></div>`};
  }
 };
 
@@ -461,8 +573,8 @@ function render(){
  const h=(location.hash||'#inicio').slice(1),[name,arg]=h.split('/');
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
- $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;
- const tab={accion:'mercado',curso:'aprende',leccion:'aprende'}[name]||(screens[name]?name:'inicio');
+ $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
+ const tab={accion:'mercado',curso:'aprende',leccion:'aprende',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
@@ -537,13 +649,55 @@ $('view').addEventListener('click',async e=>{
   if(all&&!prog.has(id)){prog.add(id);const r=await sb.from('progreso').upsert({user_id:user.id,leccion:id},{onConflict:'user_id,leccion',ignoreDuplicates:true});if(r.error)console.warn(r.error);toast('¡Lección completada!')}
   return render();
  }
- if(t.id==='pSave'){const v=$('pName').value.trim();const r=await sb.rpc('cambiar_nombre',{p_nombre:v});if(r.error)return toast('No se pudo guardar');cuenta.nombre=v;return toast('Nombre guardado')}
+
+ if(t.dataset.r){riesgoResp.push(+t.dataset.r);if(riesgoResp.length<RIESGO.length)return render();
+  render();const pts=riesgoResp.reduce((a,b)=>a+b,0);const r=await sb.rpc('guardar_riesgo',{p_puntaje:pts});
+  riesgoResp=[];if(r.error){toast('No se pudo guardar el resultado');return render()}
+  cuenta._again=false;cuenta.riesgo_puntaje=pts;cuenta.riesgo_perfil=r.data;cuenta.riesgo_fecha=new Date().toISOString();toast('Tu perfil: '+r.data);return render()}
+ if(t.id==='rPrev'){riesgoResp.pop();return render()}
+ if(t.id==='rAgain'){riesgoResp=[];cuenta._again=true;return render()}
  if(t.id==='pOut'){await sb.auth.signOut();return}
  if(t.id==='pReset'){
   if(!t.dataset.armed){t.dataset.armed='1';t.textContent='¿Seguro? Toca otra vez para borrar todo';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent='Reiniciar mi cuenta'}},4000);return}
   const cap=+$('pCap').value;const r=await sb.rpc('reiniciar_cuenta',{p_capital:cap});
   if(r.error){$('pErr').textContent=r.error.message;return}
   await loadAccount();render();toast(`Empiezas de nuevo con ${sol(cap)}`);
+ }
+});
+
+$('view').addEventListener('change',async e=>{
+ if(e.target.id!=='fFoto'||!e.target.files[0])return;
+ const f=e.target.files[0],er=$('fErr');er.textContent='';
+ if(!/^image\//.test(f.type)){er.textContent='Elige una imagen.';return}
+ try{
+  toast('Subiendo foto…');
+  const blob=await resizeImage(f),path=`${user.id}/foto-${Date.now()}.jpg`;
+  const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:false});
+  if(up.error)throw up.error;
+  const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+  const old=cuenta.avatar_url;
+  const r=await sb.rpc('guardar_foto',{p_url:url});if(r.error)throw r.error;
+  cuenta.avatar_url=url;render();toast('Foto actualizada');
+  const m=old&&old.split('/avatars/')[1];if(m)sb.storage.from('avatars').remove([decodeURIComponent(m)]);
+ }catch(err){er.textContent='No se pudo subir la foto: '+(err.message||err)}
+});
+$('view').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(e.target.id==='fDatos'){
+  const d={nombre:$('dNombre').value,apellidos:$('dApe').value,nacimiento:$('dNac').value,celular:$('dCel').value,ciudad:$('dCiu').value,ocupacion:$('dOcu').value,institucion:$('dIns').value,objetivo:$('dObj').value};
+  if(!d.nombre.trim()){$('dErr').textContent='Escribe tu nombre.';return}
+  if(d.celular&&!/^[+\d\s-]{6,20}$/.test(d.celular)){$('dErr').textContent='Revisa tu número de celular.';return}
+  const r=await sb.rpc('actualizar_perfil',{p_datos:d});
+  if(r.error){$('dErr').textContent=r.error.message;return}
+  Object.assign(cuenta,r.data);toast('Datos guardados');location.hash='#perfil';
+ }
+ if(e.target.id==='fPass'){
+  const a=$('sNew').value,b=$('sNew2').value,er=$('sErr');er.className='err';
+  if(a.length<6){er.textContent='La contraseña debe tener al menos 6 caracteres.';return}
+  if(a!==b){er.textContent='Las contraseñas no coinciden.';return}
+  const r=await sb.auth.updateUser({password:a});
+  if(r.error){er.textContent=authMsg(r.error.message);return}
+  $('sNew').value='';$('sNew2').value='';er.className='ok';er.textContent='Listo, tu contraseña fue cambiada.';
  }
 });
 
@@ -556,7 +710,7 @@ function setAuth(m){
  $('aErr').textContent='';$('aErr').className='err';
 }
 $('aLogin').onclick=()=>setAuth('login');$('aSign').onclick=()=>setAuth('signup');$('aForgot').onclick=()=>setAuth('reset');
-const authMsg=m=>({'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','Email not confirmed':'Confirma tu correo antes de entrar.','Password should be at least 6 characters.':'La contraseña debe tener al menos 6 caracteres.'}[m]||m);
+const authMsg=m=>({'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','Email not confirmed':'Confirma tu correo antes de entrar.','Password should be at least 6 characters.':'La contraseña debe tener al menos 6 caracteres.','New password should be different from the old password.':'La nueva contraseña debe ser distinta de la anterior.'}[m]||m);
 $('aForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const mail=$('aMail').value.trim(),pass=$('aPass').value,name=$('aName').value.trim();
