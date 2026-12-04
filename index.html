@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carhuaz Invest</title>
-<meta name="description" content="Aprende a invertir en acciones peruanas con precios reales y dinero ficticio.">
+<meta name="description" content="Simulador de bolsa gratis: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y tests para aprender a invertir.">
 <meta name="theme-color" content="#073b24">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carhuaz Invest">
+<meta property="og:title" content="Carhuaz Invest · Aprende a invertir sin arriesgar ni un sol">
+<meta property="og:description" content="Simulador de bolsa gratis: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y tests. Versión beta.">
+<meta property="og:image" content="https://simulador-bolsa-psi.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -56,6 +64,100 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .small{font-size:14px}
 .err{color:var(--dn);font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
 .ok{color:var(--up);font-weight:600;font-size:14px}
+/* landing */
+.ldwrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.ldwrap.narrow{max-width:760px}
+.ldtop{position:sticky;top:0;z-index:10;background:color-mix(in srgb,#06301d 88%,transparent);backdrop-filter:blur(10px);color:#fff}
+.ldtop .ldwrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;flex-wrap:wrap}
+.ldbrand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:700 19px "Space Grotesk",sans-serif}
+.ldbrand img{border-radius:9px}.ldbrand span{color:#7ef0b0;font-weight:500}
+.beta{font:700 11px Inter,sans-serif;font-style:normal;background:#f5c542;color:#3a2a00;padding:2px 7px;border-radius:999px}
+.ldnav{display:flex;gap:6px;align-items:center}
+.ldlink{background:none;border:0;color:#dff5e8;font-weight:600}
+.ldcta{background:linear-gradient(135deg,#f5c542,#ffdf7a);color:#2b2000;border:0;font:700 17px Inter,sans-serif;min-height:52px;padding:0 24px;border-radius:14px;box-shadow:0 8px 24px rgba(245,197,66,.35)}
+.ldcta.sm{min-height:40px;font-size:15px;padding:0 14px;box-shadow:none}
+.ldcta.big{min-height:58px;font-size:19px;padding:0 32px}
+.ldghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);min-height:52px;padding:0 22px;border-radius:14px;font-size:17px}
+.ldhero{background:radial-gradient(circle at 85% 20%,rgba(126,240,176,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(245,197,66,.22),transparent 40%),linear-gradient(160deg,#0f7a45,#06301d 70%);color:#fff;padding:clamp(28px,6vw,72px) 0 clamp(36px,6vw,80px);overflow:hidden}
+.ldgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.pillg{display:inline-block;background:rgba(126,240,176,.18);border:1px solid rgba(126,240,176,.45);color:#c8f7dc;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.ldhero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px;color:#fff;text-wrap:balance}
+.ldlead{font-size:clamp(17px,1.6vw,20px);color:#d7f2e2;max-width:36em;margin-bottom:22px}
+.ldlead b{color:#fff}
+.ldbtns{display:flex;gap:10px;flex-wrap:wrap}
+.ldmini{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;color:#bfe6cf;font-size:14px;font-weight:600}
+.phone{justify-self:center;width:min(300px,82vw);aspect-ratio:9/18.5;background:#0b1f16;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2c5a43;transform:rotate(3deg)}
+.phscreen{background:#e9f5ee;border-radius:32px;height:100%;overflow:hidden;padding:14px 12px;color:#0b2e1f;display:flex;flex-direction:column;gap:8px}
+.phbar{display:flex;align-items:center;gap:6px;font-size:14px}.phbar img{border-radius:6px}.phbar i{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#12a150}
+.phhero{background:linear-gradient(135deg,#0f7a45,#073b24 70%);color:#fff;border-radius:18px;padding:12px 12px 0;display:flex;flex-direction:column}
+.phhero small{font-size:11px;opacity:.8}.phhero b{font:700 24px "Space Grotesk",sans-serif}.phhero span{font-size:12px;color:#7ef0b0;font-weight:600}
+.phhero svg{width:100%;height:70px;margin-top:4px}
+.phrow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px;font-size:13px}
+.phrow small{display:block;color:#4d6b5c;font-size:11px}.phrow .lg{width:34px;height:34px;border-radius:9px;color:#fff;display:grid;place-items:center;font:700 10px "Space Grotesk",sans-serif}
+.phrow .up{color:#0a8a4a;font-weight:700}.phrow .dn{color:#d3343b;font-weight:700}
+.ticker{background:#06301d;color:#e3f3ea;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.tktrack{display:flex;gap:28px;padding:12px 0;white-space:nowrap;width:max-content;animation:tk 60s linear infinite;font-size:15px}
+.tktrack span b{margin-right:6px}.tktrack .u{color:#7ef0b0}.tktrack .d{color:#ffb0a8}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tktrack{animation:none}}
+.ldsec{padding:clamp(40px,6vw,80px) 0;background:var(--bg)}
+.ldsec.alt{background:linear-gradient(180deg,var(--hi),var(--bg))}
+.ldsec h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;border-top:5px solid var(--c)}
+.fc .fi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--c) 16%,transparent);font-size:24px;margin-bottom:10px}
+.fc h3{font-size:20px;margin-bottom:6px}.fc p{margin:0;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 20px 72px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:12px;background:var(--pink);color:#fff;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif}
+.steps b{display:block;font:700 18px "Space Grotesk",sans-serif}.steps span{color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nums div{background:linear-gradient(135deg,#0f7a45,#073b24);color:#fff;border-radius:18px;padding:18px;text-align:center}
+.nums b{display:block;font:700 clamp(28px,4vw,40px) "Space Grotesk",sans-serif;color:#f5c542}.nums span{color:#cde9d9}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:17px}
+details p{color:var(--soft)}
+.ldfinal{background:radial-gradient(circle at 50% 0,rgba(245,197,66,.25),transparent 60%),linear-gradient(160deg,#0f7a45,#06301d);color:#fff;text-align:center;padding:clamp(48px,7vw,90px) 0}
+.ldfinal h2{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0 auto 24px;max-width:18em;text-wrap:balance}
+.ldfoot{background:#041d12;color:#9cc2ad;font-size:14px;padding:22px 0}
+.ldfoot .ldwrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ldfoot a{color:#7ef0b0}
+.backl{background:none;border:0;color:var(--pink);font-weight:700;padding:0;margin-bottom:12px}
+@media(max-width:860px){.ldgrid{grid-template-columns:minmax(0,1fr)}.phone{transform:none;width:min(260px,70vw)}.feat,.steps{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px) and (max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.ldnav .ldlink{display:none}}
+
+/* tests, evolution, learn */
+.tcard{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit;border-left:5px solid var(--c)}
+.tico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.tpts{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tmini{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:inherit;border-top:5px solid var(--c)}
+.tmini b{font:700 16px "Space Grotesk",sans-serif;line-height:1.2}
+.tbadge{font-size:12px;font-weight:700;color:var(--c)}
+.lvl{background:linear-gradient(135deg,#7a4bc2,#3b1f73);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.lvl .lb{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:28px}
+.lvl small{opacity:.8;font-weight:600}.lvl h3{font-size:22px;color:#fff}
+.lvl .lbar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin:8px 0 4px}.lvl .lbar i{display:block;height:100%;background:#f5c542}
+.ring.big{width:150px;height:150px}
+.dato{background:linear-gradient(135deg,#fff6db,#ffe9a8);color:#3a2a00;border:0}
+:root[data-theme=dark] .dato{background:linear-gradient(135deg,#3a2f0a,#2a2208);color:#ffe9a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dato{background:linear-gradient(135deg,#3a2f0a,#2a2208);color:#ffe9a8}}
+.gl{padding:12px 0;border-top:1px solid var(--line)}.gl:first-child{border-top:0}.gl b{display:block;font:700 17px "Space Grotesk",sans-serif}.gl p{margin:2px 0 0;font-size:15px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto 5em;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}
+.prow:first-of-type{border-top:0}.prow b,.ppct{text-align:right;white-space:nowrap}.ppct{font-weight:600;font-size:14px}
+.gbar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.gbar>span:first-child{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.gtrack{position:relative;height:12px;background:var(--hi);border-radius:6px}
+.gtrack i{position:absolute;top:0;bottom:0;border-radius:6px}.gtrack i.pos{left:50%;background:var(--up)}.gtrack i.neg{right:50%;background:var(--dn)}
+.gtrack::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--soft)}
+.gbar b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mbars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:end;height:170px}
+.mbars>div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.mcol{flex:1;width:100%;max-width:44px;display:flex;align-items:flex-end}.mcol i{display:block;width:100%;border-radius:8px 8px 3px 3px}.mcol i.pos{background:var(--up)}.mcol i.neg{background:var(--dn)}
+.mval{font-size:12px;font-weight:700;white-space:nowrap}
+.seg.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.seg4 button{font-size:14px;padding:0 2px}
+.hbeta{font:700 10px Inter,sans-serif;background:#f5c542;color:#3a2a00;padding:2px 6px;border-radius:999px;align-self:center}
+.pdate{font-size:13px;color:var(--soft)}
 /* boot and auth */
 .center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -75,6 +177,7 @@ nav.tabs .col{display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;font-weight:600;color:var(--soft);text-decoration:none;min-height:58px}
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:var(--pink)}
+nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,transparent);border-radius:12px;width:52px;padding:2px 14px;box-sizing:content-box;margin:0 -14px}
 /* hero balance */
 .hero{background:linear-gradient(135deg,#0f7a45,#073b24 70%);color:#eefaf3;border-radius:22px;padding:18px 18px 12px;margin-bottom:12px}
 .hero small{opacity:.75;font-weight:600;font-size:13px}
@@ -209,8 +312,79 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 <body>
 <div id="boot" class="center"><div class="soft">Cargando…</div></div>
 
+<div id="landing" hidden>
+ <header class="ldtop"><div class="ldwrap">
+  <a class="ldbrand" href="#"><img src="/logo-mark.svg" alt="" width="34" height="34"><b>Carhuaz <span>Invest</span></b><em class="beta">BETA</em></a>
+  <div class="ldnav"><button type="button" class="ldlink" data-auth="login">Iniciar sesión</button><button type="button" class="ldcta sm" data-auth="signup">Crear cuenta</button></div>
+ </div></header>
+
+ <section class="ldhero"><div class="ldwrap ldgrid">
+  <div class="ldcopy">
+   <span class="pillg">Simulador gratis · versión beta</span>
+   <h1>Aprende a invertir en la bolsa sin arriesgar ni un sol.</h1>
+   <p class="ldlead">Recibe <b>S/ 10 000 ficticios</b>, compra acciones de Credicorp, Alicorp, Apple o Tesla con <b>precios reales</b> y mira cómo evoluciona tu inversión mientras aprendes con cursos y tests.</p>
+   <div class="ldbtns"><button type="button" class="ldcta" data-auth="signup">Empieza gratis</button><button type="button" class="ldghost" data-auth="login">Ya tengo cuenta</button></div>
+   <div class="ldmini"><span>✓ Sin tarjeta</span><span>✓ Desde el celular</span><span>✓ En español</span></div>
+  </div>
+  <div class="phone" aria-hidden="true">
+   <div class="phscreen">
+    <div class="phbar"><img src="/logo-mark.svg" alt="" width="20" height="20"><b>Hola, Valeria</b><i></i></div>
+    <div class="phhero"><small>Valor total de tu cuenta</small><b>S/ 10 842.30</b><span>+S/ 842.30 (+8.42%)</span>
+     <svg viewBox="0 0 240 90" preserveAspectRatio="none"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c542" stop-opacity=".45"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/></linearGradient></defs><path d="M0 70 L20 66 L40 72 L60 58 L80 61 L100 50 L120 54 L140 40 L160 44 L180 30 L200 34 L220 18 L240 12 L240 90 L0 90Z" fill="url(#phg)"/><path d="M0 70 L20 66 L40 72 L60 58 L80 61 L100 50 L120 54 L140 40 L160 44 L180 30 L200 34 L220 18 L240 12" fill="none" stroke="#f5c542" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="phrow"><span class="lg" style="background:#1d4e9e">BAP</span><span><b>Credicorp</b><small>4 acciones</small></span><span class="up">+6.2%</span></div>
+    <div class="phrow"><span class="lg" style="background:#d4a017">FER</span><span><b>Ferreycorp</b><small>300 acciones</small></span><span class="up">+3.8%</span></div>
+    <div class="phrow"><span class="lg" style="background:#3a6fd8">VOO</span><span><b>S&amp;P 500</b><small>2 participaciones</small></span><span class="dn">−0.4%</span></div>
+   </div>
+  </div>
+ </div></section>
+
+ <div class="ticker" aria-label="Precios del mercado"><div class="tktrack" id="tk"></div></div>
+
+ <section class="ldsec"><div class="ldwrap">
+  <h2>Todo lo que necesitas para aprender a invertir</h2>
+  <div class="feat">
+   <div class="fc" style="--c:#12a150"><span class="fi">📈</span><h3>Precios reales</h3><p>Más de 50 acciones, ETF y fondos de bonos de Lima y EE. UU., con unos 15 minutos de retraso. Y un buscador con miles más.</p></div>
+   <div class="fc" style="--c:#f5a524"><span class="fi">💰</span><h3>Dinero ficticio</h3><p>Empiezas con S/ 10 000 y puedes agregar más. Compra por cantidad o por monto en soles, con comisiones y tipo de cambio reales.</p></div>
+   <div class="fc" style="--c:#2f6fb5"><span class="fi">📊</span><h3>Mira tu evolución</h3><p>Gráficos de tu cartera, rentabilidad por periodo y comparación contra el S&amp;P 500 y la bolsa peruana.</p></div>
+   <div class="fc" style="--c:#7a4bc2"><span class="fi">🎓</span><h3>Cursos cortos</h3><p>7 cursos y 23 lecciones: finanzas personales, bolsa, bonos, riesgo, análisis y cómo evitar estafas.</p></div>
+   <div class="fc" style="--c:#d3343b"><span class="fi">🧠</span><h3>Tests y niveles</h3><p>Descubre tu perfil de inversionista, pon a prueba lo que sabes y sube de nivel ganando puntos.</p></div>
+   <div class="fc" style="--c:#0a8a8a"><span class="fi">📱</span><h3>Como una app</h3><p>Instálala en tu celular desde el navegador y úsala como Trii o Hapi, pero sin arriesgar tu dinero.</p></div>
+  </div>
+ </div></section>
+
+ <section class="ldsec alt"><div class="ldwrap">
+  <h2>Empieza en 3 pasos</h2>
+  <ol class="steps">
+   <li><b>Crea tu cuenta gratis</b><span>Con tu correo, en menos de un minuto. Recibes S/ 10 000 ficticios.</span></li>
+   <li><b>Arma tu cartera</b><span>Busca empresas, mira su gráfico y compra. Diversifica entre sectores y países.</span></li>
+   <li><b>Aprende y mejora</b><span>Haz los cursos, mide tu rentabilidad y compárala con el mercado.</span></li>
+  </ol>
+  <div class="nums"><div><b>50+</b><span>instrumentos</span></div><div><b>7</b><span>cursos</span></div><div><b>23</b><span>lecciones</span></div><div><b>S/ 0</b><span>de costo</span></div></div>
+ </div></section>
+
+ <section class="ldsec"><div class="ldwrap narrow">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Uso dinero real?</summary><p>No. Todo el dinero es ficticio. Puedes practicar sin riesgo y equivocarte todas las veces que quieras.</p></details>
+  <details><summary>¿Los precios son reales?</summary><p>Sí. Son precios de mercado con unos 15 minutos de retraso. Las acciones de Lima que se negocian poco muestran su último cierre.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es un proyecto educativo gratuito, en versión beta.</p></details>
+  <details><summary>¿Es una recomendación de inversión?</summary><p>No. Es una herramienta para aprender. Antes de invertir dinero real, usa un intermediario autorizado por la SMV.</p></details>
+  <details><summary>¿Puedo usarlo desde el celular?</summary><p>Sí. Ábrelo desde Chrome o Safari y agrégalo a tu pantalla de inicio para usarlo como app.</p></details>
+ </div></section>
+
+ <section class="ldfinal"><div class="ldwrap">
+  <h2>Tu primera inversión empieza hoy, sin riesgo.</h2>
+  <button type="button" class="ldcta big" data-auth="signup">Crear mi cuenta gratis</button>
+ </div></section>
+
+ <footer class="ldfoot"><div class="ldwrap">
+  <span><b>Carhuaz Invest</b> · Simulador educativo en versión beta. Dinero ficticio, precios reales con retraso. No es asesoría de inversión.</span>
+  <a href="/terminos.html">Términos y privacidad</a>
+ </div></footer>
+</div>
+
 <div id="auth" class="center" hidden>
   <div class="authbox">
+    <button type="button" class="backl" id="aBack">← Volver</button>
     <div class="brand">
       <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Carhuaz <span style="color:var(--pink);font-weight:500">Invest</span></h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
     </div>
@@ -251,14 +425,14 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 </div>
 
 <div id="app" hidden>
-  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><img id="hLogo" src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"><h1 id="title">Inicio</h1><a href="#perfil" class="avbtn" id="hAv" aria-label="Mi perfil"></a></div></header>
+  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><img id="hLogo" src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"><h1 id="title">Inicio</h1><em class="hbeta" id="hBeta">BETA</em><a href="#perfil" class="avbtn" id="hAv" aria-label="Mi perfil"></a></div></header>
   <main><div class="col" id="view"></div></main>
   <nav class="tabs" aria-label="Secciones"><div class="col">
     <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
     <a href="#mercado" data-tab="mercado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Mercado</a>
     <a href="#cartera" data-tab="cartera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Cartera</a>
     <a href="#aprende" data-tab="aprende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Aprende</a>
-    <a href="#perfil" data-tab="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
+    <a href="#tests" data-tab="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Tests</a>
   </div></nav>
 </div>
 <div id="sheetRoot"></div>
@@ -267,6 +441,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="/lecciones.js"></script>
+<script src="/glosario.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -282,6 +457,7 @@ const limaDay=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Lima'
 const D=s=>new Date(s+'T12:00:00Z');
 const dShort=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',timeZone:'UTC'});
 const dDay=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Lima'});
+const dTime2=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
 const dTime=new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
 const fee=m=>Math.max(5,m*.005);
 const COLORS={BAP:'#1d4e9e',IFS:'#0a8a8a',SCCO:'#c0612b',BVN:'#b08a1e',FERREYC1:'#d4a017',ALICORC1:'#d3343b',UNACEMC1:'#5b6b7a',CPACASC1:'#3c8d5a'};
@@ -293,7 +469,7 @@ const LECC=CURSOS.flatMap(c=>c.lecciones.map(l=>({...l,curso:c})));
 const cfg=window.APP_CONFIG||{};
 let sb=null;
 let user=null,cuenta=null,pos=[],ops=[],movs=[],prog=new Set(),mkt=null,crange=9999;
-let ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',mq='',mres=null;
+let quizRun=null,evolData=null,ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',mq='',mres=null;
 const quizState={};
 const RIESGO=[
  {q:'¿Cuál es tu principal objetivo al invertir?',ops:['Proteger mi dinero, aunque gane poco','Hacerlo crecer de forma moderada','Hacerlo crecer lo más posible, aunque haya altibajos']},
@@ -327,7 +503,7 @@ async function resizeImage(file){
 
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3200)};
-const show=id=>{for(const k of ['boot','auth','newpass','consent','app'])$(k).hidden=k!==id};
+const show=id=>{for(const k of ['boot','landing','auth','newpass','consent','app'])$(k).hidden=k!==id;if(id==='landing')loadTicker();window.scrollTo(0,0)};
 
 /* ---------- market ---------- */
 const stock=tk=>mkt&&mkt.items[tk];
@@ -393,29 +569,41 @@ function serieCartera(){
  const tks=[...new Set(ops.map(o=>o.tk))];
  const need=tks.filter(t=>!(stock(t)&&stock(t).pts));
  if(need.some(t=>!histTried.has(t))||(!mkt.fx.pts&&!histTried.has('SHY'))){ensureHist(need);return null}
- if(!mkt.fx.pts||tks.some(t=>!(stock(t)&&stock(t).pts)))return {vals:[+cuenta.capital,valor()],labs:[d0,today]};
+ if(!mkt.fx.pts||tks.some(t=>!(stock(t)&&stock(t).pts)))return {vals:[+cuenta.capital,valor()],labs:[d0,today],ctbs:[+cuenta.capital,+cuenta.capital]};
  const ff=pts=>{const m=new Map(pts);return m};
  const maps={};for(const t of tks)maps[t]=ff(stock(t).pts);
  const fxm=ff(mkt.fx.pts),last={},lastFx={v:mkt.fx.pts[0][1]};
  const dates=[...new Set([...mkt.fx.pts.map(p=>p[0]),...tks.flatMap(t=>stock(t).pts.map(p=>p[0]))])].sort();
- let cash=+cuenta.capital-net;const hq={};let k=0;const vals=[],labs=[];
- const apply=o=>{if(o._mov){cash+=o.tipo==='deposito'?+o.monto:-o.monto;return}const q=+o.cantidad;if(o.tipo==='compra'){cash-=+o.monto+ +o.comision;hq[o.tk]=(hq[o.tk]||0)+q}else{cash+=+o.monto-+o.comision;hq[o.tk]=(hq[o.tk]||0)-q}};
+ let cash=+cuenta.capital-net,ctb=+cuenta.capital-net;const hq={};let k=0;const vals=[],labs=[],ctbs=[];
+ const apply=o=>{if(o._mov){const dm=o.tipo==='deposito'?+o.monto:-o.monto;cash+=dm;ctb+=dm;return}const q=+o.cantidad;if(o.tipo==='compra'){cash-=+o.monto+ +o.comision;hq[o.tk]=(hq[o.tk]||0)+q}else{cash+=+o.monto-+o.comision;hq[o.tk]=(hq[o.tk]||0)-q}};
  for(const d of dates){
   for(const t of tks)if(maps[t].has(d))last[t]=maps[t].get(d);
   if(fxm.has(d))lastFx.v=fxm.get(d);
   if(d<d0)continue;
   while(k<asc.length&&limaDay(asc[k].fecha)<=d)apply(asc[k++]);
   let v=cash;for(const t in hq){if(hq[t]&&last[t]!=null)v+=hq[t]*last[t]*(stock(t).cur==='USD'?lastFx.v:1)}
-  vals.push(v);labs.push(d);
+  vals.push(v);labs.push(d);ctbs.push(ctb);
  }
- if(labs[labs.length-1]===today){vals.pop();labs.pop()}
- vals.push(valor());labs.push(today);
- if(vals.length<2){vals.unshift(+cuenta.capital-net);labs.unshift(d0)}
- return {vals,labs};
+ if(labs[labs.length-1]===today){vals.pop();labs.pop();ctbs.pop()}
+ vals.push(valor());labs.push(today);ctbs.push(+cuenta.capital);
+ if(vals.length<2){vals.unshift(+cuenta.capital-net);labs.unshift(d0);ctbs.unshift(+cuenta.capital-net)}
+ return {vals,labs,ctbs};
 }
 
 /* ---------- chart ---------- */
+function drawMulti(svg){
+ const {series,labs}=svg._multi;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const all=series.flatMap(s=>s.vals);let mn=Math.min(0,...all),mx=Math.max(0,...all);const pad=(mx-mn)*.1||.01;mn-=pad;mx+=pad;
+ const L=4,R=52,T=10,B=24,w=W-L-R,hh=H-T-B,n=labs.length;
+ const X=i=>L+(n<2?w:i/(n-1)*w),Y=v=>T+(1-(v-mn)/(mx-mn))*hh;
+ let g='';for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${W-2}" y="${y+4}" text-anchor="end" fill="var(--soft)">${fmt.format(v*100)}%</text>`}
+ g+=`<line x1="${L}" x2="${L+w}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)" stroke-dasharray="3 4"/>`;
+ for(const s of [...series].reverse()){const d=s.vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w}" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(n-1)}" cy="${Y(s.vals[n-1])}" r="4" fill="${s.c}"/>`}
+ g+=`<text x="${L}" y="${H-5}" fill="var(--soft)">${dShort.format(D(labs[0]))}</text><text x="${L+w}" y="${H-5}" text-anchor="end" fill="var(--soft)">${dShort.format(D(labs[n-1]))}</text>`;
+ svg.innerHTML=g;
+}
 function drawChart(svg){
+ if(svg._multi)return drawMulti(svg);
  const data=svg._data;if(!data)return;
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
  const {vals,labs,avg,dark}=data;
@@ -457,6 +645,37 @@ function perfilNota(cashPct){
 }
 const statusLine=()=>mkt.stale?`<div class="status"><span class="dot"></span>Sin conexión con la fuente de precios · mostrando los últimos guardados</div>`:`<div class="status"><span class="dot ${marketOpen()?'on':''}"></span>${marketOpen()?'Mercado abierto':'Mercado cerrado · se usa el último precio'} · act. ${dTime.format(new Date(mkt.updated))}</div>`;
 const unidad=(tk,n)=>{const s=stock(tk);return (s&&(s.cat==='bonos'||s.cat==='etf'||/ETF/.test(s.sec||'')))?(n===1?'participación':'participaciones'):(n===1?'acción':'acciones')};
+const lessonsDone=()=>LECC.filter(l=>prog.has(l.id)).length;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const testBest=()=>{try{return JSON.parse(localStorage.getItem('ci-tests-'+user.id))||{}}catch(e){return {}}};
+const LEVELS=[[0,'Principiante','🌱'],[80,'Aprendiz','📘'],[200,'Inversionista','📈'],[350,'Estratega','🧠'],[550,'Experto','🏆']];
+function nivel(){
+ const tb=testBest(),xp=lessonsDone()*10+[...prog].filter(x=>x.startsWith('test:')).length*30+(cuenta&&cuenta.riesgo_perfil?20:0)+((tb.rapido&&tb.rapido.best)||0)*3;
+ let k=0;for(let i=0;i<LEVELS.length;i++)if(xp>=LEVELS[i][0])k=i;
+ const nx=LEVELS[k+1];return {xp,name:LEVELS[k][1],icon:LEVELS[k][2],next:nx?nx[1]:null,need:nx?nx[0]-xp:0,pct:nx?(xp-LEVELS[k][0])/(nx[0]-LEVELS[k][0]):1};
+}
+const levelCard=L=>`<div class="lvl"><span class="lb">${L.icon}</span><span><small>Tu nivel · ${L.xp} puntos</small><h3>${esc(L.name)}</h3><div class="lbar"><i style="width:${Math.round(L.pct*100)}%"></i></div><small>${L.next?`Te faltan ${L.need} puntos para ${esc(L.next)}`:'¡Llegaste al nivel máximo!'}</small></span></div>`;
+const datoHoy=()=>{const D0=window.DATOS||[''];const d=Math.floor((Date.now()-new Date(2026,0,1))/864e5);return D0[((d%D0.length)+D0.length)%D0.length]};
+function glosList(q){
+ const n=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),qq=n(q);
+ const L=(window.GLOSARIO||[]).filter(([t,d])=>!qq||n(t).includes(qq)||n(d).includes(qq));
+ return L.length?`<div class="card">${L.map(([t,d])=>`<div class="gl"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`:'<div class="card empty">No encontramos ese término.</div>';
+}
+function compartir(kind){
+ let text='Estoy aprendiendo a invertir en la bolsa con Carhuaz Invest: precios reales y dinero ficticio. ¡Pruébalo gratis!';
+ if(kind==='cartera'&&cuenta){const g=valor()-cuenta.capital;text=`Mi cartera en Carhuaz Invest va ${pct(g/cuenta.capital)} (${sgn(g)}) invirtiendo con dinero ficticio y precios reales. ¿Me ganas? 📈`}
+ if(kind==='quiz'&&quizRun){text=`Saqué ${quizRun.ok}/${quizRun.qs.length} en el test de inversiones de Carhuaz Invest. ¿Cuánto sacas tú? 🧠`}
+ const url=location.origin;
+ if(navigator.share){navigator.share({title:'Carhuaz Invest',text,url}).catch(()=>{});return}
+ window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');
+}
+let tickerLoaded=false;
+async function loadTicker(){
+ if(tickerLoaded)return;tickerLoaded=true;
+ try{const r=await fetch('/api/market');const j=await r.json();const it=(j.items||[]).filter(s=>s.price&&s.prev);
+  const html=it.map(s=>{const c=s.price/s.prev-1;return `<span><b>${esc(s.id)}</b>${s.cur==='USD'?'US$ ':'S/ '}${fmt.format(s.price)} <span class="${c>=0?'u':'d'}">${c>=0?'▲':'▼'} ${fmt.format(Math.abs(c)*100)}%</span></span>`}).join('');
+  $('tk').innerHTML=html+html;}catch(e){$('tk').parentElement.hidden=true}
+}
 const nextLesson=()=>LECC.find(l=>!prog.has(l.id));
 const CATINFO={bonos:'Fondos que reúnen cientos de bonos. Su precio sube cuando bajan las tasas de interés y baja cuando suben. Suelen moverse menos que las acciones y pagan intereses mensuales.',etf:'Un ETF es un fondo que compras como una acción y que contiene muchas empresas a la vez: diversificas con una sola compra.',eeuu:'Empresas de la bolsa de Nueva York. Cotizan en dólares: tu resultado también depende del tipo de cambio.',lima:'Principales empresas que cotizan en la Bolsa de Valores de Lima.'};
 function marketList(){
@@ -497,7 +716,7 @@ const screens={
   </section>
   <div class="actions"><a class="main" href="#mercado">Invertir</a><button type="button" class="act" data-fondos="deposito">+ Agregar dinero</button></div>
   ${!cuenta.riesgo_perfil?`<a class="card course" href="#riesgo" style="text-decoration:none;color:inherit"><span class="logo" style="background:#d97706;width:52px;height:52px">?</span><span><span class="soft small">2 minutos</span><h3>Descubre tu perfil de inversionista</h3><span class="soft small">Responde 8 preguntas y conoce cuánto riesgo toleras</span></span></a>`:''}
-  ${nl?`<a class="card course" href="#leccion/${nl.id}" style="text-decoration:none;color:inherit"><span class="logo" style="background:${nl.curso.color};width:52px;height:52px">${esc(String(prog.size+1))}</span><span><span class="soft small">Sigue aprendiendo · ${nl.min} min</span><h3>${esc(nl.titulo)}</h3><span class="soft small">${esc(nl.curso.titulo)}</span></span></a>`:''}
+  ${nl?`<a class="card course" href="#leccion/${nl.id}" style="text-decoration:none;color:inherit"><span class="logo" style="background:${nl.curso.color};width:52px;height:52px">${lessonsDone()+1}</span><span><span class="soft small">Sigue aprendiendo · ${nl.min} min</span><h3>${esc(nl.titulo)}</h3><span class="soft small">${esc(nl.curso.titulo)}</span></span></a>`:''}
   <div class="sec"><h2 style="margin:0">Tus inversiones</h2><a href="#cartera">Ver todo</a></div>
   ${hp.length?`<div class="list">${hp.map(posRow).join('')}</div>`:`<div class="card empty">Aún no tienes acciones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Haz tu primera compra</a></div>`}
   <div class="sec"><h2 style="margin:0">Lo que más se movió hoy en Lima</h2><a href="#mercado">Mercado</a></div>
@@ -530,7 +749,8 @@ const screens={
    <div class="soft small">${esc(s.nm)} · ${esc(s.sec)}</div>
    ${CATINFO[s.cat]&&s.cat!=='lima'?`<p class="soft small" style="margin:4px 0 0">${esc(CATINFO[s.cat])}</p>`:''}
    <div class="big">${money(s.price,s.cur)}</div>
-   <div style="font-weight:600"><span class="${cls(c)}">${pct(c)} hoy</span> · <span class="${cls(rr)}">${pct(rr)} en el periodo</span></div>
+   ${s.time&&Date.now()/1000-s.time>4*86400?`<div class="pdate">Último cierre: ${esc(dTime2.format(new Date(s.time*1000)))} · se negocia poco</div>`:''}
+   <div style="font-weight:600"><span class="${cls(c)}">${pct(c)} ${s.time&&Date.now()/1000-s.time>86400*1.5?'último cambio':'hoy'}</span> · <span class="${cls(rr)}">${pct(rr)} en el periodo</span></div>
    <div class="fig" style="margin-top:8px"><svg data-chart="accion" role="img" aria-label="Precio de ${esc(s.nm)}"></svg></div>
    <div class="ranges" role="group" aria-label="Periodo">${[[22,'1M'],[66,'3M'],[132,'6M'],[260,'1A']].map(([r,l])=>`<button type="button" data-range="${r}" aria-pressed="${r===range}">${l}</button>`).join('')}</div>
   </div>
@@ -540,6 +760,7 @@ const screens={
    <span>Valor actual</span><span>${sol(p.cantidad*pSol(s))}</span>
    <span>Ganancia</span><span class="${cls(p.cantidad*pSol(s)-p.costo)}">${sgn(p.cantidad*pSol(s)-p.costo)}</span></div></div>`:''}
   <div class="card"><h2>Datos</h2><div class="kv">
+   <span>Último precio</span><span>${s.time?esc(dTime2.format(new Date(s.time*1000))):'—'}</span>
    <span>Moneda</span><span>${s.cur==='USD'?'Dólares (US$)':'Soles (S/)'}</span>
    ${s.exch?`<span>Bolsa</span><span>${esc(s.exch)}</span>`:''}
    ${s.cur==='USD'?`<span>Precio en soles</span><span>${sol(pSol(s))}</span>`:''}
@@ -571,6 +792,7 @@ const screens={
     <div class="ranges dark" role="group" aria-label="Periodo">${[[7,'1S'],[30,'1M'],[90,'3M'],[9999,'Todo']].map(([r,l])=>`<button type="button" data-crange="${r}" aria-pressed="${r===crange}">${l}</button>`).join('')}</div>
    </section>
    <div class="actions"><button type="button" class="act main" data-fondos="deposito">+ Agregar dinero</button><button type="button" class="act" data-fondos="retiro">Retirar</button></div>
+   <button type="button" class="ghost" data-share="cartera" style="width:100%;margin:-4px 0 10px">Compartir mi rentabilidad ↗</button>
    <div class="stats">
     <div class="stat"><small>Efectivo disponible</small><b>${sol(cash)}</b></div>
     <div class="stat"><small>Invertido hoy</small><b>${sol(inv)}</b></div>
@@ -590,6 +812,42 @@ const screens={
     ${worst?`<div class="stat"><small>Peor inversión</small><b style="font-size:18px">${esc(worst.tk)}</b><small class="${cls(worst.g)}">${pct(worst.gp)} · ${sgn(worst.g)}</small></div>`:'<div class="stat"><small>Inversiones</small><b style="font-size:18px">1</b><small class="soft">compra otra para comparar</small></div>'}
    </div>`:''}
    ${parts.length?'':`<div class="card empty">Aún no tienes inversiones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Ir al mercado</a></div>`}`;
+  }else if(tabCartera==='evolucion'){
+   const r=serieCartera();
+   const bm=['VOO','EPU'].filter(t=>!(stock(t)&&stock(t).pts));if(bm.length)ensureHist(bm);
+   if(!r)body='<div class="card empty">Cargando tu historial…</div>';
+   else{
+    const {vals,labs,ctbs}=r,n=vals.length-1,V=vals[n],C=ctbs[n];
+    const per=(days)=>{const cut=limaDay(Date.now()-days*864e5);let i=labs.findIndex(d=>d>=cut);if(i<0||i>=n)i=0;const g=(V-vals[i])-(C-ctbs[i]);return {g,p:vals[i]?g/vals[i]:0,desde:labs[i]}};
+    const rows=[['Hoy',{g:hoy(),p:(V-hoy())?hoy()/(V-hoy()):0}],['Últimos 7 días',per(7)],['Últimos 30 días',per(30)],['Desde que empezaste',{g:V-C,p:C?(V-C)/C:0}]];
+    const bench=t=>{const s=stock(t);if(!s||!s.pts)return null;const m=new Map(s.pts),fxm=new Map(mkt.fx.pts||[]);let lp=null,lf=mkt.fx.now,base=null;const out=[];
+     const all=[...new Set([...s.pts.map(p=>p[0]),...labs])].sort();const want=new Set(labs);
+     for(const d of all){if(m.has(d))lp=m.get(d);if(fxm.has(d))lf=fxm.get(d);if(want.has(d)&&lp!=null){const v=lp*lf;if(base==null)base=v;out.push(v/base-1)}}
+     if(out.length<labs.length)while(out.length<labs.length)out.unshift(0);out[out.length-1]=s.price*mkt.fx.now/base-1;return out};
+    const mine=vals.map((v,i)=>ctbs[i]?v/ctbs[i]-1:0),voo=bench('VOO'),epu=bench('EPU');
+    const series=[{name:'Tu cartera',vals:mine,c:'#12a150',w:3}];if(voo)series.push({name:'S&P 500',vals:voo,c:'#2f6fb5',w:2});if(epu)series.push({name:'Bolsa peruana',vals:epu,c:'#d97706',w:2});
+    const gains={};for(const p of held()){const s=stock(p.tk);gains[p.tk]=(gains[p.tk]||0)+p.cantidad*pSol(s)-p.costo}for(const o of ops)if(o.resultado!=null)gains[o.tk]=(gains[o.tk]||0)+ +o.resultado;
+    const ga=Object.entries(gains).sort((a,b)=>b[1]-a[1]),gmax=Math.max(1,...ga.map(x=>Math.abs(x[1])));
+    const myT=mine[mine.length-1],vT=voo?voo[voo.length-1]:null;
+    const months={};labs.forEach((d,i)=>{months[d.slice(0,7)]=i});const mk=Object.keys(months).sort().slice(-6);
+    const mres=mk.map((m,j)=>{const i=months[m],pi=j?months[mk[j-1]]:0;return {m,g:(vals[i]-vals[pi])-(ctbs[i]-ctbs[pi])}});const mmax=Math.max(1,...mres.map(x=>Math.abs(x.g)));
+    const dM=new Intl.DateTimeFormat('es-PE',{month:'short',timeZone:'UTC'});
+    body=`
+    <div class="card"><h2 style="margin-bottom:2px">¿Cómo va tu inversión?</h2>
+     <p class="soft small" style="margin:0 0 8px">Rentabilidad acumulada de tu cartera frente al mercado, desde que empezaste.</p>
+     <div class="legend">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.name)} <b class="${cls(s.vals[s.vals.length-1])}">${pct(s.vals[s.vals.length-1])}</b></span>`).join('')}</div>
+     <div class="fig" style="height:230px;margin-top:8px"><svg data-chart="evol" role="img" aria-label="Rentabilidad de tu cartera frente al mercado"></svg></div>
+     ${vT!=null&&labs.length>2?`<p class="small" style="margin:10px 0 0">${myT>=vT?`🎉 Le estás ganando al S&amp;P 500 por <b>${fmt.format((myT-vT)*100)} puntos</b>.`:`El S&amp;P 500 va <b>${fmt.format((vT-myT)*100)} puntos</b> por delante. Diversificar con un ETF es una forma de seguir al mercado.`}</p>`:'<p class="soft small" style="margin:10px 0 0">Vuelve en unos días: la comparación se vuelve más interesante con el tiempo.</p>'}
+    </div>
+    <div class="card"><h2>Tu rentabilidad por periodo</h2>
+     ${rows.map(([l,x])=>`<div class="prow"><span>${l}</span><b class="${cls(x.g)}">${sgn(x.g)}</b><span class="ppct ${cls(x.g)}">${pct(x.p)}</span></div>`).join('')}
+     <p class="soft small" style="margin:8px 0 0">No cuenta como ganancia el dinero que agregas o retiras.</p>
+    </div>
+    ${ga.length?`<div class="card"><h2>¿Qué inversiones te hicieron ganar o perder?</h2>${ga.map(([tk,g])=>`<div class="gbar"><span>${esc(tk)}</span><span class="gtrack"><i class="${g>=0?'pos':'neg'}" style="width:${(Math.abs(g)/gmax*50).toFixed(1)}%"></i></span><b class="${cls(g)}">${sgn(g)}</b></div>`).join('')}<p class="soft small" style="margin:8px 0 0">Incluye ganancias ya realizadas por ventas y las que aún están en papel.</p></div>`:''}
+    ${mres.length>1?`<div class="card"><h2>Resultado por mes</h2><div class="mbars">${mres.map(x=>`<div><span class="mval ${cls(x.g)}">${x.g>=0?'+':'−'}${Math.abs(x.g)>=1000?fmt.format(Math.abs(x.g)/1000)+' mil':Math.round(Math.abs(x.g))}</span><span class="mcol"><i class="${x.g>=0?'pos':'neg'}" style="height:${Math.max(4,Math.abs(x.g)/mmax*100)}%"></i></span><span class="soft small">${dM.format(D(x.m+'-15'))}</span></div>`).join('')}</div></div>`:''}
+    <button type="button" class="pri" data-share="cartera" style="margin-bottom:12px">Compartir mi rentabilidad</button>`;
+    evolData={series,labs};
+   }
   }else if(tabCartera==='activos'){
    body=parts.length?`<div class="list">${parts.map(x=>`<a class="item hold" href="#accion/${esc(x.tk)}">${logo(x.tk)}<span><span class="t">${esc(x.nm)}</span><span class="s">${x.q} ${unidad(x.tk,x.q)} · costo ${sol(x.costo/x.q)} c/u</span><span class="wbar"><i style="width:${(x.val/v*100).toFixed(1)}%;background:${col(x.tk)}"></i></span><span class="s">${fmt.format(x.val/v*100)}% de tu cartera</span></span><span class="r">${sol(x.val)}<small class="${cls(x.g)}">${sgn(x.g)}</small><small class="${cls(x.g)}">${pct(x.gp)}</small></span></a>`).join('')}</div>
     <div class="card"><div class="kv"><span>Costo total de tus inversiones</span><span>${sol(costo)}</span><span>Valor hoy</span><span>${sol(inv)}</span><span>Diferencia</span><span class="${cls(nr)}">${sgn(nr)}</span></div></div>`
@@ -603,15 +861,59 @@ const screens={
    <div class="chips" role="group" aria-label="Filtrar">${[['todas','Todo'],['compra','Compras'],['venta','Ventas'],['fondos','Depósitos y retiros']].map(([k,l])=>`<button type="button" data-filt="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')}</div>
    ${evs.length?Object.entries(byDay).map(([d,a])=>`<div class="day">${esc(dDay.format(D(d)))}</div><div class="list">${a.map(e=>e._k==='op'?opRow(e):movRow(e)).join('')}</div>`).join(''):'<div class="card empty">Todavía no hay movimientos.</div>'}`;
   }
-  return {title:'Cartera',html:`<div class="seg seg3" role="group" aria-label="Vista">${segBtn('posiciones','Resumen')}${segBtn('activos','Activos')}${segBtn('historial','Historial')}</div><div style="height:10px"></div>${body}`,
-   after(){const sv=document.querySelector('[data-chart=cartera]');if(!sv)return;const r=serieCartera();if(!r)return;let {vals,labs}=r;
+  return {title:'Cartera',html:`<div class="seg seg4" role="group" aria-label="Vista">${segBtn('posiciones','Resumen')}${segBtn('evolucion','Evolución')}${segBtn('activos','Activos')}${segBtn('historial','Historial')}</div><div style="height:10px"></div>${body}`,
+   after(){const ev=document.querySelector('[data-chart=evol]');if(ev&&evolData)ev._multi=evolData;const sv=document.querySelector('[data-chart=cartera]');if(!sv)return;const r=serieCartera();if(!r)return;let {vals,labs}=r;
     if(crange<9999){const cut=limaDay(Date.now()-crange*864e5);let i=labs.findIndex(d=>d>=cut);if(i>0&&labs.length-i>=2){vals=vals.slice(i);labs=labs.slice(i)}}
     sv._data={vals,labs,dark:true}}};
+ },
+ tests(){
+  const L=nivel(),best=testBest();
+  const rp=cuenta.riesgo_perfil;
+  return {title:'Tests',html:`
+  ${levelCard(L)}
+  <div class="sec"><h2 style="margin:0">Conócete como inversionista</h2></div>
+  <a class="card tcard" href="#riesgo" style="--c:#d97706"><span class="tico">🧭</span><span><h3>Test de perfil de riesgo</h3><span class="soft small">${rp?`Tu perfil: <b>${esc(rp)}</b> · toca para ver o repetir`:'8 preguntas · descubre si eres conservador, moderado o arriesgado'}</span></span><span class="tpts">${rp?'✓':'+20 pts'}</span></a>
+  <div class="sec"><h2 style="margin:0">Pon a prueba lo que sabes</h2></div>
+  <a class="card tcard" href="#quiz/rapido" style="--c:#7a4bc2"><span class="tico">⚡</span><span><h3>Quiz rápido</h3><span class="soft small">10 preguntas al azar de todos los cursos${best.rapido?` · tu mejor puntaje: <b>${best.rapido.best}/10</b>`:''}</span></span><span class="tpts">+3 pts c/u</span></a>
+  <div class="sec" style="display:block"><h2 style="margin:0">Exámenes por curso</h2><span class="soft small">Aprueba con 80 % y gana 30 puntos por curso</span></div>
+  <div class="tgrid">${CURSOS.map(c=>{const n=c.lecciones.reduce((a,l)=>a+l.quiz.length,0),b=best[c.id],ok=prog.has('test:'+c.id);return `<a class="tmini" href="#quiz/${c.id}" style="--c:${c.color}"><span class="tbadge">${ok?'✓ Aprobado':n+' preguntas'}</span><b>${esc(c.titulo)}</b><span class="soft small">${b?`Mejor: ${b.best}/${b.total}`:'Sin intentar'}</span></a>`}).join('')}</div>
+  <p class="note">Los tests son educativos. El de perfil de riesgo es un ejemplo de los que te harán los intermediarios reales.</p>`};
+ },
+ quiz(id){
+  if(!quizRun||quizRun.id!==id){
+   let qs;
+   if(id==='rapido'){qs=shuffle(LECC.flatMap(l=>l.quiz.map(q=>({...q,from:l.titulo})))).slice(0,10)}
+   else{const c=CURSOS.find(x=>x.id===id);if(!c)return screens.tests();qs=c.lecciones.flatMap(l=>l.quiz.map(q=>({...q,from:l.titulo})))}
+   quizRun={id,qs,i:0,ok:0,ans:null,done:false};
+  }
+  const R=quizRun,name=id==='rapido'?'Quiz rápido':CURSOS.find(x=>x.id===id).titulo,col=id==='rapido'?'#7a4bc2':CURSOS.find(x=>x.id===id).color;
+  if(R.done){
+   const pc=R.ok/R.qs.length,msg=pc>=.9?'¡Excelente! Dominas el tema.':pc>=.8?'¡Aprobado! Muy bien.':pc>=.5?'Vas bien. Repasa las lecciones y vuelve a intentarlo.':'Repasa las lecciones de Aprende y vuelve a intentarlo.';
+   return {title:esc(name),back:true,html:`<div class="card" style="text-align:center">
+    <svg class="ring big" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--hi)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${pc*314.16} 400" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">${R.ok}/${R.qs.length}</text><text x="60" y="80" text-anchor="middle" font-size="13" fill="var(--soft)">${Math.round(pc*100)} %</text></svg>
+    <h2 style="margin:10px 0 4px">${msg}</h2>${R.newPts?`<p class="ok" style="font-size:16px">+${R.newPts} puntos</p>`:''}
+    <div class="actions" style="margin-top:14px"><button type="button" class="act main" id="qAgain">Intentar de nuevo</button><button type="button" class="act" data-share="quiz">Compartir</button></div>
+    <a href="#tests" style="color:var(--pink);font-weight:700">Volver a Tests</a></div>`};
+  }
+  const q=R.qs[R.i];
+  return {title:esc(name),back:true,html:`<div class="card">
+   <div class="soft small" style="display:flex;justify-content:space-between"><span>Pregunta ${R.i+1} de ${R.qs.length}</span><span>${R.ok} correctas</span></div>
+   <div class="qprog"><i style="width:${R.i/R.qs.length*100}%;background:${col}"></i></div>
+   <h2>${esc(q.q)}</h2>
+   ${q.ops.map((o,k)=>`<button type="button" class="opt ${R.ans!=null&&k===q.ok?'right':''} ${R.ans===k&&k!==q.ok?'wrong':''}" data-qa="${k}" ${R.ans!=null?'disabled':''}>${esc(o)}</button>`).join('')}
+   ${R.ans!=null?`<div class="${R.ans===q.ok?'ok':'err'}" style="font-size:15px">${R.ans===q.ok?'¡Correcto! ':'No es correcto. '}${esc(q.exp)}</div><p class="soft small" style="margin:6px 0 12px">De la lección: ${esc(q.from)}</p><button type="button" class="pri" id="qNext">${R.i+1<R.qs.length?'Siguiente pregunta':'Ver mi resultado'}</button>`:''}
+  </div>`};
+ },
+ glosario(){
+  return {title:'Glosario',back:true,html:`<div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Busca un término: ETF, dividendo, PER…" autocomplete="off" aria-label="Buscar en el glosario"></div><div id="glist">${glosList('')}</div>`};
  },
  aprende(){
   const total=LECC.length,done=LECC.filter(l=>prog.has(l.id)).length;
   return {title:'Aprende',html:`
-  <div class="card"><h2 style="margin-bottom:4px">Tu avance</h2><div class="soft small">${done} de ${total} lecciones completadas</div><div class="prog"><i style="width:${done/total*100}%"></i></div></div>
+  ${levelCard(nivel())}
+  <div class="card dato"><b>💡 Dato del día</b><p style="margin:6px 0 0">${esc(datoHoy())}</p></div>
+  <div class="actions"><a href="#glosario" class="act">📖 Glosario</a><a href="#tests" class="act main">🧠 Ir a Tests</a></div>
+  <div class="card"><h2 style="margin-bottom:4px">Tu avance en los cursos</h2><div class="soft small">${done} de ${total} lecciones completadas · cada lección suma 10 puntos</div><div class="prog"><i style="width:${done/total*100}%"></i></div></div>
   ${CURSOS.map(c=>{const n=c.lecciones.length,k=c.lecciones.filter(l=>prog.has(l.id)).length,a=k/n*2*Math.PI*21;return `<a class="card course" href="#curso/${c.id}">
    <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--hi)" stroke-width="6"/><circle cx="26" cy="26" r="21" fill="none" stroke="${c.color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${a} 200" transform="rotate(-90 26 26)"/><text x="26" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${k}/${n}</text></svg>
    <span><h3>${esc(c.titulo)}</h3><span class="soft small">${esc(c.desc)}</span></span></a>`}).join('')}
@@ -651,7 +953,7 @@ const screens={
   </div>
   <div class="stats">
    <div class="stat"><small>Valor de tu cuenta</small><b>${sol(valor())}</b></div>
-   <div class="stat"><small>Lecciones</small><b>${prog.size} de ${LECC.length}</b></div>
+   <div class="stat"><small>Nivel</small><b>${esc(nivel().name)}</b><small class="soft">${nivel().xp} puntos</small></div>
   </div>
   <div class="list menu">
    <a href="#datos"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><span class="t">Mis datos personales</span><span class="s">${filled} de 8 datos completados</span></span><span class="soft">›</span></a>
@@ -742,14 +1044,14 @@ function render(){
  const h=(location.hash||'#inicio').slice(1),[name,arg]=h.split('/');
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
- $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
- const tab={accion:'mercado',curso:'aprende',leccion:'aprende',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
+ $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hBeta').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
+ const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'tests',perfil:'',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
  document.title=($('title').textContent||'Inicio')+' · Carhuaz Invest';
 }
-addEventListener('hashchange',()=>{closeSheet();render()});
+addEventListener('hashchange',()=>{closeSheet();if(quizRun&&quizRun.done&&!location.hash.startsWith('#quiz/'))quizRun=null;render()});
 $('back').addEventListener('click',()=>history.length>1?history.back():(location.hash='#inicio'));
 
 /* ---------- order sheet ---------- */
@@ -850,6 +1152,10 @@ $('view').addEventListener('click',async e=>{
  if(t.dataset.order)return openSheet(t.dataset.order);
  if(t.dataset.range){range=+t.dataset.range;return render()}
  if(t.dataset.mcat){mcat=t.dataset.mcat;return render()}
+ if(t.dataset.share)return compartir(t.dataset.share);
+ if(t.dataset.qa!=null&&quizRun&&quizRun.ans==null){const k=+t.dataset.qa;quizRun.ans=k;if(k===quizRun.qs[quizRun.i].ok)quizRun.ok++;return render()}
+ if(t.id==='qNext'){quizRun.i++;quizRun.ans=null;if(quizRun.i>=quizRun.qs.length){quizRun.done=true;saveQuiz()}return render()}
+ if(t.id==='qAgain'){const id=quizRun.id;quizRun=null;location.hash='#quiz/'+id;return render()}
  if(t.dataset.ctipo){ctipo=t.dataset.ctipo;for(const b of document.querySelectorAll('[data-ctipo]'))b.setAttribute('aria-pressed',b.dataset.ctipo===ctipo);return}
  if(t.id==='delGo'){
   if($('delTxt').value.trim().toUpperCase()!=='ELIMINAR'){$('delErr').textContent='Escribe ELIMINAR para confirmar.';return}
@@ -885,7 +1191,7 @@ $('view').addEventListener('click',async e=>{
  }
 });
 
-$('view').addEventListener('input',e=>{if(e.target.id!=='mq')return;mq=e.target.value.trim();$('mcats').hidden=!!mq;doSearch();$('mlist').innerHTML=marketList()});
+$('view').addEventListener('input',e=>{if(e.target.id==='gq'){$('glist').innerHTML=glosList(e.target.value.trim());return}if(e.target.id!=='mq')return;mq=e.target.value.trim();$('mcats').hidden=!!mq;doSearch();$('mlist').innerHTML=marketList()});
 $('view').addEventListener('change',async e=>{
  if(e.target.id!=='fFoto'||!e.target.files[0])return;
  const f=e.target.files[0],er=$('fErr');er.textContent='';
@@ -937,6 +1243,8 @@ function setAuth(m){
  $('aGo').textContent={login:'Iniciar sesión',signup:'Crear mi cuenta',reset:'Enviar enlace para cambiar contraseña'}[m];
  $('aErr').textContent='';$('aErr').className='err';
 }
+for(const b of document.querySelectorAll('[data-auth]'))b.onclick=()=>{setAuth(b.dataset.auth);show('auth')};
+$('aBack').onclick=()=>show('landing');
 $('aLogin').onclick=()=>setAuth('login');$('aSign').onclick=()=>setAuth('signup');$('aForgot').onclick=()=>setAuth('reset');
 const authMsg=m=>({'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','Email not confirmed':'Confirma tu correo antes de entrar.','Password should be at least 6 characters.':'La contraseña debe tener al menos 6 caracteres.','New password should be different from the old password.':'La nueva contraseña debe ser distinta de la anterior.'}[m]||(/rate limit/i.test(m)?'Se enviaron demasiados correos en poco tiempo. Espera una hora e inténtalo de nuevo.':/security purposes.*after (\d+) seconds/i.test(m)?'Por seguridad, espera '+m.match(/after (\d+) seconds/i)[1]+' segundos antes de volver a intentarlo.':m));
 $('aForm').addEventListener('submit',async e=>{
@@ -962,6 +1270,13 @@ $('npForm').addEventListener('submit',async e=>{
  toast('Contraseña actualizada');start();
 });
 
+async function saveQuiz(){
+ const R=quizRun,tb=testBest(),old=tb[R.id],before=nivel().xp;
+ if(!old||R.ok>old.best)tb[R.id]={best:R.ok,total:R.qs.length,fecha:new Date().toISOString()};
+ try{localStorage.setItem('ci-tests-'+user.id,JSON.stringify(tb))}catch(e){}
+ if(R.id!=='rapido'&&R.ok/R.qs.length>=.8&&!prog.has('test:'+R.id)){prog.add('test:'+R.id);await sb.from('progreso').upsert({user_id:user.id,leccion:'test:'+R.id},{onConflict:'user_id,leccion',ignoreDuplicates:true})}
+ R.newPts=Math.max(0,nivel().xp-before);render();
+}
 let starting=false;
 async function start(){
  if(starting)return;starting=true;
@@ -987,7 +1302,7 @@ if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){
   if(ev==='PASSWORD_RECOVERY'){show('newpass');return}
   const u=session?.user||null;
   if(u&&(!user||user.id!==u.id)){user=u;cuenta=null;start()}
-  else if(!u){user=null;cuenta=null;pos=[];ops=[];prog=new Set();setAuth('login');show('auth')}
+  else if(!u){user=null;cuenta=null;pos=[];ops=[];prog=new Set();quizRun=null;setAuth('login');show('landing')}
  });
  setInterval(async()=>{if(user&&cuenta&&!order&&document.visibilityState==='visible'){try{await loadMarket();render()}catch(e){}}},60000);
 }
