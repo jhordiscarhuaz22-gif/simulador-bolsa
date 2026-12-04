@@ -315,6 +315,16 @@ details.faq p{color:var(--soft);font-size:15px}
 .inwarn{background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:14px;padding:12px;font-size:14px;margin-top:12px}
 .inlist{display:flex;flex-direction:column;gap:8px}.inlist>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}.inlist span{font-size:20px;line-height:1.2}.inlist p{margin:0;font-size:14px}
 .inrules{padding-left:18px;margin:0;font-size:14px}.inrules li{margin-bottom:6px}
+.favb{margin-left:8px;background:none;border:0;min-height:0;padding:0 4px;font-size:22px;line-height:1;color:#c9952c;vertical-align:2px}
+.hero .seg.mini{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}.hero .seg.mini button{color:#dff5e8}.hero .seg.mini button[aria-pressed=true]{background:#eefaf3;color:#073b24}
+.hero .chips.tiny button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#dff5e8}.hero .chips.tiny button[aria-pressed=true]{background:#eefaf3;color:#073b24;border-color:#eefaf3}
+.tachips{display:flex;flex-wrap:wrap;gap:8px}.tachips a{display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;background:var(--card)}.tachips .logo{width:30px;height:30px;font-size:10px;border-radius:9px}.tachips i{font-style:normal;color:var(--soft)}
+.fxstrip{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 14px;margin-bottom:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.fxflag{font:800 12px Inter,sans-serif;background:#e9f0fb;color:#1d4e9e;padding:6px 8px;border-radius:10px}.fxstrip small{display:block;font-size:12px;color:var(--soft)}.fxstrip b{font-size:16px;font-variant-numeric:tabular-nums}.fxgo{color:var(--pink);font-weight:700;font-size:14px}
+.fxswap{width:100%;margin:10px 0;min-height:40px;font-size:14px}
+.fxres{background:var(--hi);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.fxres small{display:block;color:var(--soft);font-size:13px}.fxres b{font-size:26px;font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .fxflag{background:#1c2f4d;color:#9cc2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fxflag{background:#1c2f4d;color:#9cc2ff}}
 /* boot and auth */
 .center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -664,7 +674,7 @@ const LECC=CURSOS.flatMap(c=>c.lecciones.map(l=>({...l,curso:c})));
 const cfg=window.APP_CONFIG||{};
 let sb=null;
 let user=null,cuenta=null,pos=[],ops=[],movs=[],prog=new Set(),mkt=null,crange=9999;
-let quizRun=null,evolData=null,ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',msec='todos',mq='',mres=null,cmode='linea',ind={ma20:true,ma50:false,sr:true},divData=null,divReq=null,evFilt='todos',evView='eventos';
+let quizRun=null,evolData=null,ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',msec='todos',mq='',mres=null,cmode='linea',ind={ma20:true,ma50:false,sr:true},divData=null,divReq=null,evFilt='todos',evView='eventos',cmodeC='linea',lastRoute='',fxAmt='100',fxDir='usd2pen',calc={ini:1000,mes:100,tasa:8,anos:10};
 const quizState={};
 const RIESGO=[
  {q:'¿Cuál es tu principal objetivo al invertir?',ops:['Proteger mi dinero, aunque gane poco','Hacerlo crecer de forma moderada','Hacerlo crecer lo más posible, aunque haya altibajos']},
@@ -847,7 +857,7 @@ function drawChart(svg){
  if(ohlc){mn=Math.min(mn,...ohlc.map(o=>o[3]));mx=Math.max(mx,...ohlc.map(o=>o[2]))}
  for(const m of [ma20,ma50])if(m)for(const v of m)if(v!=null){mn=Math.min(mn,v);mx=Math.max(mx,v)}
  const pad=(mx-mn)*.1||mx*.02||1;mn-=pad;mx+=pad;
- const L=noAxis?2:4,R=noAxis?2:56,T=noAxis?14:10,B=noAxis?20:(vol?24:24),w=W-L-R,hh=H-T-B-(vol?Math.round(H*.16):0);
+ const axL=Math.max(fmt.format(mx).length,fmt.format(mn).length),L=noAxis?2:4,R=noAxis?2:Math.max(44,axL*7+10),T=noAxis?14:10,B=noAxis?20:(vol?24:24),w=W-L-R,hh=H-T-B-(vol?Math.round(H*.16):0);
  const X=i=>L+(vals.length<2?w:i/(vals.length-1)*w),Y=v=>T+(1-(v-mn)/(mx-mn))*hh;
  const upc=vals[vals.length-1]>=vals[0];
  const c=dark?(upc?'#f5c542':'#ffb0a8'):(upc?'var(--up)':'var(--dn)'),hex=upc?'#0a8a5a':'#d3343b';
@@ -878,6 +888,11 @@ const ICO={
  trophy:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>',
  open:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'};
 const divCountTxt=()=>{const n=held().length;return n?'Tus próximos pagos':'Quién paga y cuándo'};
+const favKey=()=>'ai-fav-'+(user&&user.id);
+const favs=()=>{try{return JSON.parse(localStorage.getItem(favKey()))||[]}catch(e){return []}};
+const isFav=tk=>favs().includes(tk);
+function toggleFav(tk){const f=favs();const i=f.indexOf(tk);i>=0?f.splice(i,1):f.push(tk);try{localStorage.setItem(favKey(),JSON.stringify(f))}catch(e){}toast(i>=0?'Quitado de favoritos':'Agregado a favoritos ★')}
+const fxStrip=()=>{const c=mkt.fx.prev?mkt.fx.now/mkt.fx.prev-1:0;return `<a class="fxstrip" href="#cambio"><span class="fxflag">US$</span><span><small>Dólar hoy</small><b>S/ ${fx3.format(mkt.fx.now)}</b></span><span class="${cls(c)} small" style="font-weight:700">${c>=0?'▲':'▼'} ${fmt.format(Math.abs(c)*100)}%</span><span class="fxgo">Convertir ›</span></a>`};
 const smaArr=(cl,n)=>cl.map((_,i)=>i<n-1?null:cl.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
 function rsi(cl,n=14){if(cl.length<n+1)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=cl[i]-cl[i-1];d>=0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<cl.length;i++){const d=cl[i]-cl[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
 // Soportes y resistencias: mínimos y máximos locales del periodo, agrupados si están a menos de 1,5 % entre sí.
@@ -1142,6 +1157,7 @@ function marketList(){
   if(!local.length&&!remote.length)return `<div class="card empty">${mres&&mres.q===mq?'No encontramos resultados. Prueba con el nombre en inglés o el ticker (por ejemplo, AAPL).':'Buscando…'}</div>`;
   return `${local.length?`<div class="list">${local.map(stockRow).join('')}</div>`:''}${remote.length?`<div class="sec"><h3>Más resultados en EE. UU.</h3></div><div class="list">${remote.map(r=>`<a class="item" href="#accion/${encodeURIComponent(r.id)}">${logo(r.id)}<span><span class="t">${esc(r.nm)}</span><span class="s">${esc(r.id)} · ${esc(r.sec)}</span></span><span class="r soft">Ver ›</span></a>`).join('')}</div>`:''}${mres&&mres.q===mq?'':'<p class="note">Buscando más resultados…</p>'}`;
  }
+ if(mcat==='favs'){const f=favs().map(stock).filter(x=>x&&x.price);return f.length?`<p class="soft small" style="margin:0 2px 8px">Las empresas que marcaste con ★ para seguirlas de cerca.</p><div class="list">${f.map(stockRow).join('')}</div>`:'<div class="card empty">Aún no tienes favoritos.<br>Abre una empresa y toca la ★ para seguirla.</div>'}
  const list=all.filter(s=>mcat==='todas'||s.cat===mcat);
  const secs=[...new Set(list.map(s=>s.sec))].sort((a,b)=>a.localeCompare(b,'es'));
  if(msec!=='todos'&&!secs.includes(msec))msec='todos';
@@ -1182,6 +1198,7 @@ const screens={
    ${bar.length?`<div class="mixh">${bar.map(([l,x,c])=>`<i style="width:${(x/v*100).toFixed(2)}%;background:${c}" title="${l}"></i>`).join('')}</div><div class="mixl"><span><i style="background:#c9a227"></i>Efectivo ${fmt.format(cash/v*100)}%</span><span><i style="background:#7ef0b0"></i>Invertido ${fmt.format(inv/v*100)}%</span></div>`:''}
   </section>
   <div class="actions"><a class="main" href="#mercado">Invertir</a><button type="button" class="act" data-fondos="deposito">+ Agregar dinero</button></div>
+  ${fxStrip()}
   <div class="duo">
    <a href="#dividendos"><span class="ico">${ICO.cal}</span><span><b>Calendario de dividendos</b><small>${divCountTxt()}</small></span><i>›</i></a>
    <a href="#logros"><span class="ico">${ICO.trophy}</span><span><b>Logros</b><small>${logros().filter(x=>x.ok).length} de ${logros().length} · racha ${racha()} ${racha()===1?'día':'días'}</small></span><i>›</i></a>
@@ -1197,7 +1214,7 @@ const screens={
    s._data={vals,labs,dark:true,noAxis:true,smooth:true,base:+cuenta.capital}}};
  },
  mercado(){
-  const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['latam','Latinoamérica'],['etf','ETF'],['bonos','Bonos'],['todas','Todo']];
+  const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['latam','Latinoamérica'],['etf','ETF'],['bonos','Bonos'],['todas','Todo'],['favs','★ Favoritos']];
   return {title:'Mercado',html:`${statusLine()}
   <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Busca una empresa, ticker o fondo" value="${esc(mq)}" autocomplete="off" enterkeyhint="search" aria-label="Buscar"></div>
   <div class="chips" role="group" aria-label="Categoría" id="mcats" ${mq?'hidden':''}>${CATS.map(([k,l])=>`<button type="button" data-mcat="${k}" aria-pressed="${mcat===k}">${l}</button>`).join('')}</div>
@@ -1222,7 +1239,7 @@ const screens={
   const rr=vals[vals.length-1]/vals[0]-1,c=chg(s);
   const closes=s.pts.map(x=>x[1]),hi=Math.max(...closes),lo=Math.min(...closes);
   const mine=ops.filter(o=>o.tk===tk).slice(0,5);
-  return {title:esc(s.tk),back:true,html:`<div class="withdock">
+  return {title:`${esc(s.tk)}<button type="button" class="favb" data-fav="${esc(tk)}" aria-pressed="${isFav(tk)}" aria-label="${isFav(tk)?'Quitar de favoritos':'Agregar a favoritos'}">${isFav(tk)?'★':'☆'}</button>`,back:true,html:`<div class="withdock">
   <div class="card dhead">
    <div class="soft small">${esc(s.nm)} · ${esc(s.sec)}</div>
    ${s.cur==='USD'&&s.cat==='lima'&&!/\d$/.test(s.id)?'<p class="pdate" style="margin:4px 0 0">Precio en la Bolsa de Nueva York. En la BVL cotiza en dólares y su precio puede variar un poco.</p>':''}
@@ -1283,8 +1300,11 @@ const screens={
     <small>Valor total</small><div class="big">${sol(v)}</div>
     <div class="row"><span class="${cls(tot)}">${sgn(tot)} (${pct(tot/cuenta.capital)}) desde que empezaste</span></div>
     <div class="fig"><svg data-chart="cartera" role="img" aria-label="Evolución del valor de tu cuenta"></svg></div>
-    <div class="ranges dark" role="group" aria-label="Periodo">${[[7,'1S'],[30,'1M'],[90,'3M'],[9999,'Todo']].map(([r,l])=>`<button type="button" data-crange="${r}" aria-pressed="${r===crange}">${l}</button>`).join('')}</div>
+    <div class="ranges dark r5" role="group" aria-label="Periodo">${[[1,'1D'],[7,'1S'],[30,'1M'],[90,'3M'],[9999,'Todo']].map(([r,l])=>`<button type="button" data-crange="${r}" aria-pressed="${r===crange}">${l}</button>`).join('')}</div>
+    <div class="ctools"><div class="seg mini" role="group" aria-label="Tipo de gráfico"><button type="button" data-cmodec="linea" aria-pressed="${cmodeC==='linea'}">Línea</button><button type="button" data-cmodec="velas" aria-pressed="${cmodeC==='velas'}">Velas</button></div>
+     <div class="chips tiny" role="group" aria-label="Indicadores"><button type="button" data-ind="ma20" aria-pressed="${ind.ma20}"><i style="background:#f5a524"></i>Media 20</button><button type="button" data-ind="ma50" aria-pressed="${ind.ma50}"><i style="background:#b794f4"></i>Media 50</button><button type="button" data-ind="sr" aria-pressed="${ind.sr}"><i style="background:#5eead4"></i>Soportes</button></div></div>
    </section>
+   ${hp.length?`<div class="card"><h2>📐 Análisis técnico de tus acciones</h2><p class="soft small" style="margin:0 0 10px">Velas japonesas, medias móviles, RSI, soportes y resistencias de cada inversión.</p><div class="tachips">${hp.map(p=>`<a href="#accion/${encodeURIComponent(p.tk)}" data-velas="1">${logo(p.tk)}<span>${esc(p.tk)}</span><i>›</i></a>`).join('')}</div></div>`:''}
    <div class="actions"><button type="button" class="act main" data-fondos="deposito">+ Agregar dinero</button><button type="button" class="act" data-fondos="retiro">Retirar</button></div>
    <div class="duo one"><a href="#dividendos"><span class="ico">${ICO.cal}</span><span><b>Calendario de dividendos</b><small>Cuánto y cuándo te pagarían tus acciones</small></span><i>›</i></a></div>
    <button type="button" class="ghost" data-share="cartera" style="width:100%;margin:-4px 0 10px">Compartir mi rentabilidad ↗</button>
@@ -1357,9 +1377,13 @@ const screens={
    ${evs.length?Object.entries(byDay).map(([d,a])=>`<div class="day">${esc(dDay.format(D(d)))}</div><div class="list">${a.map(e=>e._k==='op'?opRow(e):movRow(e)).join('')}</div>`).join(''):'<div class="card empty">Todavía no hay movimientos.</div>'}`;
   }
   return {title:'Cartera',html:`<div class="seg seg4" role="group" aria-label="Vista">${segBtn('posiciones','Resumen')}${segBtn('evolucion','Evolución')}${segBtn('activos','Activos')}${segBtn('historial','Historial')}</div><div style="height:10px"></div>${body}`,
-   after(){const ev=document.querySelector('[data-chart=evol]');if(ev&&evolData)ev._multi=evolData;const sv=document.querySelector('[data-chart=cartera]');if(!sv)return;const r=serieCartera();if(!r)return;let {vals,labs}=r;
-    if(crange<9999){const cut=limaDay(Date.now()-crange*864e5);let i=labs.findIndex(d=>d>=cut);if(i>0&&labs.length-i>=2){vals=vals.slice(i);labs=labs.slice(i)}}
-    sv._data={vals,labs,dark:true}}};
+   after(){const ev=document.querySelector('[data-chart=evol]');if(ev&&evolData)ev._multi=evolData;const sv=document.querySelector('[data-chart=cartera]');if(!sv)return;
+    let vals,labs,tl=false,full;
+    if(crange===1){const h=serieHoy();if(!h)return;vals=h.vals;labs=h.labs;tl=true;full=vals}
+    else{const r=serieCartera();if(!r)return;full=r.vals;vals=r.vals;labs=r.labs;
+     if(crange<9999){const cut=limaDay(Date.now()-crange*864e5);let i=labs.findIndex(d=>d>=cut);if(i>0&&labs.length-i>=2){vals=vals.slice(i);labs=labs.slice(i)}}}
+    const off=full.length-vals.length,rows=vals.map((v,i)=>{const o=i?vals[i-1]:(full[off-1]??v);return [labs[i],v,o,Math.max(o,v),Math.min(o,v)]});
+    sv._data={vals,labs,tl,dark:true,ohlc:cmodeC==='velas'?rows.map(r=>[r[2],r[1],r[3],r[4]]):null,ma20:ind.ma20?smaArr(full,20).slice(off):null,ma50:ind.ma50?smaArr(full,50).slice(off):null,sr:ind.sr&&vals.length>8?soportes(rows,vals[vals.length-1]):null}}};
  },
  tests(){return screens.aprende()},
  quiz(id){
@@ -1406,6 +1430,11 @@ const screens={
    <span><h3>${esc(p.titulo)}</h3><span class="soft small">${st.done} de ${st.total} lecciones · ${p.cursos.length} cursos</span>
    <span class="prog"><i style="width:${st.done/st.total*100}%;background:${p.color}"></i></span>
    <span class="small" style="font-weight:700;color:${p.color}">${st.cert?'🏅 Certificado obtenido':st.done===st.total?'Listo para el examen final':'Continuar'}</span></span></a>`}).join('')}
+  <div class="sec"><h2 style="margin:0">Herramientas</h2></div>
+  <div class="tgrid">
+   <a class="tmini" href="#cambio" style="--c:#2f6fb5"><span class="tbadge">💵 S/ ${fx3.format(mkt.fx.now)}</span><b>Tipo de cambio</b><span class="soft small">Convierte soles y dólares</span></a>
+   <a class="tmini" href="#interes" style="--c:#12a150"><span class="tbadge">📈 Calculadora</span><b>Interés compuesto</b><span class="soft small">Cuánto crecería tu ahorro</span></a>
+  </div>
   <div class="sec"><h2 style="margin:0">Practica y juega</h2></div>
   <div class="tgrid">
    <a class="tmini" href="#quiz/rapido" style="--c:#7a4bc2"><span class="tbadge">⚡ 10 preguntas</span><b>Reto rápido</b><span class="soft small">${tb.rapido?`Mejor: ${tb.rapido.best}/10`:'Preguntas al azar'}</span></a>
@@ -1555,6 +1584,50 @@ const screens={
    <div class="err" id="cmErr" role="alert"></div>
    <button class="pri" type="submit">Enviar</button></form>`};
  },
+ cambio(){
+  const fx=mkt.fx,c=fx.prev?fx.now/fx.prev-1:0;
+  if(!fx.pts&&!histTried.has('SHY')&&!histPending.has('SHY'))ensureHist(['SHY']).then(()=>{if(location.hash==='#cambio')render()});
+  const a=parseFloat(String(fxAmt).replace(',','.'))||0,u2p=fxDir==='usd2pen',res=u2p?a*fx.now:a/fx.now;
+  const usd=held().filter(p=>stock(p.tk).cur==='USD').reduce((t,p)=>t+p.cantidad*stock(p.tk).price,0);
+  const pts=fx.pts||[],y=pts.length?pts.map(x=>x[1]):[],hi=y.length?Math.max(...y):null,lo=y.length?Math.min(...y):null;
+  return {title:'Tipo de cambio',back:true,html:`
+  <section class="hero"><small>Dólar hoy (precio de mercado)</small><div class="big num">S/ ${fx3.format(fx.now)}</div>
+   <div class="row"><span class="${cls(c)}">${c>=0?'▲':'▼'} ${fmt.format(Math.abs(c)*100)}% vs. ayer</span>${hi?`<span>Máx. del año S/ ${fx3.format(hi)}</span><span>Mín. S/ ${fx3.format(lo)}</span>`:''}</div>
+   <div class="fig"><svg data-chart="fx" role="img" aria-label="Tipo de cambio del último año"></svg></div></section>
+  <div class="card"><h2>Convertir</h2>
+   <label for="fxIn">${u2p?'Dólares (US$)':'Soles (S/)'}</label><div class="money"><span>${u2p?'US$':'S/'}</span><input id="fxIn" type="number" inputmode="decimal" min="0" step="any" value="${esc(fxAmt)}"></div>
+   <button type="button" class="fxswap" data-fxswap="1" aria-label="Invertir la conversión">⇅ Cambiar a ${u2p?'soles → dólares':'dólares → soles'}</button>
+   <div class="fxres"><small>${u2p?'Equivale a':'Equivale a'}</small><b id="fxOut">${u2p?'S/ ':'US$ '}${fmt.format(res)}</b></div>
+   <div class="kv small" style="margin-top:10px"><span>En una casa de cambio pagarías aprox. (venta)</span><span>S/ ${fx3.format(fx.now*1.006)}</span><span>Te comprarían tus dólares aprox. (compra)</span><span>S/ ${fx3.format(fx.now*.994)}</span></div>
+   <p class="soft small" style="margin:10px 0 0">Las casas de cambio y los bancos cobran un margen entre el precio de compra y el de venta. Los valores de compra y venta son referenciales.</p></div>
+  <div class="card"><h2>¿Cómo te afecta?</h2>
+   ${usd>0?`<p class="small" style="margin:0">Tienes <b>US$ ${fmt.format(usd)}</b> en acciones de EE. UU. (S/ ${fmt.format(usd*fx.now)}). Si el dólar sube 1 %, tu cartera gana unos <b class="up">S/ ${fmt.format(usd*fx.now*.01)}</b> aunque las acciones no se muevan; si baja 1 %, pierde lo mismo.</p>`:`<p class="small" style="margin:0">Cuando compras acciones de EE. UU., el simulador convierte tus soles a dólares con el tipo de cambio del momento. Tu ganancia depende de la acción y también del dólar.</p>`}
+   <a href="#leccion/tipocambio" class="small" style="color:var(--pink);font-weight:700;display:inline-block;margin-top:10px">Lección: el tipo de cambio ›</a></div>
+  <p class="note">Tipo de cambio de mercado USD/PEN de Yahoo Finance, con retraso. Es el que usa el simulador en todas las operaciones en dólares.</p>`,
+  after(){const sv=document.querySelector('[data-chart=fx]');if(sv&&pts.length)sv._data={vals:[...y,fx.now],labs:[...pts.map(x=>x[0]),limaDay(Date.now())],dark:true,noAxis:true,smooth:true};
+   const i=$('fxIn');i.addEventListener('input',()=>{fxAmt=i.value;const v=parseFloat(i.value.replace(',','.'))||0;$('fxOut').textContent=(fxDir==='usd2pen'?'S/ ':'US$ ')+fmt.format(fxDir==='usd2pen'?v*fx.now:v/fx.now)})}};
+ },
+ interes(){
+  const {ini,mes,tasa,anos}=calc,r=tasa/100/12,n=Math.round(anos*12);
+  const vals=[],labs=[];let v=ini;vals.push(v);labs.push('Hoy');
+  for(let k=1;k<=n;k++){v=v*(1+r)+mes;if(k%12===0||k===n){vals.push(v);labs.push(`Año ${Math.ceil(k/12)}`)}}
+  const aport=ini+mes*n,gan=v-aport;
+  const inp=(id,l,val,suf,step)=>`<label for="${id}">${l}</label><div class="money"><span>${suf}</span><input id="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${val}"></div>`;
+  return {title:'Interés compuesto',back:true,html:`
+  <section class="hero"><small>En ${anos} ${anos===1?'año':'años'} tendrías</small><div class="big num">${sol(v)}</div>
+   <div class="row"><span>Aportaste ${sol(aport)}</span><span class="up">Intereses +${sol(gan).replace('S/ ','S/ ')}</span></div>
+   <div class="fig"><svg data-chart="calc" role="img" aria-label="Crecimiento de tu ahorro"></svg></div></section>
+  <form class="card" id="fCalc" novalidate>
+   ${inp('cIni','Monto inicial',ini,'S/','100')}
+   ${inp('cMes','Aporte cada mes',mes,'S/','50')}
+   ${inp('cTasa','Rentabilidad anual esperada',tasa,'%','0.5')}
+   ${inp('cAnos','Años',anos,'⏱','1')}
+   <div class="chips" style="margin-top:10px">${[['Cuenta de ahorros',3],['Depósito a plazo',6],['Fondo indexado (histórico)',8],['Bolsa EE. UU. (histórico)',10]].map(([l,t])=>`<button type="button" data-tasa="${t}">${l} · ${t} %</button>`).join('')}</div>
+   <button class="pri" type="submit" style="margin-top:12px">Calcular</button></form>
+  <div class="card dato"><b>💡 La magia del interés compuesto</b><p style="margin:6px 0 0">Ganas intereses sobre tus intereses. Por eso empezar temprano importa más que el monto: el tiempo hace casi todo el trabajo.</p></div>
+  <p class="note">Cálculo educativo con capitalización mensual y una rentabilidad constante. En la vida real la rentabilidad cambia cada año y no está garantizada.</p>`,
+  after(){const sv=document.querySelector('[data-chart=calc]');sv._data={vals,labs,tl:true,dark:true,noAxis:true,smooth:true}}};
+ },
  ayuda(){
   const Q=[
    ['¿El dinero es real?','No. Empiezas con S/ 10 000 ficticios y puedes agregar más en Cartera. No puedes depositar ni retirar dinero real.'],
@@ -1647,17 +1720,20 @@ const screens={
 let curView=null;
 function render(){
  if(!cuenta||!mkt)return;
- const h=(location.hash||'#inicio').slice(1),[name,arg]=h.split('/');
+ const h=(location.hash||'#inicio').slice(1),[name,arg]=h.split('/');lastRoute=name;
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
  $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=true;$('hAv').innerHTML=avatar(34);
- const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'aprende',programa:'aprende',logros:'inicio',tests:'aprende',dividendos:'cartera',datos:'perfil',ayuda:'perfil',riesgo:'aprende',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
+ const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'aprende',programa:'aprende',logros:'inicio',tests:'aprende',dividendos:'cartera',datos:'perfil',ayuda:'perfil',cambio:'inicio',interes:'aprende',riesgo:'aprende',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
- document.title=($('title').textContent||'Inicio')+' · Aiora';
+ document.title=($('title').textContent||'Inicio').replace(/[☆★]/g,'').trim()+' · Aiora';
 }
-addEventListener('hashchange',()=>{closeSheet();if(quizRun&&quizRun.done&&!location.hash.startsWith('#quiz/'))quizRun=null;render()});
+addEventListener('hashchange',()=>{closeSheet();
+ const nm=(location.hash||'#inicio').slice(1).split('/')[0],pv=lastRoute;
+ if(nm!==pv&&pv!=='accion'){if(nm==='mercado'){mcat='lima';msec='todos';mq='';mres=null}if(nm==='cartera')tabCartera='posiciones';if(nm==='eventos'){evView='eventos';evFilt='todos'}}if(quizRun&&quizRun.done&&!location.hash.startsWith('#quiz/'))quizRun=null;render()});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){toggleFav(f.dataset.fav);render();return}const v=e.target.closest('a[data-velas]');if(v)cmode='velas'});
 $('back').addEventListener('click',()=>history.length>1?history.back():(location.hash='#inicio'));
 
 /* ---------- order sheet ---------- */
@@ -1693,7 +1769,7 @@ function drawSheet(msg){
  const upd=()=>{
   const q=orderQty(),m=q*pSol(s),f=q?fee(m):0;
   $('olines').innerHTML=`${order.mode==='monto'?`<div><span>${u[0].toUpperCase()+u.slice(1)} que ${buy?'compras':'vendes'}</span><span>${q}</span></div>`:''}
-   ${s.cur==='USD'?`<div><span>Tipo de cambio</span><span>S/ ${fx3.format(mkt.fx.now)}</span></div>`:''}
+   ${s.cur==='USD'?`<div><span>Tipo de cambio</span><span>S/ ${fx3.format(mkt.fx.now)} por US$ 1</span></div><div><span>Monto en dólares</span><span>US$ ${fmt.format(q*s.price)}</span></div>`:''}
    <div><span>Monto</span><span>${sol(m)}</span></div>
    <div><span>Comisión (0,5 %, mín. S/ 5)</span><span>${sol(f)}</span></div>
    <div class="tot"><span>${buy?'Total a pagar':'Recibirás'}</span><span>${sol(buy?m+f:Math.max(0,m-f))}</span></div>
@@ -1761,6 +1837,9 @@ $('view').addEventListener('click',async e=>{
  if(t.dataset.mcat){mcat=t.dataset.mcat;msec='todos';return render()}
  if(t.dataset.msec){msec=t.dataset.msec;const el=$('mlist');if(el)el.innerHTML=marketList();return}
  if(t.dataset.cmode){cmode=t.dataset.cmode;return render()}
+ if(t.dataset.tasa){$('cTasa').value=t.dataset.tasa;$('fCalc').requestSubmit();return}
+ if(t.dataset.cmodec){cmodeC=t.dataset.cmodec;return render()}
+ if(t.dataset.fxswap){fxDir=fxDir==='usd2pen'?'pen2usd':'usd2pen';return render()}
  if(t.dataset.ind){ind[t.dataset.ind]=!ind[t.dataset.ind];return render()}
  if(t.dataset.evf){evFilt=t.dataset.evf;return render()}
  if(t.dataset.evv){evView=t.dataset.evv;return render()}
@@ -1830,6 +1909,7 @@ $('view').addEventListener('change',async e=>{
 });
 $('view').addEventListener('submit',async e=>{
  e.preventDefault();
+ if(e.target.id==='fCalc'){const g=(id,d,mx)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?Math.min(v,mx):d};calc={ini:g('cIni',0,1e9),mes:g('cMes',0,1e8),tasa:g('cTasa',0,50),anos:Math.max(1,Math.round(g('cAnos',10,60)))};return render()}
  if(e.target.id==='fDatos'){
   const d={nombre:$('dNombre').value,apellidos:$('dApe').value,nacimiento:'',celular:'',ciudad:$('dCiu').value,ocupacion:$('dOcu').value,institucion:$('dIns').value,objetivo:$('dObj').value};
   if(!d.nombre.trim()){$('dErr').textContent='Escribe tu nombre.';return}
