@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wayna Invest</title>
+<title>Áurea Invest</title>
 <meta name="description" content="Simulador de bolsa gratis: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y tests para aprender a invertir.">
-<meta name="theme-color" content="#073b24">
+<meta name="theme-color" content="#05140d">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Wayna Invest">
-<meta property="og:title" content="Wayna Invest · Aprende a invertir sin arriesgar ni un sol">
+<meta property="og:site_name" content="Áurea Invest">
+<meta property="og:title" content="Áurea Invest · Aprende a invertir sin arriesgar ni un sol">
 <meta property="og:description" content="Simulador de bolsa: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y certificados para aprender a invertir.">
 <meta property="og:image" content="https://simulador-bolsa-psi.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,12 +18,12 @@
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Wayna Invest">
+<meta name="apple-mobile-web-app-title" content="Áurea Invest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE a broker app for first-time investors: calm, clear, encouraging (brand: Wayna Invest)
+/* VOICE a broker app for first-time investors: calm, clear, encouraging (brand: Áurea Invest)
    IDEA a pocket broker like the apps they will use later: balance card, market list, order sheet
    PICTURE the portfolio value line on Inicio; the stock price chart on each detail screen
    COLOUR mint ground, deep Andean green card, green actions, gold accent; green up, red down
@@ -64,67 +64,84 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .small{font-size:14px}
 .err{color:var(--dn);font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
 .ok{color:var(--up);font-weight:600;font-size:14px}
-/* landing */
-.ldwrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
-.ldwrap.narrow{max-width:760px}
-.ldtop{position:sticky;top:0;z-index:10;background:color-mix(in srgb,#06301d 88%,transparent);backdrop-filter:blur(10px);color:#fff}
-.ldtop .ldwrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;flex-wrap:wrap}
-.ldbrand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:700 19px "Space Grotesk",sans-serif}
-.ldbrand img{border-radius:9px}.ldbrand span{color:#7ef0b0;font-weight:500}
-.beta{font:700 11px Inter,sans-serif;font-style:normal;background:#f5c542;color:#3a2a00;padding:2px 7px;border-radius:999px}
-.ldnav{display:flex;gap:6px;align-items:center}
-.ldlink{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;min-height:40px;padding:0 12px;border-radius:12px}
-.ldcta{background:linear-gradient(135deg,#f5c542,#ffdf7a);color:#2b2000;border:0;font:700 17px Inter,sans-serif;min-height:52px;padding:0 24px;border-radius:14px;box-shadow:0 8px 24px rgba(245,197,66,.35)}
-.ldcta.sm{min-height:40px;font-size:15px;padding:0 14px;box-shadow:none}
-.ldcta.big{min-height:58px;font-size:19px;padding:0 32px}
-.ldghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);min-height:52px;padding:0 22px;border-radius:14px;font-size:17px}
-.ldhero{background:radial-gradient(circle at 85% 20%,rgba(126,240,176,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(245,197,66,.22),transparent 40%),linear-gradient(160deg,#0f7a45,#06301d 70%);color:#fff;padding:clamp(28px,6vw,72px) 0 clamp(36px,6vw,80px);overflow:hidden}
-.ldgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
-.pillg{display:inline-block;background:rgba(126,240,176,.18);border:1px solid rgba(126,240,176,.45);color:#c8f7dc;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
-.ldhero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px;color:#fff;text-wrap:balance}
-.ldlead{font-size:clamp(17px,1.6vw,20px);color:#d7f2e2;max-width:36em;margin-bottom:22px}
-.ldlead b{color:#fff}
-.ldbtns{display:flex;gap:10px;flex-wrap:wrap}
-.ldmini{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;color:#bfe6cf;font-size:14px;font-weight:600}
-.phone{justify-self:center;width:min(300px,82vw);aspect-ratio:9/18.5;background:#0b1f16;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2c5a43;transform:rotate(3deg)}
-.phscreen{background:#e9f5ee;border-radius:32px;height:100%;overflow:hidden;padding:14px 12px;color:#0b2e1f;display:flex;flex-direction:column;gap:8px}
-.phbar{display:flex;align-items:center;gap:6px;font-size:14px}.phbar img{border-radius:6px}.phbar i{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#12a150}
-.phhero{background:linear-gradient(135deg,#0f7a45,#073b24 70%);color:#fff;border-radius:18px;padding:12px 12px 0;display:flex;flex-direction:column}
-.phhero small{font-size:11px;opacity:.8}.phhero b{font:700 24px "Space Grotesk",sans-serif}.phhero span{font-size:12px;color:#7ef0b0;font-weight:600}
-.phhero svg{width:100%;height:70px;margin-top:4px}
-.phrow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px;font-size:13px}
-.phrow small{display:block;color:#4d6b5c;font-size:11px}.phrow .lg{width:34px;height:34px;border-radius:9px;color:#fff;display:grid;place-items:center;font:700 10px "Space Grotesk",sans-serif}
+/* landing (Áurea: emerald black, gold, editorial serif) */
+#landing{--au:#e9c46a;--au2:#f5d98b;--ldbg:#05140d;--ldink:#eef5f0;--ldsoft:#9fb5a8;--ldline:rgba(233,196,106,.16);background:var(--ldbg);color:var(--ldink)}
+.ldwrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.ldwrap.narrow{max-width:780px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em}
+.ldtop{position:sticky;top:0;z-index:10;background:rgba(5,20,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--ldline)}
+.ldtop .ldwrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px}
+.ldbrand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 20px Fraunces,Georgia,serif;letter-spacing:-.01em}
+.ldbrand img{border-radius:9px}.ldbrand span{color:var(--au);font-style:italic}
+.ldnav{display:flex;gap:8px;align-items:center}
+.ldlink{background:none;border:0;color:var(--ldink);font-weight:600;min-height:40px;padding:0 10px;font-size:15px}
+.ldcta{background:linear-gradient(180deg,var(--au2),var(--au));color:#2a1e00;border:0;font:700 16px Inter,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;box-shadow:0 10px 30px rgba(233,196,106,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.ldcta.sm{min-height:40px;font-size:14px;padding:0 18px;box-shadow:none}
+.ldcta.big{min-height:58px;font-size:18px;padding:0 36px}
+.ldhero{position:relative;overflow:hidden;padding:clamp(40px,8vw,110px) 0 clamp(48px,7vw,100px);background:radial-gradient(60% 70% at 85% 30%,rgba(233,196,106,.14),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(18,161,80,.18),transparent 60%),var(--ldbg)}
+.ldhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(233,196,106,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(233,196,106,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);pointer-events:none}
+.ldgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--au)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--au)}
+.ldhero h1{font:500 clamp(40px,6.4vw,78px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:18px 0 22px;color:#fff;text-wrap:balance}
+.ldhero h1 em{font-style:italic;color:var(--au);background:linear-gradient(180deg,var(--au2),#c9952c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ldlead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--ldsoft);max-width:34em;margin-bottom:26px}
+.ldlead b{color:var(--ldink);font-weight:600}
+.ldmini{display:flex;gap:22px;flex-wrap:wrap;color:var(--ldsoft);font-size:14px}
+.ldmini span{display:inline-flex;align-items:center;gap:8px}.ldmini span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--au)}
+.phone{justify-self:center;width:min(310px,80vw);aspect-ratio:9/19;background:#0a1a12;border-radius:46px;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(233,196,106,.25),inset 0 0 0 2px #1d3327;transform:rotate(2.5deg)}
+.phscreen{background:#eef5f0;border-radius:36px;height:100%;overflow:hidden;padding:16px 12px;color:#0b2e1f;display:flex;flex-direction:column;gap:8px}
+.phbar{display:flex;align-items:center;gap:6px;font-size:14px}.phbar img{border-radius:6px}.phbar i{margin-left:auto;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#e9c46a,#b8860b)}
+.phhero{background:radial-gradient(120% 80% at 100% 0,rgba(245,197,66,.2),transparent 55%),linear-gradient(150deg,#0e5a39,#062a1c 75%);color:#fff;border-radius:20px;padding:12px;display:flex;flex-direction:column}
+.phhero small{font-size:10px;opacity:.75}.phhero b{font:700 24px "Space Grotesk",sans-serif}.phhero span{font-size:11px;color:#7ef0b0;font-weight:600}
+.phhero svg{width:100%;height:56px;margin:8px 0 6px}
+.phk{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.14);padding-top:6px;font-size:9px;opacity:.9}.phk b{display:block;font:700 11px "Space Grotesk",sans-serif}
+.phrow{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:7px 8px;font-size:12px}
+.phrow small{display:block;color:#4d6b5c;font-size:10px}.phrow .lg{width:32px;height:32px;border-radius:9px;color:#fff;display:grid;place-items:center;font:700 9px "Space Grotesk",sans-serif}
 .phrow .up{color:#0a8a4a;font-weight:700}.phrow .dn{color:#d3343b;font-weight:700}
-.ticker{background:#06301d;color:#e3f3ea;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
-.tktrack{display:flex;gap:28px;padding:12px 0;white-space:nowrap;width:max-content;animation:tk 60s linear infinite;font-size:15px}
-.tktrack span b{margin-right:6px}.tktrack .u{color:#7ef0b0}.tktrack .d{color:#ffb0a8}
+.ticker{background:#071d13;color:var(--ldink);overflow:hidden;border-top:1px solid var(--ldline);border-bottom:1px solid var(--ldline)}
+.tktrack{display:flex;gap:34px;padding:14px 0;white-space:nowrap;width:max-content;animation:tk 70s linear infinite;font:500 14px "Space Grotesk",sans-serif}
+.tktrack span b{margin-right:8px;color:var(--au);font-weight:700}.tktrack .u{color:#7ef0b0}.tktrack .d{color:#ffb0a8}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tktrack{animation:none}}
-.ldsec{padding:clamp(40px,6vw,80px) 0;background:var(--bg)}
-.ldsec.alt{background:linear-gradient(180deg,var(--hi),var(--bg))}
-.ldsec h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;border-top:5px solid var(--c)}
-.fc .fi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--c) 16%,transparent);font-size:24px;margin-bottom:10px}
-.fc h3{font-size:20px;margin-bottom:6px}.fc p{margin:0;color:var(--soft)}
-.steps{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 20px 72px;position:relative;counter-increment:s}
-.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:12px;background:var(--pink);color:#fff;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif}
-.steps b{display:block;font:700 18px "Space Grotesk",sans-serif}.steps span{color:var(--soft)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.nums div{background:linear-gradient(135deg,#0f7a45,#073b24);color:#fff;border-radius:18px;padding:18px;text-align:center}
-.nums b{display:block;font:700 clamp(28px,4vw,40px) "Space Grotesk",sans-serif;color:#f5c542}.nums span{color:#cde9d9}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:17px}
-details p{color:var(--soft)}
-.ldfinal{background:radial-gradient(circle at 50% 0,rgba(245,197,66,.25),transparent 60%),linear-gradient(160deg,#0f7a45,#06301d);color:#fff;text-align:center;padding:clamp(48px,7vw,90px) 0}
-.ldfinal h2{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0 auto 24px;max-width:18em;text-wrap:balance}
-.ldfoot{background:#041d12;color:#9cc2ad;font-size:14px;padding:22px 0}
-.ldfoot .ldwrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ldfoot a{color:#7ef0b0}
+.ldsec{padding:clamp(56px,8vw,110px) 0;background:var(--ldbg)}
+.ldsec.alt{background:#071a11;border-top:1px solid var(--ldline);border-bottom:1px solid var(--ldline)}
+.ldsec h2{font:500 clamp(32px,4.4vw,54px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:12px 0 16px;color:#fff;text-wrap:balance;max-width:16em}
+.ldsec h2 em{font-style:italic;color:var(--au)}
+.ldsub{color:var(--ldsoft);font-size:18px;max-width:38em;margin-bottom:40px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bx{grid-column:span 2;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--ldline);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.bx.w3{grid-column:span 3}.bx.w4{grid-column:span 4}
+.bx .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--ldline);color:var(--au);margin-bottom:6px}
+.bx h3{font:600 21px Fraunces,Georgia,serif;color:#fff;letter-spacing:-.01em}.bx p{margin:0;color:var(--ldsoft);font-size:15px;line-height:1.55}
+.bx svg.cnd{width:100%;height:110px;margin-top:auto}
+.bx .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.bx .tags span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--ldline);color:var(--ldsoft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ldline);border-radius:22px;overflow:hidden;margin-top:14px}
+.nums div{padding:26px 20px;border-left:1px solid var(--ldline)}.nums div:first-child{border-left:0}
+.nums b{display:block;font:500 clamp(34px,4.4vw,52px)/1 Fraunces,Georgia,serif;color:var(--au);margin-bottom:6px}.nums span{color:var(--ldsoft);font-size:14px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--ldline);padding-top:22px}
+.steps li::before{content:"0" counter(s);display:block;font:500 15px "Space Grotesk",sans-serif;color:var(--au);letter-spacing:.1em;margin-bottom:14px}
+.steps b{display:block;font:600 22px Fraunces,Georgia,serif;color:#fff;margin-bottom:6px}.steps span{color:var(--ldsoft)}
+.quote{margin:0 auto;max-width:860px;text-align:center}
+.quote p{font:italic 500 clamp(24px,3vw,36px)/1.3 Fraunces,Georgia,serif;color:#fff;letter-spacing:-.01em;margin:0 0 16px}
+.quote small{color:var(--au);letter-spacing:.1em;text-transform:uppercase;font-size:13px;font-weight:600}
+#landing details{background:none;border:0;border-bottom:1px solid var(--ldline);border-radius:0;padding:4px 0;margin:0}
+#landing summary{cursor:pointer;font:500 19px Fraunces,Georgia,serif;padding:20px 0;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
+#landing summary::-webkit-details-marker{display:none}
+#landing summary::after{content:"+";color:var(--au);font:400 26px/1 Inter,sans-serif}
+#landing details[open] summary::after{content:"−"}
+#landing details p{color:var(--ldsoft);margin:-6px 0 20px}
+.ldfinal{position:relative;overflow:hidden;background:radial-gradient(60% 90% at 50% 0,rgba(233,196,106,.18),transparent 70%),#05140d;text-align:center;padding:clamp(64px,9vw,130px) 0;border-top:1px solid var(--ldline)}
+.ldfinal h2{font:500 clamp(34px,5vw,62px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:0 auto 14px;max-width:14em;color:#fff;text-wrap:balance}
+.ldfinal h2 em{font-style:italic;color:var(--au)}
+.ldfinal p{color:var(--ldsoft);margin:0 auto 30px;max-width:30em}
+.ldfoot{background:#030d08;color:var(--ldsoft);font-size:14px;padding:28px 0;border-top:1px solid var(--ldline)}
+.ldfoot .ldwrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ldfoot a{color:var(--au)}
 .backl{background:none;border:0;color:var(--pink);font-weight:700;padding:0;margin-bottom:12px}
-@media(max-width:860px){.ldgrid{grid-template-columns:minmax(0,1fr)}.phone{transform:none;width:min(260px,70vw)}.feat,.steps{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:600px) and (max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.ldbrand{font-size:16px}.ldcta.sm{padding:0 10px;font-size:14px}.ldlink{padding:0 6px;font-size:14px}}
+@media(max-width:900px){.ldgrid{grid-template-columns:minmax(0,1fr)}.phone{transform:none;width:min(270px,72vw)}.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bx,.bx.w3,.bx.w4{grid-column:span 2}.steps{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--ldline)}}
+@media(min-width:600px) and (max-width:900px){.bx{grid-column:span 1}.bx.w4{grid-column:span 2}}
+@media(max-width:420px){.ldbrand{font-size:17px}.ldcta.sm{padding:0 12px;font-size:13px}.ldlink{padding:0 4px;font-size:14px}}
 
 /* programs, badges, certificate */
 .prog3{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;border-left:6px solid var(--c)}
@@ -176,6 +193,64 @@ details p{color:var(--soft)}
 .seg.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.seg4 button{font-size:14px;padding:0 2px}
 .hbeta{font:700 10px Inter,sans-serif;background:#f5c542;color:#3a2a00;padding:2px 6px;border-radius:999px;align-self:center}
 .pdate{font-size:13px;color:var(--soft)}
+
+/* ---- Áurea: numbers, home summary, tools ---- */
+.num,.stat b,.kv>span:nth-child(2n),.item .r,.hero .big{font-variant-numeric:tabular-nums}
+.hero{background:radial-gradient(120% 80% at 100% 0,rgba(245,197,66,.16),transparent 55%),linear-gradient(150deg,#0e5a39,#062a1c 75%)}
+.h2o{padding:18px 18px 16px}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mkchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#dff5e8}
+.mkchip i{width:7px;height:7px;border-radius:50%;background:#9cb3a6}.mkchip i.on{background:#3ddc8a;box-shadow:0 0 0 3px rgba(61,220,138,.25)}
+.hero .big{margin:6px 0 8px}
+.chg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.chg .sep{opacity:.4}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:8px;font-weight:700;font-size:13px}
+.hero .badge.up{background:rgba(126,240,176,.16);color:#7ef0b0}.hero .badge.dn{background:rgba(255,176,168,.16);color:#ffb0a8}
+.h2o .fig{height:120px;margin:16px -4px 4px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.kpis>div{display:flex;flex-direction:column;gap:2px;padding:0 10px;border-left:1px solid rgba(255,255,255,.12)}
+.kpis>div:first-child{padding-left:0;border-left:0}
+.kpis small{font-size:12px;opacity:.7;font-weight:600}
+.kpis b{font:700 clamp(13px,3.7vw,17px)/1.15 "Space Grotesk",sans-serif;white-space:nowrap;letter-spacing:-.01em}
+.kpis em{font-style:normal;font-size:12px;font-weight:600}
+.mixh{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:14px;background:rgba(255,255,255,.1)}.mixh i{display:block;height:100%}
+.mixl{display:flex;gap:14px;margin-top:6px;font-size:12px;opacity:.85}.mixl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;font-weight:600}
+.quick a span{font-size:22px}
+.status.mk{gap:14px;flex-wrap:wrap}.status.mk>span{display:inline-flex;align-items:center;gap:6px}
+.closed{display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.chips.secs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:0 16px 2px}.chips.secs::-webkit-scrollbar{display:none}.chips.secs button{white-space:nowrap;flex:none}
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.tools2 a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
+.tools2 a span{font-size:20px}
+.ctools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.seg.mini{margin:0;grid-template-columns:auto auto;padding:3px}.seg.mini button{min-height:32px;font-size:13px;padding:0 12px}
+.chips.tiny{margin:0}.chips.tiny button{min-height:32px;font-size:13px;padding:0 10px;display:inline-flex;align-items:center;gap:6px}.chips.tiny i{width:10px;height:3px;border-radius:2px}
+.chips.tiny button[aria-pressed=false] i{opacity:.4}
+.mhead::first-letter{text-transform:uppercase}.mhead{font:700 14px Inter,sans-serif;color:var(--soft);margin:12px 4px 6px}
+/* events */
+.evc{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:start}
+.evd{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(160deg,#0e5a39,#062a1c);color:#fff;padding:8px 0;min-height:62px}
+.evd b{font:700 24px/1 "Space Grotesk",sans-serif;color:#f5c542}.evd small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.evc.fer .evd{background:linear-gradient(160deg,#7a2b2f,#3d1214)}.evc.past{opacity:.6}
+.evtag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}.evtag span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--hi);color:var(--soft);border:1px solid var(--line)}
+.evtag span.free{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up);border-color:transparent}
+.evact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.evbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.soon{font-size:12px;font-weight:700;color:#9a6f05;background:#fff3cf;padding:3px 8px;border-radius:999px}
+/* videos and books */
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.vid{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-bottom:10px}
+.vid .th{position:relative;aspect-ratio:16/9;background:#0b2e1f center/cover no-repeat;display:grid;place-items:center}
+.vid .th i{font-style:normal;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:16px;padding-left:3px}
+.vid b{font-size:14px;line-height:1.25;padding:0 10px}.vid small{font-size:12px;color:var(--soft);padding:0 10px}
+.books{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.book{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.book .cover{aspect-ratio:2/3;border-radius:6px 10px 10px 6px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));color:#fff;padding:6px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 4px 0 0 rgba(0,0,0,.25)}
+.book .cover b{font:700 9px/1.15 "Space Grotesk",sans-serif}.book .cover small{font-size:7px;opacity:.85}
+.book>span:last-child b{display:block;font:700 16px "Space Grotesk",sans-serif}
+@media(max-width:380px){.quick a{font-size:12px}.kpis>div{padding:0 6px}}
 /* boot and auth */
 .center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -332,22 +407,23 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 
 <div id="landing" hidden>
  <header class="ldtop"><div class="ldwrap">
-  <a class="ldbrand" href="#"><img src="/logo-mark.svg" alt="" width="34" height="34"><b>Wayna <span>Invest</span></b></a>
+  <a class="ldbrand" href="#"><img src="/logo-mark.svg" alt="" width="34" height="34"><b>Áurea <span>Invest</span></b></a>
   <div class="ldnav" id="ldOut"><button type="button" class="ldlink" data-auth="login">Iniciar sesión</button><button type="button" class="ldcta sm" data-auth="signup">Crear cuenta</button></div><div class="ldnav" id="ldIn" hidden><button type="button" class="ldcta sm" id="ldGo">Ir a mi cuenta →</button></div>
  </div></header>
 
  <section class="ldhero"><div class="ldwrap ldgrid">
   <div class="ldcopy">
-   <span class="pillg">Simulador de inversiones con precios reales</span>
-   <h1>Aprende a invertir en la bolsa sin arriesgar ni un sol.</h1>
-   <p class="ldlead">Recibe <b>S/ 10 000 ficticios</b>, compra acciones de Credicorp, Alicorp, Apple o Tesla con <b>precios reales</b> y mira cómo evoluciona tu inversión mientras aprendes con cursos y tests.</p>
-   <div class="ldmini"><span>✓ Precios reales</span><span>✓ Desde el celular</span><span>✓ Cursos con certificado</span></div>
+   <span class="eyebrow">Simulador de inversiones · Perú</span>
+   <h1>Tu dinero, como el oro: <em>crece con criterio.</em></h1>
+   <p class="ldlead">Practica con <b>S/ 10 000 ficticios</b> y <b>precios reales</b> de la Bolsa de Lima y Wall Street. Arma tu cartera, lee gráficos de velas y certifícate, sin arriesgar ni un sol.</p>
+   <div class="ldmini"><span>Precios reales</span><span>Horario real de bolsa</span><span>Certificados gratis</span></div>
   </div>
   <div class="phone" aria-hidden="true">
    <div class="phscreen">
     <div class="phbar"><img src="/logo-mark.svg" alt="" width="20" height="20"><b>Hola, Valeria</b><i></i></div>
-    <div class="phhero"><small>Valor total de tu cuenta</small><b>S/ 10 842.30</b><span>+S/ 842.30 (+8.42%)</span>
-     <svg viewBox="0 0 240 90" preserveAspectRatio="none"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c542" stop-opacity=".45"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/></linearGradient></defs><path d="M0 70 L20 66 L40 72 L60 58 L80 61 L100 50 L120 54 L140 40 L160 44 L180 30 L200 34 L220 18 L240 12 L240 90 L0 90Z" fill="url(#phg)"/><path d="M0 70 L20 66 L40 72 L60 58 L80 61 L100 50 L120 54 L140 40 L160 44 L180 30 L200 34 L220 18 L240 12" fill="none" stroke="#f5c542" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="phhero"><small>Patrimonio total</small><b>S/ 10 842.30</b><span>▲ +8.42% · +S/ 842.30 en total</span>
+     <svg viewBox="0 0 240 70" preserveAspectRatio="none"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c542" stop-opacity=".4"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/></linearGradient></defs><path d="M0 56 L20 52 L40 58 L60 46 L80 49 L100 40 L120 43 L140 32 L160 35 L180 24 L200 27 L220 14 L240 10 L240 70 L0 70Z" fill="url(#phg)"/><path d="M0 56 L20 52 L40 58 L60 46 L80 49 L100 40 L120 43 L140 32 L160 35 L180 24 L200 27 L220 14 L240 10" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-linejoin="round"/></svg>
+     <div class="phk"><span>Disponible<b>S/ 3 120</b></span><span>Invertido<b>S/ 7 722</b></span><span>Ganancia<b style="color:#7ef0b0">+S/ 842</b></span></div></div>
     <div class="phrow"><span class="lg" style="background:#1d4e9e">BAP</span><span><b>Credicorp</b><small>4 acciones</small></span><span class="up">+6.2%</span></div>
     <div class="phrow"><span class="lg" style="background:#d4a017">FER</span><span><b>Ferreycorp</b><small>300 acciones</small></span><span class="up">+3.8%</span></div>
     <div class="phrow"><span class="lg" style="background:#3a6fd8">VOO</span><span><b>S&amp;P 500</b><small>2 participaciones</small></span><span class="dn">−0.4%</span></div>
@@ -358,43 +434,55 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
  <div class="ticker" aria-label="Precios del mercado"><div class="tktrack" id="tk"></div></div>
 
  <section class="ldsec"><div class="ldwrap">
-  <h2>Todo lo que necesitas para aprender a invertir</h2>
-  <div class="feat">
-   <div class="fc" style="--c:#12a150"><span class="fi">📈</span><h3>Precios reales</h3><p>Más de 90 acciones, ETF y fondos de bonos de Lima, EE. UU. y Latinoamérica, con unos 15 minutos de retraso. Y un buscador con miles más.</p></div>
-   <div class="fc" style="--c:#f5a524"><span class="fi">💰</span><h3>Dinero ficticio</h3><p>Empiezas con S/ 10 000 y puedes agregar más. Compra por cantidad o por monto en soles, con comisiones y tipo de cambio reales.</p></div>
-   <div class="fc" style="--c:#2f6fb5"><span class="fi">📊</span><h3>Mira tu evolución</h3><p>Gráficos de tu cartera, rentabilidad por periodo y comparación contra el S&amp;P 500 y la bolsa peruana.</p></div>
-   <div class="fc" style="--c:#7a4bc2"><span class="fi">🎓</span><h3>3 programas con certificado</h3><p>Finanzas personales, Bolsa de valores y Finanzas corporativas: 36 lecciones con examen final y certificado a tu nombre.</p></div>
-   <div class="fc" style="--c:#d3343b"><span class="fi">🏆</span><h3>Logros, niveles y retos</h3><p>Descubre tu perfil de inversionista, juega el reto rápido, mantén tu racha y desbloquea insignias.</p></div>
-   <div class="fc" style="--c:#0a8a8a"><span class="fi">📱</span><h3>Como una app</h3><p>Instálala en tu celular desde el navegador y úsala como Trii o Hapi, pero sin arriesgar tu dinero.</p></div>
+  <span class="eyebrow">La plataforma</span>
+  <h2>Todo lo de un bróker real. <em>Nada que perder.</em></h2>
+  <p class="ldsub">Diseñado para que aprendas a invertir como lo harás después en Trii, Hapi o tu SAB, con las mismas reglas del mercado.</p>
+  <div class="bento">
+   <div class="bx w4"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4v16M12 7v10M18 5v12"/><rect x="4" y="8" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="7" width="4" height="6" rx="1"/></svg></span><h3>Gráficos profesionales</h3><p>Velas japonesas, medias móviles de 20 y 50 días, RSI, soportes y resistencias en cada una de las más de 120 acciones, ETF y bonos.</p>
+    <svg class="cnd" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C60 76 90 60 140 62 S220 40 260 44 330 22 400 18" fill="none" stroke="#e9c46a" stroke-width="1.6" opacity=".8"/><line x1="0" x2="400" y1="92" y2="92" stroke="#0a8a8a" stroke-dasharray="2 5"/><g stroke-width="1.4"><line x1="30" x2="30" y1="64" y2="96" stroke="#3ddc8a"/><rect x="25" y="70" width="10" height="18" fill="#3ddc8a"/><line x1="70" x2="70" y1="60" y2="90" stroke="#ff6b70"/><rect x="65" y="66" width="10" height="14" fill="#ff6b70"/><line x1="110" x2="110" y1="52" y2="84" stroke="#3ddc8a"/><rect x="105" y="58" width="10" height="18" fill="#3ddc8a"/><line x1="150" x2="150" y1="46" y2="76" stroke="#3ddc8a"/><rect x="145" y="52" width="10" height="16" fill="#3ddc8a"/><line x1="190" x2="190" y1="40" y2="70" stroke="#ff6b70"/><rect x="185" y="46" width="10" height="12" fill="#ff6b70"/><line x1="230" x2="230" y1="34" y2="64" stroke="#3ddc8a"/><rect x="225" y="40" width="10" height="16" fill="#3ddc8a"/><line x1="270" x2="270" y1="26" y2="56" stroke="#3ddc8a"/><rect x="265" y="32" width="10" height="16" fill="#3ddc8a"/><line x1="310" x2="310" y1="22" y2="52" stroke="#ff6b70"/><rect x="305" y="28" width="10" height="12" fill="#ff6b70"/><line x1="350" x2="350" y1="12" y2="44" stroke="#3ddc8a"/><rect x="345" y="18" width="10" height="18" fill="#3ddc8a"/></g></svg></div>
+   <div class="bx"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h3>Horario real</h3><p>Compras y ventas solo cuando la bolsa está abierta: Lima de 9:00 a 4:00 p. m. y Wall Street en su horario.</p></div>
+   <div class="bx w3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg></span><h3>Tu patrimonio, claro</h3><p>Disponible, invertido y ganancia de un vistazo. Rentabilidad por periodo y comparación contra el S&amp;P 500 y la bolsa peruana.</p></div>
+   <div class="bx w3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><h3>Dividendos y eventos</h3><p>Calendario de dividendos con los próximos pagos estimados y la agenda de charlas y talleres de bolsa en Lima.</p></div>
+   <div class="bx w3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span><h3>3 programas con certificado</h3><p>Finanzas personales, Bolsa de valores y Finanzas corporativas: 36 lecciones, videos de la SMV y la SBS, y libros recomendados.</p>
+    <div class="tags"><span>Presupuesto</span><span>Acciones y ETF</span><span>VAN y TIR</span><span>Estados financieros</span></div></div>
+   <div class="bx w3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg></span><h3>Niveles, rachas y logros</h3><p>Descubre tu perfil de inversionista, juega el reto rápido, sube de nivel y desbloquea insignias mientras aprendes.</p></div>
   </div>
+  <div class="nums"><div><b>120+</b><span>instrumentos de Lima, EE. UU. y Latam</span></div><div><b>25+</b><span>sectores para diversificar</span></div><div><b>36</b><span>lecciones con examen</span></div><div><b>S/ 0</b><span>siempre gratis</span></div></div>
  </div></section>
 
  <section class="ldsec alt"><div class="ldwrap">
-  <h2>Empieza en 3 pasos</h2>
-  <ol class="steps">
-   <li><b>Crea tu cuenta gratis</b><span>Con tu correo, en menos de un minuto. Recibes S/ 10 000 ficticios.</span></li>
-   <li><b>Arma tu cartera</b><span>Busca empresas, mira su gráfico y compra. Diversifica entre sectores y países.</span></li>
-   <li><b>Aprende y certifícate</b><span>Completa los programas, aprueba el examen final y descarga tu certificado.</span></li>
+  <span class="eyebrow">Cómo funciona</span>
+  <h2>Empieza en <em>tres pasos.</em></h2>
+  <ol class="steps" style="margin-top:36px">
+   <li><b>Crea tu cuenta</b><span>Con tu correo, en menos de un minuto. Recibes S/ 10 000 ficticios para invertir.</span></li>
+   <li><b>Arma tu cartera</b><span>Busca empresas por sector, revisa su gráfico y sus dividendos, y compra en horario de bolsa.</span></li>
+   <li><b>Aprende y certifícate</b><span>Completa los programas, aprueba el examen final y descarga tu certificado con tu nombre.</span></li>
   </ol>
-  <div class="nums"><div><b>90+</b><span>instrumentos</span></div><div><b>3</b><span>programas con certificado</span></div><div><b>36</b><span>lecciones</span></div><div><b>S/ 0</b><span>de costo</span></div></div>
  </div></section>
 
- <section class="ldsec"><div class="ldwrap narrow">
-  <h2>Preguntas frecuentes</h2>
+ <section class="ldsec"><div class="ldwrap">
+  <div class="quote"><p>“El mejor momento para aprender a invertir es antes de arriesgar tu propio dinero.”</p><small>La filosofía de Áurea Invest</small></div>
+ </div></section>
+
+ <section class="ldsec alt"><div class="ldwrap narrow">
+  <span class="eyebrow">Preguntas frecuentes</span>
+  <h2>Lo que <em>todos preguntan.</em></h2>
   <details><summary>¿Uso dinero real?</summary><p>No. Todo el dinero es ficticio. Puedes practicar sin riesgo y equivocarte todas las veces que quieras.</p></details>
   <details><summary>¿Los precios son reales?</summary><p>Sí. Son precios de mercado con unos 15 minutos de retraso. Las acciones de Lima que se negocian poco muestran su último cierre.</p></details>
+  <details><summary>¿Puedo comprar a cualquier hora?</summary><p>No, igual que en la vida real. La Bolsa de Lima opera de lunes a viernes de 9:00 a. m. a 4:00 p. m., y Wall Street de 9:30 a. m. a 4:00 p. m. hora de Nueva York. Fuera de ese horario puedes ver precios y aprender, pero no operar.</p></details>
   <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es un proyecto educativo gratuito.</p></details>
   <details><summary>¿Es una recomendación de inversión?</summary><p>No. Es una herramienta para aprender. Antes de invertir dinero real, usa un intermediario autorizado por la SMV.</p></details>
   <details><summary>¿Puedo usarlo desde el celular?</summary><p>Sí. Ábrelo desde Chrome o Safari y agrégalo a tu pantalla de inicio para usarlo como app.</p></details>
  </div></section>
 
  <section class="ldfinal"><div class="ldwrap">
-  <h2>Tu primera inversión empieza hoy, sin riesgo.</h2>
+  <h2>Tu primera inversión empieza hoy, <em>sin riesgo.</em></h2>
+  <p>Únete gratis y aprende a invertir con precios reales.</p>
   <button type="button" class="ldcta big" data-auth="signup">Crear mi cuenta</button>
  </div></section>
 
  <footer class="ldfoot"><div class="ldwrap">
-  <span><b>Wayna Invest</b> · Simulador educativo. Dinero ficticio, precios reales con retraso. No es asesoría de inversión.</span>
+  <span><b style="color:#fff">Áurea Invest</b> · Simulador educativo. Dinero ficticio, precios reales con retraso. No es asesoría de inversión.</span>
   <a href="/terminos.html">Términos y privacidad</a>
  </div></footer>
 </div>
@@ -403,7 +491,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
   <div class="authbox">
     <button type="button" class="backl" id="aBack">← Volver</button>
     <div class="brand">
-      <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Wayna <span style="color:var(--pink);font-weight:500">Invest</span></h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
+      <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Áurea <span style="color:#b8860b;font-weight:500;font-style:italic">Invest</span></h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
     </div>
     <div class="seg" role="group" aria-label="Acceso">
       <button type="button" id="aLogin" aria-pressed="true">Iniciar sesión</button>
@@ -434,7 +522,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 <div id="consent" class="center" hidden>
   <div class="authbox">
     <div class="brand"><img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Antes de seguir</h1><div class="soft small">Actualizamos nuestros términos</div></div></div>
-    <div class="card small"><p>Wayna Invest es un simulador educativo con dinero ficticio. No es asesoría de inversión. Guardamos tus datos solo para que la app funcione y puedes eliminar tu cuenta cuando quieras.</p><a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Leer los Términos y la Política de privacidad</a></div>
+    <div class="card small"><p>Áurea Invest es un simulador educativo con dinero ficticio. No es asesoría de inversión. Guardamos tus datos solo para que la app funcione y puedes eliminar tu cuenta cuando quieras.</p><a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Leer los Términos y la Política de privacidad</a></div>
     <div class="err" id="cErr"></div>
     <button class="pri" type="button" id="cOk">Acepto y continuar</button>
     <p style="text-align:center"><button type="button" class="ghost" id="cOut" style="color:var(--soft)">Cerrar sesión</button></p>
@@ -442,7 +530,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 </div>
 
 <div id="app" hidden>
-  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="hLogo" class="homebtn" aria-label="Ir a la página principal"><img src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"></button><h1 id="title">Inicio</h1><a href="#perfil" class="avbtn" id="hAv" aria-label="Mi perfil"></a></div></header>
+  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="hLogo" class="homebtn" aria-label="Ir a Inicio"><img src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"></button><h1 id="title">Inicio</h1><a href="#perfil" class="avbtn" id="hAv" aria-label="Mi perfil"></a></div></header>
   <main><div class="col" id="view"></div></main>
   <nav class="tabs" aria-label="Secciones"><div class="col">
     <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
@@ -487,7 +575,7 @@ const LECC=CURSOS.flatMap(c=>c.lecciones.map(l=>({...l,curso:c})));
 const cfg=window.APP_CONFIG||{};
 let sb=null;
 let user=null,cuenta=null,pos=[],ops=[],movs=[],prog=new Set(),mkt=null,crange=9999;
-let quizRun=null,evolData=null,ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',mq='',mres=null;
+let quizRun=null,evolData=null,ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',msec='todos',mq='',mres=null,cmode='linea',ind={ma20:true,ma50:false,sr:true},divData=null,divReq=null,evFilt='proximos';
 const quizState={};
 const RIESGO=[
  {q:'¿Cuál es tu principal objetivo al invertir?',ops:['Proteger mi dinero, aunque gane poco','Hacerlo crecer de forma moderada','Hacerlo crecer lo más posible, aunque haya altibajos']},
@@ -528,7 +616,21 @@ const stock=tk=>mkt&&mkt.items[tk];
 const rate=s=>s.cur==='USD'?mkt.fx.now:1;
 const pSol=s=>s.price*rate(s);
 const chg=s=>s.price/s.prev-1;
-const marketOpen=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Lima'}));const d=n.getDay(),m=n.getHours()*60+n.getMinutes();return d>0&&d<6&&m>=510&&m<=900};
+// Horarios de negociación (renta variable). Lima: lun-vie 9:00-16:00 hora de Lima. Nueva York: lun-vie 9:30-16:00 hora de Nueva York.
+const FERIADOS={
+ lima:['2026-12-08','2026-12-09','2026-12-25','2027-01-01','2027-03-25','2027-03-26','2027-06-07','2027-06-29','2027-07-23','2027-07-28','2027-07-29','2027-08-06','2027-08-30','2027-10-08','2027-11-01','2027-12-08','2027-12-09','2027-12-25'],
+ ny:['2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']};
+const BOLSAS={lima:{nm:'Bolsa de Lima',tz:'America/Lima',a:540,c:960,txt:'9:00 a. m. a 4:00 p. m. (hora de Lima)'},ny:{nm:'Wall Street',tz:'America/New_York',a:570,c:960,txt:'9:30 a. m. a 4:00 p. m. (hora de Nueva York)'}};
+const bolsaDe=s=>s&&s.cat==='lima'&&/\d$/.test(s.id||s.tk||'')?'lima':'ny';
+const zonedNow=(tz,t=Date.now())=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return {day:`${p.year}-${p.month}-${p.day}`,wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:+p.hour*60+ +p.minute}};
+function sesion(b){
+ const B=BOLSAS[b],z=zonedNow(B.tz),fer=FERIADOS[b].includes(z.day),habil=z.wd>0&&z.wd<6&&!fer;
+ const open=habil&&z.m>=B.a&&z.m<B.c;
+ let prox='';if(!open){for(let k=0;k<10;k++){const zz=zonedNow(B.tz,Date.now()+k*864e5);const ok=zz.wd>0&&zz.wd<6&&!FERIADOS[b].includes(zz.day);if(!ok)continue;if(k===0&&z.m>=B.a)continue;prox=k===0?'hoy':k===1?'mañana':new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:B.tz}).format(new Date(Date.now()+k*864e5));break}}
+ return {open,fer,prox,nm:B.nm,txt:B.txt,b};
+}
+const marketOpen=()=>sesion('lima').open;
+const sesionMsg=S=>`${S.nm} está cerrada${S.fer?' por feriado':''}. Opera de lunes a viernes, de ${S.txt}${S.prox?`. Vuelve a abrir ${S.prox} a las ${S.b==='lima'?'9:00 a. m.':'9:30 a. m. (hora de Nueva York)'}`:'.'}`;
 async function fetchMarket(ids,hist){
  const qs=new URLSearchParams();if(ids)qs.set('ids',ids.join(','));if(hist)qs.set('hist','1');
  const r=await fetch('/api/market?'+qs,{cache:'no-store'});
@@ -624,25 +726,102 @@ function drawChart(svg){
  if(svg._multi)return drawMulti(svg);
  const data=svg._data;if(!data)return;
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
- const {vals,labs,avg,dark}=data;
+ const {vals,labs,avg,dark,noAxis,ohlc,ma20,ma50,sr,vol}=data;
  let mn=Math.min(...vals),mx=Math.max(...vals);if(avg){mn=Math.min(mn,avg);mx=Math.max(mx,avg)}
+ if(ohlc){mn=Math.min(mn,...ohlc.map(o=>o[3]));mx=Math.max(mx,...ohlc.map(o=>o[2]))}
+ for(const m of [ma20,ma50])if(m)for(const v of m)if(v!=null){mn=Math.min(mn,v);mx=Math.max(mx,v)}
  const pad=(mx-mn)*.1||mx*.02||1;mn-=pad;mx+=pad;
- const L=4,R=56,T=10,B=24,w=W-L-R,hh=H-T-B;
+ const L=noAxis?2:4,R=noAxis?2:56,T=noAxis?14:10,B=noAxis?20:(vol?24:24),w=W-L-R,hh=H-T-B-(vol?Math.round(H*.16):0);
  const X=i=>L+(vals.length<2?w:i/(vals.length-1)*w),Y=v=>T+(1-(v-mn)/(mx-mn))*hh;
  const upc=vals[vals.length-1]>=vals[0];
  const c=dark?(upc?'#f5c542':'#ffb0a8'):(upc?'var(--up)':'var(--dn)'),hex=upc?'#0a8a5a':'#d3343b';
  const gid='g'+Math.random().toString(36).slice(2,7);
  let g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?(upc?'#f5c542':'#ffb0a8'):hex}" stop-opacity=".25"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient></defs>`;
- for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${dark?'rgba(255,255,255,.12)':'var(--line)'}"/><text x="${W-2}" y="${y+4}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${fmt.format(v)}</text>`}
+ for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${dark?'rgba(255,255,255,.10)':'var(--line)'}" ${noAxis?'stroke-dasharray="2 6"':''}/>${noAxis?'':`<text x="${W-2}" y="${y+4}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${fmt.format(v)}</text>`}`}
  const d=vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
- g+=`<path d="${d}L${X(vals.length-1)} ${T+hh}L${L} ${T+hh}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`;
+ if(vol){const vm=Math.max(...vol)||1,vb=H-B,vh=Math.round(H*.14),bw=Math.max(1,w/vals.length*.7);vol.forEach((v,i)=>{const hgt=v/vm*vh;const up=ohlc?ohlc[i][1]>=ohlc[i][0]:i&&vals[i]>=vals[i-1];g+=`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(vb-hgt).toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" fill="${up?'var(--up)':'var(--dn)'}" opacity=".28"/>`})}
+ if(sr){for(const z of sr){const y=Y(z.v);if(y<T||y>T+hh)continue;const sc=z.t==='s'?'#0a8a8a':'#c2417a';g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${sc}" stroke-width="1.4" stroke-dasharray="2 4"/><text x="${L+4}" y="${z.t==='s'?y+14:y-6}" fill="${sc}" font-weight="700" font-size="11">${z.t==='s'?'Soporte':'Resistencia'} ${fmt.format(z.v)}</text>`}}
+ if(ohlc){const bw=Math.max(1.5,Math.min(10,w/ohlc.length*.62));ohlc.forEach((o,i)=>{const [op,cl,hi,lo]=o,up=cl>=op,cc=up?'var(--up)':'var(--dn)',x=X(i);const y1=Y(Math.max(op,cl)),y2=Y(Math.min(op,cl));g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(hi).toFixed(1)}" y2="${Y(lo).toFixed(1)}" stroke="${cc}" stroke-width="1"/><rect x="${(x-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,y2-y1).toFixed(1)}" fill="${up?'var(--card)':cc}" stroke="${cc}" stroke-width="1.1"/>`})}
+ else g+=`<path d="${d}L${X(vals.length-1)} ${T+hh}L${L} ${T+hh}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`;
+ const maPath=(m,colr)=>{let dd='',on=false;m.forEach((v,i)=>{if(v==null){on=false;return}dd+=`${on?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`;on=true});return `<path d="${dd}" fill="none" stroke="${colr}" stroke-width="1.8" stroke-linejoin="round" opacity=".95"/>`};
+ if(ma20)g+=maPath(ma20,'#d97706');if(ma50)g+=maPath(ma50,'#7a4bc2');
  if(avg){const y=Y(avg);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 5"/><text x="${L+4}" y="${y-7}" fill="#d97706" font-weight="600">Tu costo ${fmt.format(avg)}</text>`}
- g+=`<circle cx="${X(vals.length-1)}" cy="${Y(vals[vals.length-1])}" r="5" fill="${c}" stroke="${dark?'#0a4a2e':'var(--card)'}" stroke-width="2"/>`;
+ if(!ohlc)g+=`<circle cx="${X(vals.length-1)}" cy="${Y(vals[vals.length-1])}" r="5" fill="${c}" stroke="${dark?'#0a4a2e':'var(--card)'}" stroke-width="2"/>`;
  g+=`<text x="${L}" y="${H-5}" fill="${dark?'#bfe6cf':'var(--soft)'}">${dShort.format(D(labs[0]))}</text><text x="${L+w}" y="${H-5}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${dShort.format(D(labs[labs.length-1]))}</text>`;
  svg.innerHTML=g;
 }
 const ro=new ResizeObserver(es=>{for(const e of es)drawChart(e.target)});
 function mountCharts(){for(const s of document.querySelectorAll('svg[data-chart]')){ro.observe(s);drawChart(s)}}
+
+/* ---------- análisis técnico ---------- */
+const smaArr=(cl,n)=>cl.map((_,i)=>i<n-1?null:cl.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
+function rsi(cl,n=14){if(cl.length<n+1)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=cl[i]-cl[i-1];d>=0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<cl.length;i++){const d=cl[i]-cl[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
+// Soportes y resistencias: mínimos y máximos locales del periodo, agrupados si están a menos de 1,5 % entre sí.
+function soportes(rows,price){
+ const k=Math.max(2,Math.round(rows.length/30)),piv=[];
+ for(let i=k;i<rows.length-k;i++){const h=rows[i][3],l=rows[i][4];let isH=true,isL=true;for(let j=i-k;j<=i+k;j++){if(rows[j][3]>h)isH=false;if(rows[j][4]<l)isL=false}if(isH)piv.push(h);if(isL)piv.push(l)}
+ const cl=[];for(const v of piv.sort((a,b)=>a-b)){const c=cl.find(c=>Math.abs(c.v-v)/v<.015);if(c){c.v=(c.v*c.n+v)/(c.n+1);c.n++}else cl.push({v,n:1})}
+ const sup=cl.filter(c=>c.v<price*.995).sort((a,b)=>b.n-a.n||b.v-a.v).slice(0,2).map(c=>({t:'s',v:c.v,n:c.n}));
+ const res=cl.filter(c=>c.v>price*1.005).sort((a,b)=>b.n-a.n||a.v-b.v).slice(0,2).map(c=>({t:'r',v:c.v,n:c.n}));
+ return [...sup,...res];
+}
+const ohlcOf=x=>x.length>=5?x:[x[0],x[1],x[1],x[1],x[1],0];
+
+/* ---------- dividendos ---------- */
+const DIV_DESTACADAS=['KO','PEP','PG','JNJ','MCD','O','T','VZ','XOM','CVX','JPM','MSFT','AAPL','VOO','SCCO','BAP','BVN','MO','ABBV','HD'];
+async function loadDivs(ids){
+ ids=[...new Set(ids)].filter(Boolean);const key=ids.sort().join(',');
+ if(divData&&divData._k===key)return divData;if(divReq&&divReq.k===key)return divReq.p;
+ const p=fetch('/api/dividends?ids='+encodeURIComponent(key)).then(r=>r.json()).then(j=>{divData=Object.assign(j.dividends||{},{_k:key});return divData}).catch(()=>{divData={_k:key,_err:true};return divData});
+ divReq={k:key,p};return p;
+}
+// Estima el próximo pago con la frecuencia histórica (mediana de días entre pagos).
+function divInfo(tk,arr){
+ if(!arr||!arr.length)return null;
+ const last=arr[arr.length-1],ds=arr.map(a=>D(a[0]).getTime());
+ const gaps=ds.slice(1).map((t,i)=>(t-ds[i])/864e5).sort((a,b)=>a-b);
+ const gap=gaps.length?gaps[Math.floor(gaps.length/2)]:365;
+ const freq=gap<45?'Mensual':gap<120?'Trimestral':gap<220?'Semestral':'Anual';
+ const perYear=Math.max(1,Math.round(365/gap));
+ let nx=ds[ds.length-1];const now=Date.now();if(gaps.length)while(nx<now-3*864e5)nx+=gap*864e5;else nx=null;
+ const anual=arr.filter(a=>D(a[0]).getTime()>now-365*864e5).reduce((a,b)=>a+b[1],0)||last[1]*perYear;
+ const s=stock(tk);const yld=s&&s.price?anual/s.price:null;
+ return {tk,last,next:nx&&nx<now+400*864e5?new Date(nx).toISOString().slice(0,10):null,amt:last[1],freq,anual,yld,hist:arr};
+}
+
+/* ---------- eventos ---------- */
+const EVENTOS=[
+ {f:'2026-12-05',h:'3:00 p. m. a 7:00 p. m.',t:'Investor Fest Lima 2026',org:'InValor',lugar:'Centro de Convenciones de Lima, San Borja',mod:'Presencial',precio:'Desde S/ 119',tipo:'Conferencia',url:'https://investor-fest2026.invalor.pe/',d:'Charlas sobre cómo abrir tu cuenta, comprar tu primera acción en la BVL, ETF e inversión inmobiliaria.'},
+ {f:'2026-12-08',t:'Bolsa de Lima cerrada: Inmaculada Concepción',org:'BVL',mod:'Feriado',tipo:'Feriado',d:'No hay negociación en la Bolsa de Valores de Lima. Wall Street opera normal.'},
+ {f:'2026-12-09',t:'Bolsa de Lima cerrada: Batalla de Ayacucho',org:'BVL',mod:'Feriado',tipo:'Feriado',d:'No hay negociación en la Bolsa de Valores de Lima. Wall Street opera normal.'},
+ {f:'2026-12-25',t:'Navidad: bolsas cerradas',org:'BVL y NYSE',mod:'Feriado',tipo:'Feriado',d:'No hay negociación ni en Lima ni en Nueva York.'},
+ {f:'2027-01-01',t:'Año Nuevo: bolsas cerradas',org:'BVL y NYSE',mod:'Feriado',tipo:'Feriado',d:'No hay negociación ni en Lima ni en Nueva York.'},
+ {f:'2027-01-11',f2:'2027-03-31',t:'XXVIII Programa de Especialización en Mercado de Valores (PEMV)',org:'SMV',lugar:'Lima',mod:'Presencial',precio:'Con beca, por concurso',tipo:'Programa',url:'https://www.gob.pe/institucion/smv/noticias/1447104-hoy-se-inician-las-inscripciones-para-participar-en-el-xxviii-programa-de-especializacion-en-mercado-de-valores',d:'Para estudiantes con al menos 80 % de créditos o egresados recientes. Se dicta de enero a marzo de 2027. La admisión cerró el 1 de noviembre de 2026: vuelve a postular en la próxima edición.',cerrado:true},
+ {t:'Taller gratuito: cómo comprar tu primera acción',org:'InValor',mod:'Virtual',precio:'Gratis',tipo:'Taller',url:'https://landing5.invalor.pe/',d:'Taller introductorio sobre la bolsa, value investing y cómo evaluar empresas. Te envían la fecha por WhatsApp al inscribirte.',perm:true},
+ {t:'Charlas de la SMV para el público',org:'SMV',mod:'Presencial y virtual',precio:'Gratis',tipo:'Charlas',url:'https://www.gob.pe/institucion/smv/campa%C3%B1as/142774-eventos-dirigidos-al-publico-en-general-como-potenciales-inversionistas',d:'Charlas, material educativo y módulos de orientación de la Superintendencia del Mercado de Valores durante todo el año.',perm:true},
+ {f:'2027-10-11',f2:'2027-10-17',t:'Semana Mundial del Inversionista 2027',org:'SMV e IOSCO',mod:'Presencial y virtual',precio:'Gratis',tipo:'Semana',url:'https://www.gob.pe/institucion/smv/campa%C3%B1as/142774-eventos-dirigidos-al-publico-en-general-como-potenciales-inversionistas',d:'Cada octubre la SMV organiza decenas de charlas y talleres gratuitos. La edición 2026 tuvo más de 50 actividades. Fechas de 2027 por confirmar.',aprox:true},
+];
+const evFin=e=>e.f2||e.f;
+function proxEventos(n){const t=limaDay(Date.now());return EVENTOS.filter(e=>e.f&&evFin(e)>=t&&e.tipo!=='Feriado'&&!e.cerrado).sort((a,b)=>a.f<b.f?-1:1).slice(0,n)}
+const dEv=new Intl.DateTimeFormat('es-PE',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function evCard(e,i){
+ const t=limaDay(Date.now()),past=e.f&&evFin(e)<t,dd=e.f?D(e.f):null,fer=e.tipo==='Feriado';
+ const days=e.f?Math.round((D(e.f)-D(t))/864e5):null;
+ return `<div class="card evc${fer?' fer':''}${past?' past':''}">
+  <div class="evd">${dd?`<small>${dd.toLocaleDateString('es-PE',{month:'short',timeZone:'UTC'}).replace('.','')}</small><b>${dd.getUTCDate()}</b>`:'<b>∞</b><small>todo el año</small>'}</div>
+  <div class="evb"><div class="evtag"><span>${esc(e.tipo)}</span><span>${esc(e.mod)}</span>${e.precio?`<span class="${/Gratis/.test(e.precio)?'free':''}">${esc(e.precio)}</span>`:''}</div>
+   <h3>${esc(e.t)}</h3>
+   <div class="soft small">${esc(e.org)}${e.lugar?' · '+esc(e.lugar):''}${e.h?' · '+esc(e.h):''}${e.f2?` · hasta el ${esc(dEv.format(D(e.f2)))}`:''}${e.aprox?' · fechas por confirmar':''}</div>
+   <p class="small" style="margin:6px 0 0">${esc(e.d)}</p>
+   <div class="evact">${past?'<span class="soft small">Ya pasó</span>':days!=null&&days>=0&&days<=30?`<span class="soon">${days===0?'¡Es hoy!':days===1?'Mañana':`En ${days} días`}</span>`:''}
+    ${e.url&&!past?`<a href="${esc(e.url)}" target="_blank" rel="noopener" class="evbtn">${e.cerrado?'Ver información':fer?'Más info':'Inscribirme'} ↗</a>`:''}
+    ${e.f&&!past&&!e.aprox?`<button type="button" class="ghost" data-ics="${i}">+ Calendario</button>`:''}</div></div></div>`;
+}
+function descargarICS(i){
+ const e=EVENTOS[i];if(!e||!e.f)return;const z=s=>s.replace(/-/g,'');const end=D(evFin(e));end.setUTCDate(end.getUTCDate()+1);
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Aurea Invest//ES','BEGIN:VEVENT','UID:aurea-'+i+'-'+z(e.f)+'@aurea','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+z(e.f),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replace(/-/g,''),'SUMMARY:'+e.t.replace(/[,;]/g,' '),'DESCRIPTION:'+(e.d+(e.url?' '+e.url:'')).replace(/[,;\n]/g,' '),e.lugar?'LOCATION:'+e.lugar.replace(/[,;]/g,' '):'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='evento.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
 
 /* ---------- pieces ---------- */
 const logo=tk=>`<span class="logo" style="background:${col(tk)}">${esc(tk.slice(0,3))}</span>`;
@@ -661,7 +840,7 @@ function perfilNota(cashPct){
  const ok=Math.abs(now-meta)<=15;
  return `<p class="small" style="margin:10px 0 0">Tu perfil <b>${esc(pf)}</b> sugiere tener cerca de ${meta} % en efectivo; hoy tienes ${now} %. ${ok?'Vas en línea con tu perfil.':now>meta?'Podrías invertir una parte más.':'Estás asumiendo más riesgo que tu perfil.'}</p>`;
 }
-const statusLine=()=>mkt.stale?`<div class="status"><span class="dot"></span>Sin conexión con la fuente de precios · mostrando los últimos guardados</div>`:`<div class="status"><span class="dot ${marketOpen()?'on':''}"></span>${marketOpen()?'Mercado abierto':'Mercado cerrado · se usa el último precio'} · act. ${dTime.format(new Date(mkt.updated))}</div>`;
+const statusLine=()=>{if(mkt.stale)return `<div class="status"><span class="dot"></span>Sin conexión con la fuente de precios · mostrando los últimos guardados</div>`;const L=sesion('lima'),N=sesion('ny');return `<div class="status mk"><span><span class="dot ${L.open?'on':''}"></span>Lima ${L.open?'abierta':'cerrada'}</span><span><span class="dot ${N.open?'on':''}"></span>Wall Street ${N.open?'abierta':'cerrada'}</span><span class="soft">act. ${dTime.format(new Date(mkt.updated))}</span></div>`};
 const unidad=(tk,n)=>{const s=stock(tk);return (s&&(s.cat==='bonos'||s.cat==='etf'||/ETF/.test(s.sec||'')))?(n===1?'participación':'participaciones'):(n===1?'acción':'acciones')};
 const lessonsDone=()=>LECC.filter(l=>prog.has(l.id)).length;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -680,11 +859,11 @@ function glosList(q){
  return L.length?`<div class="card">${L.map(([t,d])=>`<div class="gl"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`:'<div class="card empty">No encontramos ese término.</div>';
 }
 function compartir(kind){
- let text='Estoy aprendiendo a invertir en la bolsa con Wayna Invest: precios reales y dinero ficticio. ¡Pruébalo gratis!';
- if(kind==='cartera'&&cuenta){const g=valor()-cuenta.capital;text=`Mi cartera en Wayna Invest va ${pct(g/cuenta.capital)} (${sgn(g)}) invirtiendo con dinero ficticio y precios reales. ¿Me ganas? 📈`}
- if(kind==='quiz'&&quizRun){text=`Saqué ${quizRun.ok}/${quizRun.qs.length} en el test de inversiones de Wayna Invest. ¿Cuánto sacas tú? 🧠`}
+ let text='Estoy aprendiendo a invertir en la bolsa con Áurea Invest: precios reales y dinero ficticio. ¡Pruébalo gratis!';
+ if(kind==='cartera'&&cuenta){const g=valor()-cuenta.capital;text=`Mi cartera en Áurea Invest va ${pct(g/cuenta.capital)} (${sgn(g)}) invirtiendo con dinero ficticio y precios reales. ¿Me ganas? 📈`}
+ if(kind==='quiz'&&quizRun){text=`Saqué ${quizRun.ok}/${quizRun.qs.length} en el test de inversiones de Áurea Invest. ¿Cuánto sacas tú? 🧠`}
  const url=location.origin;
- if(navigator.share){navigator.share({title:'Wayna Invest',text,url}).catch(()=>{});return}
+ if(navigator.share){navigator.share({title:'Áurea Invest',text,url}).catch(()=>{});return}
  window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');
 }
 let tickerLoaded=false;
@@ -725,7 +904,7 @@ function confetti(){
  const P=Array.from({length:140},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6}));
  let f=0;const tick=()=>{x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++f<110)requestAnimationFrame(tick);else c.remove()};tick();
 }
-const certCode=pid=>{let h=7;for(const ch of user.id+pid)h=(h*31+ch.charCodeAt(0))>>>0;return 'WI-'+pid.slice(0,3).toUpperCase()+'-'+h.toString(36).toUpperCase().slice(0,6)};
+const certCode=pid=>{let h=7;for(const ch of user.id+pid)h=(h*31+ch.charCodeAt(0))>>>0;return 'AU-'+pid.slice(0,3).toUpperCase()+'-'+h.toString(36).toUpperCase().slice(0,6)};
 function drawCert(pid){
  const p=PROGS.find(x=>x.id===pid),tb=testBest(),ex=tb['exam-'+pid];
  const nombre=[cuenta.nombre,cuenta.apellidos].filter(Boolean).join(' ')||user.email;
@@ -735,7 +914,7 @@ function drawCert(pid){
  x.strokeStyle='#0f7a45';x.lineWidth=18;x.strokeRect(40,40,1520,1050);x.strokeStyle='#c9921c';x.lineWidth=3;x.strokeRect(70,70,1460,990);
  x.fillStyle='#073b24';x.fillRect(70,70,1460,150);
  x.fillStyle='#f5c542';x.beginPath();x.moveTo(140,190);x.lineTo(185,145);x.lineTo(215,170);x.lineTo(270,110);x.lineWidth=10;x.strokeStyle='#f5c542';x.stroke();
- x.fillStyle='#fff';x.font='700 54px Arial';x.textAlign='left';x.fillText('Wayna',300,165);const ww=x.measureText('Wayna ').width;x.fillStyle='#7ef0b0';x.font='400 54px Arial';x.fillText('Invest',300+ww,165);
+ x.fillStyle='#fff';x.font='700 54px Arial';x.textAlign='left';x.fillText('Áurea',300,165);const ww=x.measureText('Áurea ').width;x.fillStyle='#f5c542';x.font='400 54px Arial';x.fillText('Invest',300+ww,165);
  x.textAlign='center';x.fillStyle='#0f7a45';x.font='700 34px Arial';x.fillText('CERTIFICADO DE FINALIZACIÓN',800,320);
  x.fillStyle='#4d6b5c';x.font='28px Arial';x.fillText('Se otorga el presente certificado a',800,390);
  x.fillStyle='#0b2e1f';let fs=76;x.font=`700 ${fs}px Georgia`;while(x.measureText(nombre).width>1300&&fs>40){fs-=4;x.font=`700 ${fs}px Georgia`}x.fillText(nombre,800,490);
@@ -746,7 +925,7 @@ function drawCert(pid){
  x.beginPath();x.arc(800,880,78,0,Math.PI*2);x.fillStyle='#c9921c';x.fill();x.beginPath();x.arc(800,880,62,0,Math.PI*2);x.fillStyle='#f5c542';x.fill();x.fillStyle='#5a4200';x.font='700 54px Arial';x.fillText('★',800,900);
  x.textAlign='left';x.fillStyle='#0b2e1f';x.font='26px Arial';x.fillText(fecha,160,900);x.fillStyle='#4d6b5c';x.font='22px Arial';x.fillText('Fecha',160,935);
  x.textAlign='right';x.fillStyle='#0b2e1f';x.font='26px Arial';x.fillText(certCode(pid),1440,900);x.fillStyle='#4d6b5c';x.font='22px Arial';x.fillText('Código del certificado',1440,935);
- x.textAlign='center';x.fillStyle='#4d6b5c';x.font='20px Arial';x.fillText('Wayna Invest · Simulador educativo de inversiones · Certificado de participación sin valor académico oficial',800,1030);
+ x.textAlign='center';x.fillStyle='#4d6b5c';x.font='20px Arial';x.fillText('Áurea Invest · Simulador educativo de inversiones · Certificado de participación sin valor académico oficial',800,1030);
  return c;
 }
 function openCert(pid){
@@ -759,11 +938,11 @@ function openCert(pid){
   <div class="actions" style="margin-top:12px"><a class="act main" href="${url}" download="Certificado-${esc(p.titulo.replace(/\s+/g,'-'))}.png">Descargar</a><button type="button" class="act" id="certShare">Compartir</button></div>
   <button type="button" class="ghost" id="ok0" style="width:100%;color:var(--soft)">Cerrar</button></div></div>`;
  $('ok0').onclick=closeSheet;$('veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
- $('certShare').onclick=()=>c.toBlob(async b=>{const f=new File([b],'certificado.png',{type:'image/png'});const text=`¡Terminé el programa ${p.titulo} en Wayna Invest! 🎓`;try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else if(navigator.share)await navigator.share({text,url:location.origin});else window.open('https://wa.me/?text='+encodeURIComponent(text+' '+location.origin),'_blank','noopener')}catch(e){}});
+ $('certShare').onclick=()=>c.toBlob(async b=>{const f=new File([b],'certificado.png',{type:'image/png'});const text=`¡Terminé el programa ${p.titulo} en Áurea Invest! 🎓`;try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else if(navigator.share)await navigator.share({text,url:location.origin});else window.open('https://wa.me/?text='+encodeURIComponent(text+' '+location.origin),'_blank','noopener')}catch(e){}});
  confetti();
 }
 const nextLesson=()=>LECC.find(l=>!prog.has(l.id));
-const CATINFO={bonos:'Fondos que reúnen cientos de bonos. Su precio sube cuando bajan las tasas de interés y baja cuando suben. Suelen moverse menos que las acciones y pagan intereses mensuales.',etf:'Un ETF es un fondo que compras como una acción y que contiene muchas empresas a la vez: diversificas con una sola compra.',eeuu:'Empresas de la bolsa de Nueva York. Cotizan en dólares: tu resultado también depende del tipo de cambio.',lima:'Principales empresas que cotizan en la Bolsa de Valores de Lima. Las que se negocian poco muestran su último cierre.',latam:'Grandes empresas de Latinoamérica que cotizan en Nueva York, en dólares.'};
+const CATINFO={todas:'Todos los instrumentos del simulador. Filtra por sector para comparar empresas parecidas.',bonos:'Fondos que reúnen cientos de bonos. Su precio sube cuando bajan las tasas de interés y baja cuando suben. Suelen moverse menos que las acciones y pagan intereses mensuales.',etf:'Un ETF es un fondo que compras como una acción y que contiene muchas empresas a la vez: diversificas con una sola compra.',eeuu:'Empresas de la bolsa de Nueva York. Cotizan en dólares: tu resultado también depende del tipo de cambio.',lima:'Principales empresas que cotizan en la Bolsa de Valores de Lima. Las que se negocian poco muestran su último cierre.',latam:'Grandes empresas de Latinoamérica que cotizan en Nueva York, en dólares.'};
 function marketList(){
  const all=Object.values(mkt.items).filter(s=>s.price);
  if(mq){
@@ -774,10 +953,13 @@ function marketList(){
   if(!local.length&&!remote.length)return `<div class="card empty">${mres&&mres.q===mq?'No encontramos resultados. Prueba con el nombre en inglés o el ticker (por ejemplo, AAPL).':'Buscando…'}</div>`;
   return `${local.length?`<div class="list">${local.map(stockRow).join('')}</div>`:''}${remote.length?`<div class="sec"><h3>Más resultados en EE. UU.</h3></div><div class="list">${remote.map(r=>`<a class="item" href="#accion/${encodeURIComponent(r.id)}">${logo(r.id)}<span><span class="t">${esc(r.nm)}</span><span class="s">${esc(r.id)} · ${esc(r.sec)}</span></span><span class="r soft">Ver ›</span></a>`).join('')}</div>`:''}${mres&&mres.q===mq?'':'<p class="note">Buscando más resultados…</p>'}`;
  }
- if(mcat==='mias'){const hp=held();return hp.length?`<div class="list">${hp.map(p=>stockRow(stock(p.tk))).join('')}</div>`:'<div class="card empty">Aún no tienes inversiones.</div>'}
- const list=all.filter(s=>s.cat===mcat);
- const g={};for(const s of list)(g[s.sec]=g[s.sec]||[]).push(s);
- return `<p class="soft small" style="margin:0 2px 8px">${esc(CATINFO[mcat]||'')}</p>`+Object.entries(g).map(([k,a])=>`<div class="sec"><h3>${esc(k)}</h3></div><div class="list">${a.map(stockRow).join('')}</div>`).join('');
+ const list=all.filter(s=>mcat==='todas'||s.cat===mcat);
+ const secs=[...new Set(list.map(s=>s.sec))].sort((a,b)=>a.localeCompare(b,'es'));
+ if(msec!=='todos'&&!secs.includes(msec))msec='todos';
+ const g={};for(const s of list)if(msec==='todos'||s.sec===msec)(g[s.sec]=g[s.sec]||[]).push(s);
+ const ord=Object.entries(g).sort((a,b)=>b[1].length-a[1].length);
+ return `<p class="soft small" style="margin:0 2px 8px">${esc(CATINFO[mcat]||'')}</p>
+ <div class="chips secs" role="group" aria-label="Sector"><button type="button" data-msec="todos" aria-pressed="${msec==='todos'}">Todos los sectores · ${list.length}</button>${secs.map(k=>`<button type="button" data-msec="${esc(k)}" aria-pressed="${msec===k}">${esc(k)}</button>`).join('')}</div>`+ord.map(([k,a])=>`<div class="sec"><h3>${esc(k)}</h3><span class="soft small">${a.length}</span></div><div class="list">${a.map(stockRow).join('')}</div>`).join('');
 }
 let searchT=null;
 function doSearch(){
@@ -790,32 +972,45 @@ function doSearch(){
 const screens={
  inicio(){
   const v=valor(),pl=v-cuenta.capital,d=hoy(),nm=cuenta.nombre||user.user_metadata?.nombre||'';
+  const hp=held(),inv=hp.reduce((a,p)=>a+p.cantidad*pSol(stock(p.tk)),0),cash=+cuenta.efectivo,costo=hp.reduce((a,p)=>a+ +p.costo,0),nr=inv-costo;
   const top=Object.values(mkt.items).filter(s=>s.cat==='lima'&&s.price&&s.prev).sort((a,b)=>Math.abs(chg(b))-Math.abs(chg(a))).slice(0,3);
-  const nl=nextLesson();
-  const hp=held().sort((a,b)=>b.cantidad*pSol(stock(b.tk))-a.cantidad*pSol(stock(a.tk))).slice(0,3);
+  const usT=Object.values(mkt.items).filter(s=>(s.cat==='eeuu'||s.cat==='latam')&&s.price&&s.prev);
+  const gan=[...usT].sort((a,b)=>chg(b)-chg(a)).slice(0,3);
+  const nl=nextLesson(),L=sesion('lima'),N=sesion('ny'),ev=proxEventos(1)[0];
+  const bar=v>0?[['Efectivo',cash,'#c9a227'],['Invertido',inv,'#7ef0b0']]:[];
   return {title:nm?`Hola, ${esc(nm.split(' ')[0])}`:'Inicio',html:`
-  <section class="hero" aria-label="Tu cartera">
-   <small>Valor total de tu cuenta</small>
-   <div class="big">${sol(v)}</div>
-   <div class="row"><span class="${cls(pl)}">${sgn(pl)} (${pct(pl/cuenta.capital)}) en total</span><span class="${cls(d)}">${sgn(d)} hoy</span></div>
+  <section class="hero h2o" aria-label="Tu cuenta">
+   <div class="htop"><small>Patrimonio total</small><span class="mkchip"><i class="${L.open||N.open?'on':''}"></i>${L.open&&N.open?'Mercados abiertos':L.open?'Lima abierta':N.open?'Wall Street abierta':'Mercados cerrados'}</span></div>
+   <div class="big num">${sol(v)}</div>
+   <div class="chg"><span class="badge ${cls(pl)}">${pl>=0?'▲':'▼'} ${pct(pl/cuenta.capital)}</span><span class="${cls(pl)}">${sgn(pl)} en total</span><span class="${cls(d)}">${sgn(d)} hoy</span></div>
    <div class="fig"><svg data-chart="cartera" role="img" aria-label="Evolución del valor de tu cuenta"></svg></div>
+   <div class="kpis">
+    <div><small>Disponible</small><b class="num">${sol(cash)}</b></div>
+    <div><small>Invertido</small><b class="num">${sol(inv)}</b></div>
+    <div><small>Ganancia</small><b class="num ${cls(nr)}">${sgn(nr)}</b><em class="${cls(nr)}">${costo?pct(nr/costo):'—'}</em></div>
+   </div>
+   ${bar.length?`<div class="mixh">${bar.map(([l,x,c])=>`<i style="width:${(x/v*100).toFixed(2)}%;background:${c}" title="${l}"></i>`).join('')}</div><div class="mixl"><span><i style="background:#c9a227"></i>Efectivo ${fmt.format(cash/v*100)}%</span><span><i style="background:#7ef0b0"></i>Invertido ${fmt.format(inv/v*100)}%</span></div>`:''}
   </section>
   <div class="actions"><a class="main" href="#mercado">Invertir</a><button type="button" class="act" data-fondos="deposito">+ Agregar dinero</button></div>
+  <div class="quick">
+   <a href="#cartera"><span>💼</span>Cartera</a><a href="#dividendos"><span>📅</span>Dividendos</a><a href="#eventos"><span>🎟️</span>Eventos</a><a href="#logros"><span>🏆</span>Logros</a>
+  </div>
   ${!cuenta.riesgo_perfil?`<a class="card course" href="#riesgo" style="text-decoration:none;color:inherit"><span class="logo" style="background:#d97706;width:52px;height:52px">?</span><span><span class="soft small">2 minutos</span><h3>Descubre tu perfil de inversionista</h3><span class="soft small">Responde 8 preguntas y conoce cuánto riesgo toleras</span></span></a>`:''}
   ${nl?`<a class="card course" href="#leccion/${nl.id}" style="text-decoration:none;color:inherit"><span class="logo" style="background:${nl.curso.color};width:52px;height:52px">${lessonsDone()+1}</span><span><span class="soft small">Sigue aprendiendo · ${nl.min} min</span><h3>${esc(nl.titulo)}</h3><span class="soft small">${esc(nl.curso.titulo)}</span></span></a>`:''}
-  <div class="sec"><h2 style="margin:0">Tus inversiones</h2><a href="#cartera">Ver todo</a></div>
-  ${hp.length?`<div class="list">${hp.map(posRow).join('')}</div>`:`<div class="card empty">Aún no tienes acciones.<br><a href="#mercado" style="color:var(--pink);font-weight:700">Haz tu primera compra</a></div>`}
   <div class="sec"><h2 style="margin:0">Lo que más se movió hoy en Lima</h2><a href="#mercado">Mercado</a></div>
-  <div class="list">${top.map(stockRow).join('')}</div>`,
-  after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();if(r)s._data={vals:r.vals,labs:r.labs,dark:true}}};
+  <div class="list">${top.map(stockRow).join('')}</div>
+  ${gan.length?`<div class="sec"><h2 style="margin:0">Las que más suben en EE. UU.</h2></div><div class="list">${gan.map(stockRow).join('')}</div>`:''}
+  ${ev?`<div class="sec"><h2 style="margin:0">Próximo evento</h2><a href="#eventos">Ver todos</a></div>${evCard(ev,EVENTOS.indexOf(ev))}`:''}`,
+  after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();if(r)s._data={vals:r.vals,labs:r.labs,dark:true,noAxis:true}}};
  },
  mercado(){
-  const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['latam','Latinoamérica'],['etf','ETF'],['bonos','Bonos'],['mias','Mis inversiones']];
+  const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['latam','Latinoamérica'],['etf','ETF'],['bonos','Bonos'],['todas','Todo']];
   return {title:'Mercado',html:`${statusLine()}
   <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Busca una empresa, ticker o fondo" value="${esc(mq)}" autocomplete="off" enterkeyhint="search" aria-label="Buscar"></div>
   <div class="chips" role="group" aria-label="Categoría" id="mcats" ${mq?'hidden':''}>${CATS.map(([k,l])=>`<button type="button" data-mcat="${k}" aria-pressed="${mcat===k}">${l}</button>`).join('')}</div>
+  <div class="tools2"><a href="#dividendos"><span>📅</span><b>Calendario de dividendos</b></a><a href="#eventos"><span>🎟️</span><b>Eventos de bolsa</b></a></div>
   <div id="mlist">${marketList()}</div>
-  <p class="note">Tipo de cambio: S/ ${fx3.format(mkt.fx.now)} por dólar. Precios con unos 15 minutos de retraso. En el buscador encuentras miles de acciones y ETF de EE. UU.</p>`};
+  <p class="note">Horario: Bolsa de Lima de 9:00 a. m. a 4:00 p. m.; Wall Street de 9:30 a. m. a 4:00 p. m. (hora de Nueva York). Fuera de ese horario no se pueden comprar ni vender. Tipo de cambio: S/ ${fx3.format(mkt.fx.now)} por dólar. Precios con unos 15 minutos de retraso. En el buscador encuentras miles de acciones y ETF de EE. UU.</p>`};
  },
  accion(tk){
   const s=stock(tk);
@@ -824,9 +1019,14 @@ const screens={
    return {title:esc(tk),back:true,html:(s&&s._fail)?'<div class="card empty">No pudimos cargar este instrumento. Puede que no cotice en soles ni en dólares o que no esté disponible.</div>':'<div class="card empty">Cargando precios…</div>'};
   }
   const p=pos.find(x=>x.tk===tk),n=Math.min(range,s.pts.length);
-  const today=limaDay(Date.now()),sl=s.pts.slice(-n);
-  const vals=sl.map(x=>x[1]),labs=sl.map(x=>x[0]);
-  if(labs[labs.length-1]===today)vals[vals.length-1]=s.price;else{vals.push(s.price);labs.push(today)}
+  const today=limaDay(Date.now());
+  const rows=s.pts.map(ohlcOf);
+  if(rows[rows.length-1][0]===today){const r=rows[rows.length-1];rows[rows.length-1]=[r[0],s.price,r[2],Math.max(r[3],s.price),Math.min(r[4],s.price),r[5]]}else rows.push([today,s.price,s.prev,Math.max(s.prev,s.price),Math.min(s.prev,s.price),0]);
+  const allC=rows.map(r=>r[1]),m20=smaArr(allC,20),m50=smaArr(allC,50),N=Math.min(n+1,rows.length);
+  const sl=rows.slice(-N),vals=sl.map(x=>x[1]),labs=sl.map(x=>x[0]);
+  const hasOHLC=s.pts.some(x=>x.length>=5&&x[3]!==x[4]);
+  const SR=soportes(sl,s.price),R14=rsi(allC.slice(-120)),last20=m20[m20.length-1],last50=m50[m50.length-1];
+  const trend=last50?(s.price>last50?(last20&&last20>last50?'alcista':'lateral con sesgo alcista'):(last20&&last20<last50?'bajista':'lateral con sesgo bajista')):null;
   const rr=vals[vals.length-1]/vals[0]-1,c=chg(s);
   const closes=s.pts.map(x=>x[1]),hi=Math.max(...closes),lo=Math.min(...closes);
   const mine=ops.filter(o=>o.tk===tk).slice(0,5);
@@ -841,7 +1041,18 @@ const screens={
    <div style="font-weight:600"><span class="${cls(c)}">${pct(c)} ${s.time&&Date.now()/1000-s.time>86400*1.5?'último cambio':'hoy'}</span> · <span class="${cls(rr)}">${pct(rr)} en el periodo</span></div>
    <div class="fig" style="margin-top:8px"><svg data-chart="accion" role="img" aria-label="Precio de ${esc(s.nm)}"></svg></div>
    <div class="ranges" role="group" aria-label="Periodo">${[[22,'1M'],[66,'3M'],[132,'6M'],[260,'1A']].map(([r,l])=>`<button type="button" data-range="${r}" aria-pressed="${r===range}">${l}</button>`).join('')}</div>
+   <div class="ctools"><div class="seg mini" role="group" aria-label="Tipo de gráfico"><button type="button" data-cmode="linea" aria-pressed="${cmode==='linea'}">Línea</button><button type="button" data-cmode="velas" aria-pressed="${cmode==='velas'}" ${hasOHLC?'':'disabled'}>Velas</button></div>
+    <div class="chips tiny" role="group" aria-label="Indicadores"><button type="button" data-ind="ma20" aria-pressed="${ind.ma20}"><i style="background:#d97706"></i>Media 20</button><button type="button" data-ind="ma50" aria-pressed="${ind.ma50}"><i style="background:#7a4bc2"></i>Media 50</button><button type="button" data-ind="sr" aria-pressed="${ind.sr}"><i style="background:#0a8a8a"></i>Soportes</button></div></div>
   </div>
+  <div class="card"><h2>📐 Análisis técnico</h2><div class="kv">
+   <span>Media móvil 20 días</span><span>${last20?money(last20,s.cur):'—'}</span>
+   <span>Media móvil 50 días</span><span>${last50?money(last50,s.cur):'—'}</span>
+   <span>RSI (14 días)</span><span>${R14!=null?`${fmt.format(R14)} · ${R14>70?'sobrecompra':R14<30?'sobreventa':'neutral'}`:'—'}</span>
+   ${SR.filter(z=>z.t==='s').slice(0,1).map(z=>`<span>Soporte cercano</span><span class="up">${money(z.v,s.cur)}</span>`).join('')}
+   ${SR.filter(z=>z.t==='r').slice(0,1).map(z=>`<span>Resistencia cercana</span><span class="dn">${money(z.v,s.cur)}</span>`).join('')}
+   ${trend?`<span>Tendencia</span><span>${trend}</span>`:''}</div>
+   <p class="soft small" style="margin:10px 0 0">${trend?`El precio está ${s.price>last50?'por encima':'por debajo'} de su media de 50 días. `:''}Un <b>soporte</b> es un nivel donde antes el precio dejó de caer; una <b>resistencia</b>, donde dejó de subir. Son referencias, no garantías.</p></div>
+  <div class="card" id="divCard"><h2>💵 Dividendos</h2><p class="soft small" style="margin:0">Cargando…</p></div>
   ${p?`<div class="card"><h2>Tu posición</h2><div class="kv">
    <span>Cantidad</span><span>${p.cantidad} ${unidad(tk,p.cantidad)}</span>
    <span>Costo promedio</span><span>${sol(p.costo/p.cantidad)}</span>
@@ -858,7 +1069,10 @@ const screens={
   ${mine.length?`<div class="sec"><h2 style="margin:0">Tus operaciones</h2></div><div class="list">${mine.map(opRow).join('')}</div>`:''}
   </div>
   <div class="dock"><div class="col"><button type="button" class="sell" data-order="venta" ${p?'':'disabled'}>Vender</button><button type="button" class="buy" data-order="compra">Comprar</button></div></div>`,
-  after(){const sv=document.querySelector('[data-chart=accion]');sv._data={vals,labs,avg:p?p.costo/p.cantidad/rate(s):null}}};
+  after(){const sv=document.querySelector('[data-chart=accion]');const off=rows.length-N;
+   sv._data={vals,labs,avg:p?p.costo/p.cantidad/rate(s):null,ohlc:cmode==='velas'&&hasOHLC?sl.map(r=>[r[2],r[1],r[3],r[4]]):null,ma20:ind.ma20?m20.slice(off):null,ma50:ind.ma50?m50.slice(off):null,sr:ind.sr?SR:null,vol:cmode==='velas'&&hasOHLC?sl.map(r=>r[5]||0):null};
+   loadDivs([tk]).then(dv=>{const el=$('divCard');if(!el)return;const I=divInfo(tk,dv[tk]);
+    el.innerHTML=I?`<h2>💵 Dividendos</h2><div class="kv"><span>Frecuencia</span><span>${I.freq}</span><span>Último pago</span><span>${money(I.amt,s.cur)} · ${esc(dShort.format(D(I.last[0])))}</span>${I.next?`<span>Próximo (estimado)</span><span>${esc(dEv.format(D(I.next)))}</span>`:''}<span>Últimos 12 meses</span><span>${money(I.anual,s.cur)} por ${unidad(tk,1)}</span>${I.yld?`<span>Rendimiento por dividendo</span><span class="up">${fmt.format(I.yld*100)} %</span>`:''}${p?`<span>Con tus ${p.cantidad} recibirías aprox.</span><span>${sol(I.amt*p.cantidad*rate(s))} por pago</span>`:''}</div><a href="#dividendos" class="small" style="color:var(--pink);font-weight:700;display:inline-block;margin-top:10px">Ver calendario de dividendos ›</a>`:`<h2>💵 Dividendos</h2><p class="soft small" style="margin:0">${dv._err?'No pudimos cargar los dividendos.':'No registra pagos de dividendos en los últimos 2 años.'}</p>`})}};
  },
  cartera(){
   const v=valor(),hp=held(),inv=hp.reduce((a,p)=>a+p.cantidad*pSol(stock(p.tk)),0),costo=hp.reduce((a,p)=>a+ +p.costo,0);
@@ -1002,6 +1216,8 @@ const screens={
    <a class="tmini" href="#quiz/rapido" style="--c:#7a4bc2"><span class="tbadge">⚡ 10 preguntas</span><b>Reto rápido</b><span class="soft small">${tb.rapido?`Mejor: ${tb.rapido.best}/10`:'Preguntas al azar'}</span></a>
    <a class="tmini" href="#riesgo" style="--c:#d97706"><span class="tbadge">🧭 8 preguntas</span><b>Tu perfil de inversionista</b><span class="soft small">${cuenta.riesgo_perfil?esc(cuenta.riesgo_perfil):'Descúbrelo'}</span></a>
    <a class="tmini" href="#glosario" style="--c:#0a8a8a"><span class="tbadge">📖 ${(window.GLOSARIO||[]).length} términos</span><b>Glosario</b><span class="soft small">Busca cualquier palabra</span></a>
+   <a class="tmini" href="#eventos" style="--c:#c2417a"><span class="tbadge">🎟️ ${proxEventos(9).length} próximos</span><b>Eventos de bolsa</b><span class="soft small">Charlas y talleres</span></a>
+   <a class="tmini" href="#dividendos" style="--c:#2f6fb5"><span class="tbadge">📅 Calendario</span><b>Dividendos</b><span class="soft small">Quién paga y cuándo</span></a>
    <a class="tmini" href="#logros" style="--c:#c9921c"><span class="tbadge">🏆 ${logros().filter(x=>x.ok).length} de ${logros().length}</span><b>Tus logros</b><span class="soft small">Insignias y racha</span></a>
   </div>
   <p class="note">Contenido educativo general. No es asesoría financiera personalizada.</p>`};
@@ -1021,8 +1237,10 @@ const screens={
    <a class="pri" href="#quiz/exam-${p.id}" style="display:flex;align-items:center;justify-content:center;border-radius:12px;text-decoration:none;font-weight:700;background:${p.color};border-color:${p.color}">${ex?'Volver a rendir el examen':'Rendir examen final'}</a>
    ${st.cert?`<button type="button" class="act" data-cert="${p.id}" style="width:100%;margin-top:10px">🏅 Ver mi certificado</button>`:''}
   </div>
-  <div class="card"><h2>🎬 Videos y recursos</h2><p class="soft small">Material gratuito de fuentes oficiales para profundizar.</p>
-   ${p.recursos.map(([t,u])=>`<a class="res" href="${u}" target="_blank" rel="noopener"><span>${/youtube/.test(u)?'▶️':'🔗'}</span><span>${esc(t)}</span><span class="soft">↗</span></a>`).join('')}</div>`};
+  <div class="sec"><h2 style="margin:0">🎬 Videos recomendados</h2></div>
+  <div class="vids">${p.recursos.filter(r=>/youtube\.com\/watch/.test(r[1])).map(([t,u,f])=>{const id=new URL(u).searchParams.get('v');return `<a class="vid" href="${esc(u)}" target="_blank" rel="noopener"><span class="th" style="background-image:url(https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg)"><i>▶</i></span><b>${esc(t)}</b><small>${esc(f||'YouTube')}</small></a>`}).join('')}</div>
+  ${p.recursos.some(r=>!/youtube/.test(r[1]))?`<div class="card"><h3>🔗 Sitios oficiales</h3>${p.recursos.filter(r=>!/youtube/.test(r[1])).map(([t,u,f])=>`<a class="res" href="${esc(u)}" target="_blank" rel="noopener"><span>🔗</span><span>${esc(t)}${f?` <small class="soft">· ${esc(f)}</small>`:''}</span><span class="soft">↗</span></a>`).join('')}</div>`:''}
+  ${(p.libros||[]).length?`<div class="sec"><h2 style="margin:0">📚 Libros recomendados</h2></div><div class="books">${p.libros.map(([t,a,w],i)=>`<div class="book" style="--c:${p.color}"><span class="cover"><b>${esc(t)}</b><small>${esc(a)}</small></span><span><b>${esc(t)}</b><small class="soft">${esc(a)}</small><p class="small" style="margin:4px 0 0">${esc(w)}</p></span></div>`).join('')}</div>`:''}`};
  },
  logros(){
   const Ls=logros(),r=racha();
@@ -1079,7 +1297,7 @@ const screens={
   <div class="list menu"><a href="/terminos.html" target="_blank" rel="noopener"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></span><span><span class="t">Términos y privacidad</span><span class="s">Cómo usamos tus datos</span></span><span class="soft">›</span></a>
    <a href="#eliminar"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><span class="t">Eliminar mi cuenta</span><span class="s">Borra tus datos de forma permanente</span></span><span class="soft">›</span></a></div>
   <div class="list menu"><button type="button" class="mi" id="pOut"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="t" style="color:var(--dn)">Cerrar sesión</span><span></span></button></div>
-  <p class="note">Wayna Invest es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
+  <p class="note">Áurea Invest es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
  },
  datos(){
   const v=k=>esc(cuenta[k]||'');
@@ -1143,6 +1361,42 @@ const screens={
    <div class="err" id="delErr" role="alert"></div>
    <button type="button" id="delGo" class="pri" style="background:var(--dn);border-color:var(--dn)">Eliminar mi cuenta para siempre</button></div>`};
  },
+ dividendos(){
+  const mine=held().map(p=>p.tk),ids=[...new Set([...mine,...DIV_DESTACADAS.filter(t=>stock(t))])];
+  const key=[...ids].sort().join(',');
+  if(!divData||divData._k!==key){loadDivs(ids).then(()=>{if(location.hash==='#dividendos')render()});return {title:'Dividendos',back:true,html:'<div class="card empty">Cargando el calendario de dividendos…</div>'}}
+  const infos=ids.map(t=>divInfo(t,divData[t])).filter(Boolean);
+  const t0=limaDay(Date.now()),lim=new Date(Date.now()+120*864e5).toISOString().slice(0,10);
+  const up=infos.filter(i=>i.next&&i.next>=t0&&i.next<=lim).sort((a,b)=>a.next<b.next?-1:1);
+  const byM={};for(const i of up){const k=i.next.slice(0,7);(byM[k]=byM[k]||[]).push(i)}
+  const mio=infos.filter(i=>mine.includes(i.tk));
+  const anualMio=mio.reduce((a,i)=>{const p=pos.find(x=>x.tk===i.tk),s=stock(i.tk);return a+i.anual*p.cantidad*rate(s)},0);
+  const recent=infos.flatMap(i=>i.hist.slice(-3).map(h=>({tk:i.tk,d:h[0],a:h[1]}))).filter(x=>x.d>=new Date(Date.now()-60*864e5).toISOString().slice(0,10)).sort((a,b)=>a.d<b.d?1:-1).slice(0,8);
+  const mName=k=>new Intl.DateTimeFormat('es-PE',{month:'long',year:'numeric',timeZone:'UTC'}).format(D(k+'-15'));
+  const row=i=>{const s=stock(i.tk),p=pos.find(x=>x.tk===i.tk);return `<a class="item" href="#accion/${esc(i.tk)}">${logo(i.tk)}<span><span class="t">${esc(s?s.nm:i.tk)}</span><span class="s">${esc(dEv.format(D(i.next)))} · ${i.freq.toLowerCase()}${p?' · tienes '+p.cantidad:''}</span></span><span class="r">${money(i.amt,s?s.cur:'USD')}<small class="${p?'up':'soft'}">${p?'≈ '+sol(i.amt*p.cantidad*rate(s)):i.yld?fmt.format(i.yld*100)+' % anual':'por acción'}</small></span></a>`};
+  return {title:'Dividendos',back:true,html:`
+  <section class="hero" aria-label="Tus dividendos"><small>Dividendos estimados de tu cartera en 12 meses</small><div class="big num">${sol(anualMio)}</div>
+   <div class="row"><span>${mio.length?`${mio.length} de tus inversiones pagan dividendos`:'Ninguna de tus inversiones paga dividendos aún'}</span></div></section>
+  <div class="card dato"><b>💡 ¿Qué es un dividendo?</b><p style="margin:6px 0 0">Es la parte de las ganancias que una empresa reparte a sus accionistas. Para recibirlo debes tener la acción antes de la <b>fecha de corte</b> (ex-dividendo).</p></div>
+  <div class="sec"><h2 style="margin:0">Próximos pagos</h2><span class="soft small">estimados</span></div>
+  ${Object.keys(byM).length?Object.entries(byM).map(([k,a])=>`<div class="mhead">${esc(mName(k))}</div><div class="list">${a.map(row).join('')}</div>`).join(''):'<div class="card empty">No hay pagos estimados en los próximos 4 meses.</div>'}
+  ${recent.length?`<div class="sec"><h2 style="margin:0">Pagados recientemente</h2></div><div class="list">${recent.map(x=>{const s=stock(x.tk);return `<a class="item" href="#accion/${esc(x.tk)}">${logo(x.tk)}<span><span class="t">${esc(s?s.nm:x.tk)}</span><span class="s">${esc(dEv.format(D(x.d)))}</span></span><span class="r">${money(x.a,s?s.cur:'USD')}<small class="soft">por ${unidad(x.tk,1)}</small></span></a>`}).join('')}</div>`:''}
+  <p class="note">Las fechas futuras se estiman con la frecuencia de los pagos de los últimos 2 años (Yahoo Finance); la empresa puede cambiarlas. Las acciones de Lima muestran pagos solo si la fuente los informa. El simulador todavía no abona dividendos a tu efectivo.</p>`};
+ },
+ eventos(){
+  const t=limaDay(Date.now());
+  const F=[['proximos','Próximos'],['gratis','Gratis'],['feriados','Feriados'],['todos','Todos']];
+  let L=EVENTOS.map((e,i)=>({e,i}));
+  if(evFilt==='proximos')L=L.filter(({e})=>(!e.f||evFin(e)>=t)&&e.tipo!=='Feriado');
+  if(evFilt==='gratis')L=L.filter(({e})=>/Gratis/.test(e.precio||''));
+  if(evFilt==='feriados')L=L.filter(({e})=>e.tipo==='Feriado'&&evFin(e)>=t);
+  L.sort((a,b)=>(a.e.f||'9')<(b.e.f||'9')?-1:1);
+  return {title:'Eventos',back:true,html:`
+  <p class="soft" style="margin:0 2px 10px">Conferencias, talleres y programas para aprender sobre bolsa y finanzas en el Perú, con su enlace de inscripción.</p>
+  <div class="chips" role="group" aria-label="Filtro">${F.map(([k,l])=>`<button type="button" data-evf="${k}" aria-pressed="${evFilt===k}">${l}</button>`).join('')}</div>
+  ${L.length?L.map(({e,i})=>evCard(e,i)).join(''):'<div class="card empty">No hay eventos con este filtro.</div>'}
+  <p class="note">Revisa siempre la fecha y el precio en la página del organizador antes de inscribirte. Áurea Invest no organiza estos eventos. ¿Conoces otro? Cuéntanos en Perfil → Enviar comentarios.</p>`};
+ },
  reiniciar(){
   return {title:'Empezar de nuevo',back:true,html:`<div class="card"><p>Si solo quieres más dinero, usa <b>Agregar dinero</b> en Cartera. Reiniciar borra tus acciones, tu historial y tus depósitos, y empiezas con el capital que elijas. Tu avance en Aprende, tus datos y tu perfil de riesgo se mantienen.</p>
    <label for="pCap">Capital inicial (S/)</label><input id="pCap" type="number" inputmode="numeric" min="100" step="100" value="${+cuenta.capital}">
@@ -1158,11 +1412,11 @@ function render(){
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
  $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
- const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'aprende',programa:'aprende',logros:'aprende',tests:'aprende',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
+ const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'aprende',programa:'aprende',logros:'aprende',tests:'aprende',eventos:'aprende',dividendos:'mercado',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
- document.title=($('title').textContent||'Inicio')+' · Wayna Invest';
+ document.title=($('title').textContent||'Inicio')+' · Áurea Invest';
 }
 addEventListener('hashchange',()=>{closeSheet();if(quizRun&&quizRun.done&&!location.hash.startsWith('#quiz/'))quizRun=null;render()});
 $('back').addEventListener('click',()=>history.length>1?history.back():(location.hash='#inicio'));
@@ -1180,7 +1434,7 @@ const maxBuy=s=>Math.max(0,Math.floor(Math.min((+cuenta.efectivo-5)/pSol(s),+cue
 const qtyFromAmt=(s,amt,buy)=>{const ps=pSol(s);if(!(amt>0))return 0;if(buy){let q=Math.floor(amt/ps);while(q>0&&q*ps+fee(q*ps)>amt)q--;return q}return Math.floor(amt/ps)};
 function orderQty(){const s=stock(order.tk);return order.mode==='cant'?Math.max(0,Math.floor(order.q||0)):qtyFromAmt(s,+order.amt,order.tipo==='compra')}
 function drawSheet(msg){
- const s=stock(order.tk),buy=order.tipo==='compra',p=pos.find(x=>x.tk===s.tk),u=unidad(s.tk,2);
+ const s=stock(order.tk),buy=order.tipo==='compra',p=pos.find(x=>x.tk===s.tk),u=unidad(s.tk,2);order.ses=sesion(bolsaDe(s));
  $('sheetRoot').innerHTML=`<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="${buy?'Comprar':'Vender'} ${esc(s.tk)}">
   <div class="grab"></div>
   <h2>${buy?'Comprar':'Vender'} ${esc(s.nm)}</h2>
@@ -1192,9 +1446,9 @@ function drawSheet(msg){
   <div class="money"><span>S/</span><input id="oa" type="number" inputmode="decimal" min="1" step="any" value="${esc(order.amt)}" placeholder="100"></div>
   <div class="chips" style="margin-top:8px">${[50,100,500,1000].map(v=>`<button type="button" data-amt="${v}">S/ ${v}</button>`).join('')}<button type="button" data-amt="max">Máx</button></div>`}
   <div class="lines" id="olines"></div>
-  ${!marketOpen()?'<p class="soft small">El mercado está cerrado: la orden se ejecuta al último precio disponible.</p>':''}
+  ${!order.ses.open?`<div class="closed"><b>🔒 Mercado cerrado</b><span>${esc(sesionMsg(order.ses))}</span></div>`:''}
   <div class="err" id="oe" role="alert">${esc(msg||'')}</div>
-  <button type="button" class="pri" id="oc" style="background:${buy?'var(--up)':'var(--dn)'};border-color:${buy?'var(--up)':'var(--dn)'}">Confirmar ${buy?'compra':'venta'}</button>
+  <button type="button" class="pri" id="oc" ${order.ses.open?'':'disabled'} style="background:${buy?'var(--up)':'var(--dn)'};border-color:${buy?'var(--up)':'var(--dn)'}">${order.ses.open?`Confirmar ${buy?'compra':'venta'}`:'Disponible cuando abra el mercado'}</button>
   <button type="button" class="ghost" id="ok0" style="width:100%;margin-top:6px;color:var(--soft)">Cancelar</button>
  </div></div>`;
  const upd=()=>{
@@ -1226,6 +1480,7 @@ function closeSheet(){$('sheetRoot').innerHTML='';order=null}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&order)closeSheet()});
 async function submitOrder(q){
  const s=stock(order.tk);
+ if(!sesion(bolsaDe(s)).open)return drawSheet();
  if(q<1)return drawSheet(order.mode==='monto'?'Aumenta el monto: no alcanza para una unidad.':'Escribe una cantidad de al menos 1.');
  $('oc').disabled=true;$('oc').textContent='Enviando…';
  const {data,error}=await sb.rpc('operar',{p_tipo:order.tipo,p_tk:s.tk,p_cantidad:q,p_precio:s.price,p_moneda:s.cur,p_tc:mkt.fx.now});
@@ -1264,7 +1519,12 @@ $('view').addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.order)return openSheet(t.dataset.order);
  if(t.dataset.range){range=+t.dataset.range;return render()}
- if(t.dataset.mcat){mcat=t.dataset.mcat;return render()}
+ if(t.dataset.mcat){mcat=t.dataset.mcat;msec='todos';return render()}
+ if(t.dataset.msec){msec=t.dataset.msec;const el=$('mlist');if(el)el.innerHTML=marketList();return}
+ if(t.dataset.cmode){cmode=t.dataset.cmode;return render()}
+ if(t.dataset.ind){ind[t.dataset.ind]=!ind[t.dataset.ind];return render()}
+ if(t.dataset.evf){evFilt=t.dataset.evf;return render()}
+ if(t.dataset.ics)return descargarICS(+t.dataset.ics);
  if(t.dataset.share)return compartir(t.dataset.share);
  if(t.dataset.cert)return openCert(t.dataset.cert);
  if(t.dataset.qa!=null&&quizRun&&quizRun.ans==null){const k=+t.dataset.qa;quizRun.ans=k;if(k===quizRun.qs[quizRun.i].ok)quizRun.ok++;return render()}
@@ -1359,7 +1619,7 @@ function setAuth(m){
 }
 for(const b of document.querySelectorAll('[data-auth]'))b.onclick=()=>{if(cuenta){show('app');render();return}setAuth(b.dataset.auth);show('auth')};
 $('aBack').onclick=()=>show('landing');
-$('hLogo').onclick=()=>show('landing');
+$('hLogo').onclick=()=>{if(location.hash==='#inicio'||!location.hash)window.scrollTo({top:0,behavior:'smooth'});else location.hash='#inicio'};
 $('ldGo').onclick=()=>{show('app');render()};
 $('aLogin').onclick=()=>setAuth('login');$('aSign').onclick=()=>setAuth('signup');$('aForgot').onclick=()=>setAuth('reset');
 const authMsg=m=>({'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','Email not confirmed':'Confirma tu correo antes de entrar.','Password should be at least 6 characters.':'La contraseña debe tener al menos 6 caracteres.','New password should be different from the old password.':'La nueva contraseña debe ser distinta de la anterior.'}[m]||(/rate limit/i.test(m)?'Se enviaron demasiados correos en poco tiempo. Espera una hora e inténtalo de nuevo.':/security purposes.*after (\d+) seconds/i.test(m)?'Por seguridad, espera '+m.match(/after (\d+) seconds/i)[1]+' segundos antes de volver a intentarlo.':m));

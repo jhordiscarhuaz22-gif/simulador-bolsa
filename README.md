@@ -1,4 +1,4 @@
-# Wayna Invest
+# Áurea Invest
 
 Simulador de bolsa
 

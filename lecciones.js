@@ -627,24 +627,45 @@ window.CURSOS.push(
 });
 
 // Programas: agrupan cursos y entregan certificado.
+// recursos: [título, url, fuente]. Videos específicos (no búsquedas). libros: [título, autor, por qué leerlo].
 window.PROGRAMAS = [
   { id: 'personales', titulo: 'Finanzas personales', icon: '💰', color: '#12a150', desc: 'Presupuesto, ahorro, crédito, jubilación y cómo protegerte de estafas.', cursos: ['finanzas', 'deudas', 'jubilacion', 'estafas'],
     recursos: [
-      ['Videos de educación financiera (SBS)', 'https://www.youtube.com/results?search_query=SBS+Per%C3%BA+educaci%C3%B3n+financiera+ahorro+presupuesto'],
-      ['Finanzas para ti, de la SBS', 'https://www.sbs.gob.pe/educacion-financiera/finanzas-para-ti'],
-      ['Claves para ahorrar, de la SBS', 'https://www.sbs.gob.pe/usuarios/Claves-Para-Ahorrar'],
+      ['Fascículo 1: El presupuesto', 'https://www.youtube.com/watch?v=l-MUuhd5o38', 'Educación financiera · Financiera Siembra'],
+      ['Educación financiera y ahorro seguro: claves para un futuro estable', 'https://www.youtube.com/watch?v=G-dsevhAx7s', 'Juan Carlos Chong, SBS'],
+      ['¿Cómo no mezclar las finanzas del negocio con las del hogar?', 'https://www.youtube.com/watch?v=240YNG7UN3w', 'Alfonso Villanueva, SBS'],
+      ['La SBS y la educación financiera', 'https://www.youtube.com/watch?v=7YnQyctsRYw', 'SBS'],
+      ['Finanzas para ti (portal de la SBS)', 'https://www.sbs.gob.pe/educacion-financiera/finanzas-para-ti', 'SBS'],
+    ],
+    libros: [
+      ['La psicología del dinero', 'Morgan Housel', 'Por qué nuestras decisiones con el dinero dependen más del comportamiento que de las matemáticas.'],
+      ['El hombre más rico de Babilonia', 'George S. Clason', 'Reglas simples de ahorro contadas como parábolas. Se lee en una tarde.'],
+      ['Padre rico, padre pobre', 'Robert Kiyosaki', 'La diferencia entre activos y pasivos, y por qué conviene que el dinero trabaje para ti.'],
     ] },
   { id: 'bolsa', titulo: 'Bolsa de valores', icon: '📈', color: '#2f6fb5', desc: 'Acciones, bonos, ETF, cómo invertir en el Perú, riesgo y análisis.', cursos: ['bolsa', 'bonos', 'invertir', 'estrategia', 'analisis'],
     recursos: [
-      ['Videos de la SMV sobre el mercado de valores', 'https://www.youtube.com/results?search_query=SMV+Per%C3%BA+mercado+de+valores'],
-      ['Videos de la Bolsa de Valores de Lima', 'https://www.youtube.com/results?search_query=Bolsa+de+Valores+de+Lima+c%C3%B3mo+invertir'],
-      ['Portal de educación financiera de la SMV', 'https://www.smv.gob.pe/OrientacionyEducacion/'],
-      ['Cómo invertir a través de la bolsa (SMV)', 'https://www.smv.gob.pe/OrientacionyEducacion/MercadoSecundario.aspx'],
+      ['El mercado de valores y el rol de la SMV (para escolares)', 'https://www.youtube.com/watch?v=5ZrtXQZcX-E', 'SMV'],
+      ['El mercado de valores y el rol de la SMV (con capítulos)', 'https://www.youtube.com/watch?v=1rJY_NR-OeY', 'SMV'],
+      ['Cómo invertir a través de la Bolsa de Valores de Lima', 'https://www.youtube.com/watch?v=ju86sMS5nMo', 'SMV'],
+      ['¿Qué hace la Bolsa de Valores de Lima?', 'https://www.youtube.com/watch?v=QElUmny4t40', 'Sumando Valores con la SMV'],
+      ['¿Cuál es el rol de la SMV?', 'https://www.youtube.com/watch?v=ZQf0fil9l3I', 'Sumando Valores con la SMV'],
+      ['¿Cómo orienta y educa la SMV?', 'https://www.youtube.com/watch?v=n_bMTmlzr4k', 'SMV'],
+    ],
+    libros: [
+      ['El inversor inteligente', 'Benjamin Graham', 'El clásico de la inversión en valor que formó a Warren Buffett.'],
+      ['Un paso por delante de Wall Street', 'Peter Lynch', 'Cómo encontrar buenas empresas en lo que usas todos los días.'],
+      ['El pequeño libro para invertir con sentido común', 'John C. Bogle', 'Por qué los fondos indexados de bajo costo le ganan a la mayoría.'],
     ] },
   { id: 'corporativas', titulo: 'Finanzas corporativas', icon: '🏢', color: '#5b3fd6', desc: 'Estados financieros, ratios, VAN y TIR, costo de capital y valoración de empresas.', cursos: ['estados', 'decisiones'],
     recursos: [
-      ['Videos: estados financieros explicados', 'https://www.youtube.com/results?search_query=estados+financieros+explicados+espa%C3%B1ol'],
-      ['Videos: VAN y TIR paso a paso', 'https://www.youtube.com/results?search_query=VAN+y+TIR+explicado+ejemplo'],
-      ['Estados financieros de empresas peruanas (SMV)', 'https://www.smv.gob.pe/SIMV/Frm_InformacionFinanciera?data=A70181B60967D74090DCD93C4920AA1D769614EC12'],
+      ['Los 4 estados financieros básicos', 'https://www.youtube.com/watch?v=ld8mBkF7F-Q', 'Contador Contado'],
+      ['Estado de resultados paso a paso en Excel', 'https://www.youtube.com/watch?v=yKXwLn3LZuM', 'Contador Contado'],
+      ['Cálculo de VAN y TIR en Excel', 'https://www.youtube.com/watch?v=fCLeNKZSpo0', 'Tutorial práctico'],
+      ['Estados financieros de empresas peruanas', 'https://www.smv.gob.pe/SIMV/Frm_InformacionFinanciera?data=A70181B60967D74090DCD93C4920AA1D769614EC12', 'SMV'],
+    ],
+    libros: [
+      ['Principios de finanzas corporativas', 'Brealey, Myers y Allen', 'El manual de referencia: VAN, costo de capital y estructura financiera.'],
+      ['El análisis de estados financieros', 'Benjamin Graham y Spencer Meredith', 'Cómo leer un balance y un estado de resultados como inversionista.'],
+      ['Valoración de empresas', 'McKinsey & Company (Koller, Goedhart y Wessels)', 'Cómo valorar una empresa con flujos de caja descontados.'],
     ] },
 ];
