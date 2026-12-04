@@ -416,3 +416,235 @@ window.CURSOS.splice(2, 0, {
     },
   ],
 });
+
+// ---------- Cursos nuevos ----------
+window.CURSOS.push(
+{
+  id: 'deudas',
+  titulo: 'Crédito y deudas',
+  desc: 'Usa el crédito a tu favor, no en tu contra.',
+  color: '#c2417a',
+  lecciones: [
+    {
+      id: 'tcea', titulo: 'TCEA: el costo real de un crédito', min: 3,
+      texto: [
+        'Cuando pides un préstamo o usas tu tarjeta de crédito, no solo pagas la tasa de interés: también hay comisiones, seguros y otros gastos.',
+        'La TCEA (Tasa de Costo Efectivo Anual) suma todo eso en un solo porcentaje. En el Perú, las entidades supervisadas por la SBS deben informarla.',
+        'Para comparar créditos, mira siempre la TCEA, no solo la tasa de interés ni la cuota.',
+      ],
+      ejemplo: 'Dos préstamos tienen 30 % de tasa de interés, pero uno cobra seguros más caros: su TCEA es 38 % y la del otro 33 %. El segundo es más barato.',
+      clave: 'Compara créditos por su TCEA.',
+      quiz: [
+        { q: '¿Qué incluye la TCEA?', ops: ['Solo la tasa de interés', 'Intereses, comisiones y gastos del crédito', 'Solo los seguros'], ok: 1, exp: 'La TCEA reúne todos los costos del crédito en una sola tasa anual.' },
+      ],
+    },
+    {
+      id: 'tarjeta', titulo: 'La tarjeta de crédito sin sustos', min: 3,
+      texto: [
+        'Si pagas el total de tu tarjeta antes de la fecha límite, normalmente no pagas intereses por tus compras.',
+        'Si solo pagas el mínimo, el resto de la deuda genera intereses muy altos y puede tardar años en terminar de pagarse.',
+        'Disponer de efectivo con la tarjeta suele ser de lo más caro: cobra intereses desde el primer día y una comisión adicional.',
+      ],
+      ejemplo: 'Una deuda de S/ 2 000 pagando solo el mínimo puede terminar costando bastante más que S/ 2 000 por los intereses acumulados.',
+      clave: 'Paga el total, no el mínimo.',
+      quiz: [
+        { q: '¿Qué conviene pagar cada mes de tu tarjeta?', ops: ['El pago mínimo', 'El total de la deuda del mes', 'Nada si no te alcanza'], ok: 1, exp: 'Pagando el total evitas los intereses.' },
+        { q: '¿Por qué es caro sacar efectivo con la tarjeta de crédito?', ops: ['Porque cobra comisión e intereses desde el primer día', 'Porque es gratis', 'Porque solo se puede en dólares'], ok: 0, exp: 'Las disposiciones de efectivo tienen comisión y generan intereses de inmediato.' },
+      ],
+    },
+    {
+      id: 'centralriesgos', titulo: 'Tu historial crediticio', min: 2,
+      texto: [
+        'La Central de Riesgos de la SBS registra tus deudas con bancos y financieras y si las pagas a tiempo.',
+        'Un buen historial te ayuda a conseguir créditos más baratos en el futuro, por ejemplo para un auto o una vivienda.',
+        'Se recomienda que tus cuotas de deudas no superen alrededor del 30 % de tus ingresos para no sobreendeudarte.',
+      ],
+      ejemplo: 'Si ganas S/ 2 000 al mes, procura que la suma de tus cuotas no pase de unos S/ 600.',
+      clave: 'Pagar a tiempo construye tu reputación financiera.',
+      quiz: [
+        { q: '¿Qué registra la Central de Riesgos de la SBS?', ops: ['Tus deudas y si las pagas a tiempo', 'Tus compras en bolsa', 'Tus redes sociales'], ok: 0, exp: 'Registra el comportamiento de pago de tus deudas en el sistema financiero.' },
+      ],
+    },
+  ],
+},
+{
+  id: 'jubilacion',
+  titulo: 'AFP, ONP y tu futuro',
+  desc: 'Cómo funciona el ahorro para la jubilación en el Perú.',
+  color: '#0a8a8a',
+  lecciones: [
+    {
+      id: 'afponp', titulo: 'AFP u ONP', min: 3,
+      texto: [
+        'En el Perú, si trabajas en planilla debes aportar a un sistema de pensiones: el privado (AFP) o el público (ONP).',
+        'En una AFP, tu aporte obligatorio es el 10 % de tu remuneración y va a una cuenta individual a tu nombre que se invierte. En la ONP aportas el 13 % a un fondo común.',
+        'En la AFP, lo que recibas al jubilarte depende de cuánto aportes y de la rentabilidad de las inversiones.',
+      ],
+      ejemplo: 'Si ganas S/ 2 500 y estás en una AFP, tu aporte obligatorio es de S/ 250 al mes, más la comisión y el seguro.',
+      clave: 'Tu AFP es una inversión de largo plazo a tu nombre.',
+      quiz: [
+        { q: '¿Cuál es el aporte obligatorio a una AFP?', ops: ['5 %', '10 % de tu remuneración', '25 %'], ok: 1, exp: 'El aporte obligatorio al fondo de pensiones de la AFP es el 10 % de la remuneración.' },
+      ],
+    },
+    {
+      id: 'tiposfondo', titulo: 'Los tipos de fondo de la AFP', min: 2,
+      texto: [
+        'Las AFP ofrecen fondos con distinto nivel de riesgo: del Fondo 0 (protección de capital) al Fondo 3 (más acciones, más riesgo y más rentabilidad esperada).',
+        'Mientras más joven eres, más tiempo tienes para recuperarte de las caídas, por eso muchas personas jóvenes eligen fondos con más acciones.',
+        'Al acercarte a la jubilación conviene pasar a fondos más conservadores.',
+      ],
+      ejemplo: 'Una persona de 22 años podría estar en el Fondo 2 o 3; una de 63, en el Fondo 1 o 0.',
+      clave: 'El fondo adecuado depende de tu edad y tu perfil de riesgo.',
+      quiz: [
+        { q: '¿Qué fondo de AFP tiene más riesgo?', ops: ['Fondo 0', 'Fondo 1', 'Fondo 3'], ok: 2, exp: 'El Fondo 3 invierte más en acciones: más riesgo y más rentabilidad esperada.' },
+      ],
+    },
+  ],
+},
+{
+  id: 'estados',
+  titulo: 'Estados financieros y ratios',
+  desc: 'Lee los números de una empresa como un analista.',
+  color: '#1d4e9e',
+  lecciones: [
+    {
+      id: 'eeff', titulo: 'Los tres estados financieros', min: 4,
+      texto: [
+        'El estado de situación financiera (balance) muestra lo que la empresa tiene y debe en una fecha: Activo = Pasivo + Patrimonio.',
+        'El estado de resultados muestra sus ingresos, costos y gastos en un periodo, y termina en la utilidad neta.',
+        'El estado de flujos de efectivo muestra cuánto dinero entró y salió realmente por operaciones, inversiones y financiamiento.',
+        'En el Perú, las empresas que cotizan en la BVL publican sus estados financieros bajo normas NIIF y puedes consultarlos en la web de la SMV.',
+      ],
+      ejemplo: 'Una empresa con activos de S/ 500 millones y pasivos de S/ 300 millones tiene un patrimonio de S/ 200 millones.',
+      clave: 'Activo = Pasivo + Patrimonio.',
+      quiz: [
+        { q: 'Si el activo es S/ 800 y el pasivo S/ 500, ¿cuál es el patrimonio?', ops: ['S/ 1 300', 'S/ 300', 'S/ 500'], ok: 1, exp: 'Patrimonio = Activo − Pasivo = 800 − 500 = 300.' },
+        { q: '¿Qué estado financiero muestra la utilidad neta de un periodo?', ops: ['El estado de resultados', 'El balance', 'El estado de flujos de efectivo'], ok: 0, exp: 'El estado de resultados termina en la utilidad neta.' },
+      ],
+    },
+    {
+      id: 'rentab', titulo: 'Márgenes, ROA y ROE', min: 4,
+      texto: [
+        'El margen neto es la utilidad neta dividida entre las ventas: indica cuánto gana la empresa por cada sol que vende.',
+        'El ROA (rentabilidad sobre activos) es utilidad neta entre activos totales: mide qué tan bien usa sus recursos.',
+        'El ROE (rentabilidad sobre patrimonio) es utilidad neta entre patrimonio: mide cuánto ganan los accionistas por cada sol que aportaron.',
+      ],
+      ejemplo: 'Una empresa vende S/ 1 000, gana S/ 80 y tiene un patrimonio de S/ 400. Su margen neto es 8 % y su ROE es 20 %.',
+      clave: 'Compara los ratios con empresas del mismo sector.',
+      quiz: [
+        { q: 'Utilidad neta S/ 50 y patrimonio S/ 250. ¿ROE?', ops: ['5 %', '20 %', '50 %'], ok: 1, exp: 'ROE = 50 ÷ 250 = 0,20 = 20 %.' },
+        { q: '¿Qué mide el margen neto?', ops: ['Cuánto gana por cada sol vendido', 'Cuánto debe la empresa', 'Cuántas acciones tiene'], ok: 0, exp: 'Margen neto = utilidad neta ÷ ventas.' },
+      ],
+    },
+    {
+      id: 'liquidez', titulo: 'Liquidez y endeudamiento', min: 3,
+      texto: [
+        'La liquidez corriente es el activo corriente entre el pasivo corriente: indica si la empresa puede pagar sus deudas de corto plazo. Un valor mayor a 1 suele ser una buena señal.',
+        'La prueba ácida es parecida, pero quita los inventarios, que no siempre se venden rápido.',
+        'La razón deuda/patrimonio compara lo que la empresa debe con lo que aportaron sus dueños. Mucha deuda aumenta el riesgo si caen las ventas.',
+      ],
+      ejemplo: 'Activo corriente S/ 300 y pasivo corriente S/ 200: liquidez corriente de 1,5.',
+      clave: 'Una empresa rentable también debe poder pagar sus deudas.',
+      quiz: [
+        { q: 'Activo corriente S/ 120 y pasivo corriente S/ 80. ¿Liquidez corriente?', ops: ['0,67', '1,5', '40'], ok: 1, exp: '120 ÷ 80 = 1,5.' },
+      ],
+    },
+  ],
+},
+{
+  id: 'decisiones',
+  titulo: 'Decisiones de inversión y valoración',
+  desc: 'Cómo deciden las empresas en qué invertir y cuánto valen.',
+  color: '#5b6b7a',
+  lecciones: [
+    {
+      id: 'vdt', titulo: 'El valor del dinero en el tiempo', min: 3,
+      texto: [
+        'Un sol hoy vale más que un sol dentro de un año, porque hoy puedes invertirlo y ganar intereses.',
+        'Valor futuro: VF = VP × (1 + i)^n. Valor presente: VP = VF ÷ (1 + i)^n, donde i es la tasa y n el número de periodos.',
+        'Llevar flujos futuros al presente se llama descontar y es la base para valorar proyectos y empresas.',
+      ],
+      ejemplo: 'S/ 1 000 al 10 % anual durante 2 años: VF = 1 000 × 1,1² = S/ 1 210.',
+      clave: 'El dinero tiene un costo de oportunidad.',
+      quiz: [
+        { q: '¿Cuánto valdrán S/ 100 en un año al 5 % anual?', ops: ['S/ 105', 'S/ 150', 'S/ 95'], ok: 0, exp: '100 × 1,05 = 105.' },
+      ],
+    },
+    {
+      id: 'vantir', titulo: 'VAN y TIR', min: 4,
+      texto: [
+        'El VAN (valor actual neto) suma todos los flujos de un proyecto traídos a valor presente, restando la inversión inicial.',
+        'Si el VAN es positivo, el proyecto crea valor a la tasa de descuento elegida; si es negativo, la destruye.',
+        'La TIR (tasa interna de retorno) es la tasa que hace que el VAN sea cero. Un proyecto conviene si su TIR supera el costo del capital.',
+      ],
+      ejemplo: 'Inviertes S/ 1 000 y recibes S/ 1 210 en dos años. Con una tasa del 8 %, el VAN es positivo; la TIR del proyecto es 10 %.',
+      clave: 'VAN positivo: el proyecto crea valor.',
+      quiz: [
+        { q: 'Un proyecto tiene VAN negativo. ¿Qué significa?', ops: ['Crea valor', 'No cubre el costo del capital', 'No tiene riesgo'], ok: 1, exp: 'Con VAN negativo, el proyecto rinde menos que la tasa exigida.' },
+        { q: 'Si la TIR es 15 % y el costo del capital es 10 %, el proyecto…', ops: ['Conviene', 'No conviene', 'Es indiferente'], ok: 0, exp: 'La TIR supera el costo del capital.' },
+      ],
+    },
+    {
+      id: 'wacc', titulo: 'Costo de capital y apalancamiento', min: 4,
+      texto: [
+        'Una empresa se financia con deuda (bancos, bonos) y con patrimonio (accionistas). Cada fuente tiene un costo.',
+        'El WACC (costo promedio ponderado de capital) mezcla ambos costos según su peso. Es la tasa mínima que deben rendir sus proyectos.',
+        'Usar deuda (apalancamiento) puede aumentar el ROE cuando las cosas van bien, pero también aumenta las pérdidas y el riesgo cuando van mal.',
+      ],
+      ejemplo: 'Si una empresa se financia 50 % con deuda que cuesta 6 % después de impuestos y 50 % con patrimonio que cuesta 12 %, su WACC es 9 %.',
+      clave: 'El apalancamiento amplifica ganancias y pérdidas.',
+      quiz: [
+        { q: '60 % patrimonio al 10 % y 40 % deuda al 5 % (después de impuestos). ¿WACC?', ops: ['7,5 %', '8 %', '15 %'], ok: 1, exp: '0,6 × 10 % + 0,4 × 5 % = 6 % + 2 % = 8 %.' },
+      ],
+    },
+    {
+      id: 'valoracion', titulo: '¿Cuánto vale una empresa?', min: 4,
+      texto: [
+        'Por múltiplos: comparas con empresas parecidas usando ratios como el PER o el EV/EBITDA.',
+        'Por flujo de caja descontado: proyectas los flujos de caja futuros de la empresa y los traes a valor presente con su costo de capital.',
+        'Ningún método es exacto: dependen de supuestos. Por eso los analistas publican rangos y escenarios.',
+      ],
+      ejemplo: 'Si empresas similares cotizan a un PER de 12 y tu empresa gana S/ 1 por acción, un valor de referencia sería S/ 12 por acción.',
+      clave: 'Una valoración es tan buena como sus supuestos.',
+      quiz: [
+        { q: 'Empresas similares cotizan a PER 10 y la utilidad por acción es S/ 2. ¿Valor de referencia?', ops: ['S/ 5', 'S/ 12', 'S/ 20'], ok: 2, exp: '10 × 2 = S/ 20 por acción.' },
+      ],
+    },
+    {
+      id: 'gobierno', titulo: 'Dividendos y gobierno corporativo', min: 3,
+      texto: [
+        'Con sus utilidades, una empresa puede repartir dividendos, recomprar acciones o reinvertir para crecer. La política de dividendos explica cómo decide.',
+        'El gobierno corporativo son las reglas que aseguran que la empresa se dirija pensando en todos los accionistas: directorio independiente, transparencia y trato justo a los minoritarios.',
+        'La BVL reconoce a las empresas con buenas prácticas de gobierno corporativo, algo que muchos inversionistas valoran.',
+      ],
+      ejemplo: 'Una empresa madura con pocas oportunidades de crecimiento suele repartir más dividendos que una tecnológica joven.',
+      clave: 'Buen gobierno corporativo = más confianza de los inversionistas.',
+      quiz: [
+        { q: '¿Qué busca el buen gobierno corporativo?', ops: ['Proteger a todos los accionistas y ser transparente', 'Pagar menos impuestos', 'Subir el precio de la acción cada día'], ok: 0, exp: 'Se trata de transparencia y trato justo a todos los accionistas.' },
+      ],
+    },
+  ],
+});
+
+// Programas: agrupan cursos y entregan certificado.
+window.PROGRAMAS = [
+  { id: 'personales', titulo: 'Finanzas personales', icon: '💰', color: '#12a150', desc: 'Presupuesto, ahorro, crédito, jubilación y cómo protegerte de estafas.', cursos: ['finanzas', 'deudas', 'jubilacion', 'estafas'],
+    recursos: [
+      ['Videos de educación financiera (SBS)', 'https://www.youtube.com/results?search_query=SBS+Per%C3%BA+educaci%C3%B3n+financiera+ahorro+presupuesto'],
+      ['Finanzas para ti, de la SBS', 'https://www.sbs.gob.pe/educacion-financiera/finanzas-para-ti'],
+      ['Claves para ahorrar, de la SBS', 'https://www.sbs.gob.pe/usuarios/Claves-Para-Ahorrar'],
+    ] },
+  { id: 'bolsa', titulo: 'Bolsa de valores', icon: '📈', color: '#2f6fb5', desc: 'Acciones, bonos, ETF, cómo invertir en el Perú, riesgo y análisis.', cursos: ['bolsa', 'bonos', 'invertir', 'estrategia', 'analisis'],
+    recursos: [
+      ['Videos de la SMV sobre el mercado de valores', 'https://www.youtube.com/results?search_query=SMV+Per%C3%BA+mercado+de+valores'],
+      ['Videos de la Bolsa de Valores de Lima', 'https://www.youtube.com/results?search_query=Bolsa+de+Valores+de+Lima+c%C3%B3mo+invertir'],
+      ['Portal de educación financiera de la SMV', 'https://www.smv.gob.pe/OrientacionyEducacion/'],
+      ['Cómo invertir a través de la bolsa (SMV)', 'https://www.smv.gob.pe/OrientacionyEducacion/MercadoSecundario.aspx'],
+    ] },
+  { id: 'corporativas', titulo: 'Finanzas corporativas', icon: '🏢', color: '#5b3fd6', desc: 'Estados financieros, ratios, VAN y TIR, costo de capital y valoración de empresas.', cursos: ['estados', 'decisiones'],
+    recursos: [
+      ['Videos: estados financieros explicados', 'https://www.youtube.com/results?search_query=estados+financieros+explicados+espa%C3%B1ol'],
+      ['Videos: VAN y TIR paso a paso', 'https://www.youtube.com/results?search_query=VAN+y+TIR+explicado+ejemplo'],
+      ['Estados financieros de empresas peruanas (SMV)', 'https://www.smv.gob.pe/SIMV/Frm_InformacionFinanciera?data=A70181B60967D74090DCD93C4920AA1D769614EC12'],
+    ] },
+];

@@ -1,4 +1,4 @@
-# Carhuaz Invest
+# Wayna Invest
 
 Simulador de bolsa
 

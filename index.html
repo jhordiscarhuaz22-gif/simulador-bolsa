@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carhuaz Invest</title>
+<title>Wayna Invest</title>
 <meta name="description" content="Simulador de bolsa gratis: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y tests para aprender a invertir.">
 <meta name="theme-color" content="#073b24">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Carhuaz Invest">
-<meta property="og:title" content="Carhuaz Invest · Aprende a invertir sin arriesgar ni un sol">
-<meta property="og:description" content="Simulador de bolsa gratis: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y tests. Versión beta.">
+<meta property="og:site_name" content="Wayna Invest">
+<meta property="og:title" content="Wayna Invest · Aprende a invertir sin arriesgar ni un sol">
+<meta property="og:description" content="Simulador de bolsa: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y certificados para aprender a invertir.">
 <meta property="og:image" content="https://simulador-bolsa-psi.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,12 +18,12 @@
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Carhuaz Invest">
+<meta name="apple-mobile-web-app-title" content="Wayna Invest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE a broker app for first-time investors: calm, clear, encouraging (brand: Carhuaz Invest)
+/* VOICE a broker app for first-time investors: calm, clear, encouraging (brand: Wayna Invest)
    IDEA a pocket broker like the apps they will use later: balance card, market list, order sheet
    PICTURE the portfolio value line on Inicio; the stock price chart on each detail screen
    COLOUR mint ground, deep Andean green card, green actions, gold accent; green up, red down
@@ -73,7 +73,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .ldbrand img{border-radius:9px}.ldbrand span{color:#7ef0b0;font-weight:500}
 .beta{font:700 11px Inter,sans-serif;font-style:normal;background:#f5c542;color:#3a2a00;padding:2px 7px;border-radius:999px}
 .ldnav{display:flex;gap:6px;align-items:center}
-.ldlink{background:none;border:0;color:#dff5e8;font-weight:600}
+.ldlink{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;min-height:40px;padding:0 12px;border-radius:12px}
 .ldcta{background:linear-gradient(135deg,#f5c542,#ffdf7a);color:#2b2000;border:0;font:700 17px Inter,sans-serif;min-height:52px;padding:0 24px;border-radius:14px;box-shadow:0 8px 24px rgba(245,197,66,.35)}
 .ldcta.sm{min-height:40px;font-size:15px;padding:0 14px;box-shadow:none}
 .ldcta.big{min-height:58px;font-size:19px;padding:0 32px}
@@ -124,8 +124,26 @@ details p{color:var(--soft)}
 .backl{background:none;border:0;color:var(--pink);font-weight:700;padding:0;margin-bottom:12px}
 @media(max-width:860px){.ldgrid{grid-template-columns:minmax(0,1fr)}.phone{transform:none;width:min(260px,70vw)}.feat,.steps{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:600px) and (max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.ldnav .ldlink{display:none}}
+@media(max-width:420px){.ldbrand{font-size:16px}.ldcta.sm{padding:0 10px;font-size:14px}.ldlink{padding:0 6px;font-size:14px}}
 
+/* programs, badges, certificate */
+.prog3{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;border-left:6px solid var(--c)}
+.prog3>span:last-child{display:flex;flex-direction:column;gap:2px}
+.pico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.pico.big{width:64px;height:64px;background:rgba(255,255,255,.18);flex:none}
+.phead2{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.phead2 small{color:#eef;opacity:.9}
+.prog.light{background:rgba(255,255,255,.25);margin:10px 0 4px}.prog.light i{background:#f5c542}
+.list.flat{border:0;border-radius:0;margin:0;background:none}.list.flat .item{padding:10px 0}
+.exam{border:2px solid var(--c)}
+.res{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600}
+.streak{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#ff8a3d,#e8452c);color:#fff;border:0}.streak>span{font-size:40px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bdg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;opacity:.45;filter:grayscale(1)}
+.bdg.on{opacity:1;filter:none;border-color:#c9921c;box-shadow:0 4px 14px rgba(201,146,28,.18)}
+.bdg span{font-size:30px}.bdg b{font-size:14px;line-height:1.2}.bdg small{font-size:12px;color:var(--soft);line-height:1.25}
+.homebtn{padding:0;border:0;background:none;min-height:0;display:flex}
+.confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
 /* tests, evolution, learn */
 .tcard{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit;border-left:5px solid var(--c)}
 .tico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 15%,transparent)}
@@ -314,17 +332,16 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 
 <div id="landing" hidden>
  <header class="ldtop"><div class="ldwrap">
-  <a class="ldbrand" href="#"><img src="/logo-mark.svg" alt="" width="34" height="34"><b>Carhuaz <span>Invest</span></b><em class="beta">BETA</em></a>
-  <div class="ldnav"><button type="button" class="ldlink" data-auth="login">Iniciar sesión</button><button type="button" class="ldcta sm" data-auth="signup">Crear cuenta</button></div>
+  <a class="ldbrand" href="#"><img src="/logo-mark.svg" alt="" width="34" height="34"><b>Wayna <span>Invest</span></b></a>
+  <div class="ldnav" id="ldOut"><button type="button" class="ldlink" data-auth="login">Iniciar sesión</button><button type="button" class="ldcta sm" data-auth="signup">Crear cuenta</button></div><div class="ldnav" id="ldIn" hidden><button type="button" class="ldcta sm" id="ldGo">Ir a mi cuenta →</button></div>
  </div></header>
 
  <section class="ldhero"><div class="ldwrap ldgrid">
   <div class="ldcopy">
-   <span class="pillg">Simulador gratis · versión beta</span>
+   <span class="pillg">Simulador de inversiones con precios reales</span>
    <h1>Aprende a invertir en la bolsa sin arriesgar ni un sol.</h1>
    <p class="ldlead">Recibe <b>S/ 10 000 ficticios</b>, compra acciones de Credicorp, Alicorp, Apple o Tesla con <b>precios reales</b> y mira cómo evoluciona tu inversión mientras aprendes con cursos y tests.</p>
-   <div class="ldbtns"><button type="button" class="ldcta" data-auth="signup">Empieza gratis</button><button type="button" class="ldghost" data-auth="login">Ya tengo cuenta</button></div>
-   <div class="ldmini"><span>✓ Sin tarjeta</span><span>✓ Desde el celular</span><span>✓ En español</span></div>
+   <div class="ldmini"><span>✓ Precios reales</span><span>✓ Desde el celular</span><span>✓ Cursos con certificado</span></div>
   </div>
   <div class="phone" aria-hidden="true">
    <div class="phscreen">
@@ -343,11 +360,11 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
  <section class="ldsec"><div class="ldwrap">
   <h2>Todo lo que necesitas para aprender a invertir</h2>
   <div class="feat">
-   <div class="fc" style="--c:#12a150"><span class="fi">📈</span><h3>Precios reales</h3><p>Más de 50 acciones, ETF y fondos de bonos de Lima y EE. UU., con unos 15 minutos de retraso. Y un buscador con miles más.</p></div>
+   <div class="fc" style="--c:#12a150"><span class="fi">📈</span><h3>Precios reales</h3><p>Más de 100 acciones, ETF y fondos de bonos de Lima, EE. UU. y Latinoamérica, con unos 15 minutos de retraso. Y un buscador con miles más.</p></div>
    <div class="fc" style="--c:#f5a524"><span class="fi">💰</span><h3>Dinero ficticio</h3><p>Empiezas con S/ 10 000 y puedes agregar más. Compra por cantidad o por monto en soles, con comisiones y tipo de cambio reales.</p></div>
    <div class="fc" style="--c:#2f6fb5"><span class="fi">📊</span><h3>Mira tu evolución</h3><p>Gráficos de tu cartera, rentabilidad por periodo y comparación contra el S&amp;P 500 y la bolsa peruana.</p></div>
-   <div class="fc" style="--c:#7a4bc2"><span class="fi">🎓</span><h3>Cursos cortos</h3><p>7 cursos y 23 lecciones: finanzas personales, bolsa, bonos, riesgo, análisis y cómo evitar estafas.</p></div>
-   <div class="fc" style="--c:#d3343b"><span class="fi">🧠</span><h3>Tests y niveles</h3><p>Descubre tu perfil de inversionista, pon a prueba lo que sabes y sube de nivel ganando puntos.</p></div>
+   <div class="fc" style="--c:#7a4bc2"><span class="fi">🎓</span><h3>3 programas con certificado</h3><p>Finanzas personales, Bolsa de valores y Finanzas corporativas: 36 lecciones con examen final y certificado a tu nombre.</p></div>
+   <div class="fc" style="--c:#d3343b"><span class="fi">🏆</span><h3>Logros, niveles y retos</h3><p>Descubre tu perfil de inversionista, juega el reto rápido, mantén tu racha y desbloquea insignias.</p></div>
    <div class="fc" style="--c:#0a8a8a"><span class="fi">📱</span><h3>Como una app</h3><p>Instálala en tu celular desde el navegador y úsala como Trii o Hapi, pero sin arriesgar tu dinero.</p></div>
   </div>
  </div></section>
@@ -357,27 +374,27 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
   <ol class="steps">
    <li><b>Crea tu cuenta gratis</b><span>Con tu correo, en menos de un minuto. Recibes S/ 10 000 ficticios.</span></li>
    <li><b>Arma tu cartera</b><span>Busca empresas, mira su gráfico y compra. Diversifica entre sectores y países.</span></li>
-   <li><b>Aprende y mejora</b><span>Haz los cursos, mide tu rentabilidad y compárala con el mercado.</span></li>
+   <li><b>Aprende y certifícate</b><span>Completa los programas, aprueba el examen final y descarga tu certificado.</span></li>
   </ol>
-  <div class="nums"><div><b>50+</b><span>instrumentos</span></div><div><b>7</b><span>cursos</span></div><div><b>23</b><span>lecciones</span></div><div><b>S/ 0</b><span>de costo</span></div></div>
+  <div class="nums"><div><b>100+</b><span>instrumentos</span></div><div><b>3</b><span>programas con certificado</span></div><div><b>36</b><span>lecciones</span></div><div><b>S/ 0</b><span>de costo</span></div></div>
  </div></section>
 
  <section class="ldsec"><div class="ldwrap narrow">
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Uso dinero real?</summary><p>No. Todo el dinero es ficticio. Puedes practicar sin riesgo y equivocarte todas las veces que quieras.</p></details>
   <details><summary>¿Los precios son reales?</summary><p>Sí. Son precios de mercado con unos 15 minutos de retraso. Las acciones de Lima que se negocian poco muestran su último cierre.</p></details>
-  <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es un proyecto educativo gratuito, en versión beta.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es un proyecto educativo gratuito.</p></details>
   <details><summary>¿Es una recomendación de inversión?</summary><p>No. Es una herramienta para aprender. Antes de invertir dinero real, usa un intermediario autorizado por la SMV.</p></details>
   <details><summary>¿Puedo usarlo desde el celular?</summary><p>Sí. Ábrelo desde Chrome o Safari y agrégalo a tu pantalla de inicio para usarlo como app.</p></details>
  </div></section>
 
  <section class="ldfinal"><div class="ldwrap">
   <h2>Tu primera inversión empieza hoy, sin riesgo.</h2>
-  <button type="button" class="ldcta big" data-auth="signup">Crear mi cuenta gratis</button>
+  <button type="button" class="ldcta big" data-auth="signup">Crear mi cuenta</button>
  </div></section>
 
  <footer class="ldfoot"><div class="ldwrap">
-  <span><b>Carhuaz Invest</b> · Simulador educativo en versión beta. Dinero ficticio, precios reales con retraso. No es asesoría de inversión.</span>
+  <span><b>Wayna Invest</b> · Simulador educativo. Dinero ficticio, precios reales con retraso. No es asesoría de inversión.</span>
   <a href="/terminos.html">Términos y privacidad</a>
  </div></footer>
 </div>
@@ -386,7 +403,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
   <div class="authbox">
     <button type="button" class="backl" id="aBack">← Volver</button>
     <div class="brand">
-      <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Carhuaz <span style="color:var(--pink);font-weight:500">Invest</span></h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
+      <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Wayna <span style="color:var(--pink);font-weight:500">Invest</span></h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
     </div>
     <div class="seg" role="group" aria-label="Acceso">
       <button type="button" id="aLogin" aria-pressed="true">Iniciar sesión</button>
@@ -417,7 +434,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 <div id="consent" class="center" hidden>
   <div class="authbox">
     <div class="brand"><img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Antes de seguir</h1><div class="soft small">Actualizamos nuestros términos</div></div></div>
-    <div class="card small"><p>Carhuaz Invest es un simulador educativo con dinero ficticio. No es asesoría de inversión. Guardamos tus datos solo para que la app funcione y puedes eliminar tu cuenta cuando quieras.</p><a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Leer los Términos y la Política de privacidad</a></div>
+    <div class="card small"><p>Wayna Invest es un simulador educativo con dinero ficticio. No es asesoría de inversión. Guardamos tus datos solo para que la app funcione y puedes eliminar tu cuenta cuando quieras.</p><a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Leer los Términos y la Política de privacidad</a></div>
     <div class="err" id="cErr"></div>
     <button class="pri" type="button" id="cOk">Acepto y continuar</button>
     <p style="text-align:center"><button type="button" class="ghost" id="cOut" style="color:var(--soft)">Cerrar sesión</button></p>
@@ -425,14 +442,14 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 </div>
 
 <div id="app" hidden>
-  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><img id="hLogo" src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"><h1 id="title">Inicio</h1><em class="hbeta" id="hBeta">BETA</em><a href="#perfil" class="avbtn" id="hAv" aria-label="Mi perfil"></a></div></header>
+  <header class="top"><div class="col"><button type="button" class="back" id="back" aria-label="Volver" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="hLogo" class="homebtn" aria-label="Ir a la página principal"><img src="/logo-mark.svg" alt="" width="32" height="32" style="border-radius:9px"></button><h1 id="title">Inicio</h1><a href="#perfil" class="avbtn" id="hAv" aria-label="Mi perfil"></a></div></header>
   <main><div class="col" id="view"></div></main>
   <nav class="tabs" aria-label="Secciones"><div class="col">
     <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
     <a href="#mercado" data-tab="mercado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Mercado</a>
     <a href="#cartera" data-tab="cartera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Cartera</a>
     <a href="#aprende" data-tab="aprende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Aprende</a>
-    <a href="#tests" data-tab="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Tests</a>
+    <a href="#perfil" data-tab="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
   </div></nav>
 </div>
 <div id="sheetRoot"></div>
@@ -457,6 +474,7 @@ const limaDay=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Lima'
 const D=s=>new Date(s+'T12:00:00Z');
 const dShort=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',timeZone:'UTC'});
 const dDay=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Lima'});
+const dDayShort=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Lima'});
 const dTime2=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
 const dTime=new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
 const fee=m=>Math.max(5,m*.005);
@@ -503,7 +521,7 @@ async function resizeImage(file){
 
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3200)};
-const show=id=>{for(const k of ['boot','landing','auth','newpass','consent','app'])$(k).hidden=k!==id;if(id==='landing')loadTicker();window.scrollTo(0,0)};
+const show=id=>{for(const k of ['boot','landing','auth','newpass','consent','app'])$(k).hidden=k!==id;if(id==='landing'){loadTicker();$('ldOut').hidden=!!cuenta;$('ldIn').hidden=!cuenta;for(const b of document.querySelectorAll('#landing [data-auth]'))if(b.closest('.ldfinal'))b.textContent=cuenta?'Ir a mi cuenta':'Crear mi cuenta'}window.scrollTo(0,0)};
 
 /* ---------- market ---------- */
 const stock=tk=>mkt&&mkt.items[tk];
@@ -662,11 +680,11 @@ function glosList(q){
  return L.length?`<div class="card">${L.map(([t,d])=>`<div class="gl"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`:'<div class="card empty">No encontramos ese término.</div>';
 }
 function compartir(kind){
- let text='Estoy aprendiendo a invertir en la bolsa con Carhuaz Invest: precios reales y dinero ficticio. ¡Pruébalo gratis!';
- if(kind==='cartera'&&cuenta){const g=valor()-cuenta.capital;text=`Mi cartera en Carhuaz Invest va ${pct(g/cuenta.capital)} (${sgn(g)}) invirtiendo con dinero ficticio y precios reales. ¿Me ganas? 📈`}
- if(kind==='quiz'&&quizRun){text=`Saqué ${quizRun.ok}/${quizRun.qs.length} en el test de inversiones de Carhuaz Invest. ¿Cuánto sacas tú? 🧠`}
+ let text='Estoy aprendiendo a invertir en la bolsa con Wayna Invest: precios reales y dinero ficticio. ¡Pruébalo gratis!';
+ if(kind==='cartera'&&cuenta){const g=valor()-cuenta.capital;text=`Mi cartera en Wayna Invest va ${pct(g/cuenta.capital)} (${sgn(g)}) invirtiendo con dinero ficticio y precios reales. ¿Me ganas? 📈`}
+ if(kind==='quiz'&&quizRun){text=`Saqué ${quizRun.ok}/${quizRun.qs.length} en el test de inversiones de Wayna Invest. ¿Cuánto sacas tú? 🧠`}
  const url=location.origin;
- if(navigator.share){navigator.share({title:'Carhuaz Invest',text,url}).catch(()=>{});return}
+ if(navigator.share){navigator.share({title:'Wayna Invest',text,url}).catch(()=>{});return}
  window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');
 }
 let tickerLoaded=false;
@@ -676,8 +694,76 @@ async function loadTicker(){
   const html=it.map(s=>{const c=s.price/s.prev-1;return `<span><b>${esc(s.id)}</b>${s.cur==='USD'?'US$ ':'S/ '}${fmt.format(s.price)} <span class="${c>=0?'u':'d'}">${c>=0?'▲':'▼'} ${fmt.format(Math.abs(c)*100)}%</span></span>`}).join('');
   $('tk').innerHTML=html+html;}catch(e){$('tk').parentElement.hidden=true}
 }
+const PROGS=window.PROGRAMAS||[];
+function progStats(p){const ls=p.cursos.flatMap(cid=>(CURSOS.find(c=>c.id===cid)||{lecciones:[]}).lecciones);const done=ls.filter(l=>prog.has(l.id)).length;return {total:ls.length,done,qs:ls.reduce((a,l)=>a+l.quiz.length,0),cert:done===ls.length&&prog.has('test:exam-'+p.id)}}
+const diasKey=()=>'ci-dias-'+(user&&user.id);
+function marcarDia(){try{const d=new Set(JSON.parse(localStorage.getItem(diasKey())||'[]'));d.add(limaDay(Date.now()));localStorage.setItem(diasKey(),JSON.stringify([...d].sort().slice(-400)))}catch(e){}}
+function diasList(){try{return JSON.parse(localStorage.getItem(diasKey())||'[]')}catch(e){return []}}
+function racha(){const s=new Set(diasList());let n=0,t=Date.now();if(!s.has(limaDay(t)))t-=864e5;while(s.has(limaDay(t))){n++;t-=864e5}return n}
+function rachaMax(){const a=diasList();let best=0,cur=0,prev=null;for(const d of a){const t=Date.parse(d+'T12:00:00Z');cur=prev!=null&&t-prev<=864e5*1.1?cur+1:1;best=Math.max(best,cur);prev=t}return best}
+function logros(){
+ const tb=testBest(),hp=held(),secs=new Set(hp.map(p=>stock(p.tk).sec)),cats=new Set(hp.map(p=>stock(p.tk).cat)),r=Math.max(racha(),rachaMax());
+ return [
+  {icon:'🛒',t:'Primera compra',d:'Compraste tu primera acción',ok:ops.some(o=>o.tipo==='compra')},
+  {icon:'🧺',t:'Diversificado',d:'Inviertes en 4 sectores o más',ok:secs.size>=4},
+  {icon:'🌎',t:'Inversionista global',d:'Tienes inversiones en Lima y en el extranjero',ok:cats.has('lima')&&[...cats].some(c=>c!=='lima')},
+  {icon:'💚',t:'En verde',d:'Tu cuenta vale más de lo que aportaste',ok:valor()>+cuenta.capital+0.01},
+  {icon:'📘',t:'Primera lección',d:'Completaste tu primera lección',ok:lessonsDone()>=1},
+  {icon:'🎓',t:'Estudioso',d:'Completaste 10 lecciones',ok:lessonsDone()>=10},
+  {icon:'🏅',t:'Certificado',d:'Terminaste un programa completo',ok:PROGS.some(p=>progStats(p).cert)},
+  {icon:'⚡',t:'Reto perfecto',d:'10 de 10 en el reto rápido',ok:!!(tb.rapido&&tb.rapido.best===10)},
+  {icon:'🧭',t:'Te conoces',d:'Hiciste el test de perfil de riesgo',ok:!!cuenta.riesgo_perfil},
+  {icon:'🪪',t:'Perfil completo',d:'Pusiste tu foto y tus datos',ok:!!(cuenta.avatar_url&&cuenta.apellidos)},
+  {icon:'🔥',t:'Racha de 3 días',d:'Entraste 3 días seguidos',ok:r>=3},
+  {icon:'🚀',t:'Racha de 7 días',d:'Entraste 7 días seguidos',ok:r>=7},
+ ];
+}
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
+ const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),cols=['#12a150','#f5c542','#2f6fb5','#d3343b','#7a4bc2','#7ef0b0'];
+ const P=Array.from({length:140},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6}));
+ let f=0;const tick=()=>{x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++f<110)requestAnimationFrame(tick);else c.remove()};tick();
+}
+const certCode=pid=>{let h=7;for(const ch of user.id+pid)h=(h*31+ch.charCodeAt(0))>>>0;return 'WI-'+pid.slice(0,3).toUpperCase()+'-'+h.toString(36).toUpperCase().slice(0,6)};
+function drawCert(pid){
+ const p=PROGS.find(x=>x.id===pid),tb=testBest(),ex=tb['exam-'+pid];
+ const nombre=[cuenta.nombre,cuenta.apellidos].filter(Boolean).join(' ')||user.email;
+ const fecha=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Lima'}).format(ex&&ex.fecha?new Date(ex.fecha):new Date());
+ const c=document.createElement('canvas');c.width=1600;c.height=1130;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1600,1130);g.addColorStop(0,'#fbfdf9');g.addColorStop(1,'#eef7f1');x.fillStyle=g;x.fillRect(0,0,1600,1130);
+ x.strokeStyle='#0f7a45';x.lineWidth=18;x.strokeRect(40,40,1520,1050);x.strokeStyle='#c9921c';x.lineWidth=3;x.strokeRect(70,70,1460,990);
+ x.fillStyle='#073b24';x.fillRect(70,70,1460,150);
+ x.fillStyle='#f5c542';x.beginPath();x.moveTo(140,190);x.lineTo(185,145);x.lineTo(215,170);x.lineTo(270,110);x.lineWidth=10;x.strokeStyle='#f5c542';x.stroke();
+ x.fillStyle='#fff';x.font='700 54px Arial';x.textAlign='left';x.fillText('Wayna',300,165);const ww=x.measureText('Wayna ').width;x.fillStyle='#7ef0b0';x.font='400 54px Arial';x.fillText('Invest',300+ww,165);
+ x.textAlign='center';x.fillStyle='#0f7a45';x.font='700 34px Arial';x.fillText('CERTIFICADO DE FINALIZACIÓN',800,320);
+ x.fillStyle='#4d6b5c';x.font='28px Arial';x.fillText('Se otorga el presente certificado a',800,390);
+ x.fillStyle='#0b2e1f';let fs=76;x.font=`700 ${fs}px Georgia`;while(x.measureText(nombre).width>1300&&fs>40){fs-=4;x.font=`700 ${fs}px Georgia`}x.fillText(nombre,800,490);
+ x.strokeStyle='#c9921c';x.lineWidth=2;x.beginPath();x.moveTo(350,525);x.lineTo(1250,525);x.stroke();
+ x.fillStyle='#4d6b5c';x.font='28px Arial';x.fillText('por haber completado satisfactoriamente el programa',800,590);
+ x.fillStyle=p.color;x.font='700 60px Arial';x.fillText(p.titulo,800,680);
+ const nL=progStats(p).total;x.fillStyle='#4d6b5c';x.font='26px Arial';x.fillText(`${nL} lecciones y examen final aprobado${ex?` (${ex.best}/${ex.total})`:''}`,800,740);
+ x.beginPath();x.arc(800,880,78,0,Math.PI*2);x.fillStyle='#c9921c';x.fill();x.beginPath();x.arc(800,880,62,0,Math.PI*2);x.fillStyle='#f5c542';x.fill();x.fillStyle='#5a4200';x.font='700 54px Arial';x.fillText('★',800,900);
+ x.textAlign='left';x.fillStyle='#0b2e1f';x.font='26px Arial';x.fillText(fecha,160,900);x.fillStyle='#4d6b5c';x.font='22px Arial';x.fillText('Fecha',160,935);
+ x.textAlign='right';x.fillStyle='#0b2e1f';x.font='26px Arial';x.fillText(certCode(pid),1440,900);x.fillStyle='#4d6b5c';x.font='22px Arial';x.fillText('Código del certificado',1440,935);
+ x.textAlign='center';x.fillStyle='#4d6b5c';x.font='20px Arial';x.fillText('Wayna Invest · Simulador educativo de inversiones · Certificado de participación sin valor académico oficial',800,1030);
+ return c;
+}
+function openCert(pid){
+ const c=drawCert(pid),url=c.toDataURL('image/png'),p=PROGS.find(x=>x.id===pid);
+ order={kind:'cert'};
+ $('sheetRoot').innerHTML=`<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="Tu certificado"><div class="grab"></div>
+  <h2>🏅 ¡Felicitaciones!</h2><p class="small">Terminaste el programa <b>${esc(p.titulo)}</b>.</p>
+  <img src="${url}" alt="Certificado de ${esc(p.titulo)}" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+  ${cuenta.apellidos?'':'<p class="small soft">¿Falta tu apellido? <a href="#datos" style="color:var(--pink);font-weight:700">Completa tus datos</a> y vuelve a abrirlo.</p>'}
+  <div class="actions" style="margin-top:12px"><a class="act main" href="${url}" download="Certificado-${esc(p.titulo.replace(/\s+/g,'-'))}.png">Descargar</a><button type="button" class="act" id="certShare">Compartir</button></div>
+  <button type="button" class="ghost" id="ok0" style="width:100%;color:var(--soft)">Cerrar</button></div></div>`;
+ $('ok0').onclick=closeSheet;$('veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
+ $('certShare').onclick=()=>c.toBlob(async b=>{const f=new File([b],'certificado.png',{type:'image/png'});const text=`¡Terminé el programa ${p.titulo} en Wayna Invest! 🎓`;try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else if(navigator.share)await navigator.share({text,url:location.origin});else window.open('https://wa.me/?text='+encodeURIComponent(text+' '+location.origin),'_blank','noopener')}catch(e){}});
+ confetti();
+}
 const nextLesson=()=>LECC.find(l=>!prog.has(l.id));
-const CATINFO={bonos:'Fondos que reúnen cientos de bonos. Su precio sube cuando bajan las tasas de interés y baja cuando suben. Suelen moverse menos que las acciones y pagan intereses mensuales.',etf:'Un ETF es un fondo que compras como una acción y que contiene muchas empresas a la vez: diversificas con una sola compra.',eeuu:'Empresas de la bolsa de Nueva York. Cotizan en dólares: tu resultado también depende del tipo de cambio.',lima:'Principales empresas que cotizan en la Bolsa de Valores de Lima.'};
+const CATINFO={bonos:'Fondos que reúnen cientos de bonos. Su precio sube cuando bajan las tasas de interés y baja cuando suben. Suelen moverse menos que las acciones y pagan intereses mensuales.',etf:'Un ETF es un fondo que compras como una acción y que contiene muchas empresas a la vez: diversificas con una sola compra.',eeuu:'Empresas de la bolsa de Nueva York. Cotizan en dólares: tu resultado también depende del tipo de cambio.',lima:'Principales empresas que cotizan en la Bolsa de Valores de Lima. Las que se negocian poco muestran su último cierre.',latam:'Grandes empresas de Latinoamérica que cotizan en Nueva York, en dólares.'};
 function marketList(){
  const all=Object.values(mkt.items).filter(s=>s.price);
  if(mq){
@@ -724,7 +810,7 @@ const screens={
   after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();if(r)s._data={vals:r.vals,labs:r.labs,dark:true}}};
  },
  mercado(){
-  const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['etf','ETF'],['bonos','Bonos'],['mias','Mis inversiones']];
+  const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['latam','Latinoamérica'],['etf','ETF'],['bonos','Bonos'],['mias','Mis inversiones']];
   return {title:'Mercado',html:`${statusLine()}
   <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Busca una empresa, ticker o fondo" value="${esc(mq)}" autocomplete="off" enterkeyhint="search" aria-label="Buscar"></div>
   <div class="chips" role="group" aria-label="Categoría" id="mcats" ${mq?'hidden':''}>${CATS.map(([k,l])=>`<button type="button" data-mcat="${k}" aria-pressed="${mcat===k}">${l}</button>`).join('')}</div>
@@ -747,6 +833,8 @@ const screens={
   return {title:esc(s.tk),back:true,html:`<div class="withdock">
   <div class="card dhead">
    <div class="soft small">${esc(s.nm)} · ${esc(s.sec)}</div>
+   ${s.cur==='USD'&&s.cat==='lima'&&!/\d$/.test(s.id)?'<p class="pdate" style="margin:4px 0 0">Precio en la Bolsa de Nueva York. En la BVL cotiza en dólares y su precio puede variar un poco.</p>':''}
+   ${s.cat==='lima'&&/\d$/.test(s.id)&&s.time?`<p class="pdate" style="margin:4px 0 0">Cierre de la BVL del ${esc(dDayShort.format(new Date(s.time*1000)))}.</p>`:''}
    ${CATINFO[s.cat]&&s.cat!=='lima'?`<p class="soft small" style="margin:4px 0 0">${esc(CATINFO[s.cat])}</p>`:''}
    <div class="big">${money(s.price,s.cur)}</div>
    ${s.time&&Date.now()/1000-s.time>4*86400?`<div class="pdate">Último cierre: ${esc(dTime2.format(new Date(s.time*1000)))} · se negocia poco</div>`:''}
@@ -776,7 +864,7 @@ const screens={
   const v=valor(),hp=held(),inv=hp.reduce((a,p)=>a+p.cantidad*pSol(stock(p.tk)),0),costo=hp.reduce((a,p)=>a+ +p.costo,0);
   const nr=inv-costo,re=realizado(),tot=v-cuenta.capital,cash=+cuenta.efectivo;
   const parts=hp.map(p=>{const s=stock(p.tk),val=p.cantidad*pSol(s);return {tk:p.tk,nm:s.nm,cat:s.cat,val,g:val-p.costo,gp:(val-p.costo)/p.costo,q:p.cantidad,costo:+p.costo}}).sort((a,b)=>b.val-a.val);
-  const TIPOS={lima:['Acciones de Lima','#12a150'],eeuu:['Acciones de EE. UU.','#2f6fb5'],etf:['ETF','#7a4bc2'],bonos:['Bonos','#d97706'],otros:['Otras','#5b6b7a']};
+  const TIPOS={lima:['Acciones de Lima','#12a150'],eeuu:['Acciones de EE. UU.','#2f6fb5'],latam:['Latinoamérica','#c2417a'],etf:['ETF','#7a4bc2'],bonos:['Bonos','#d97706'],otros:['Otras','#5b6b7a']};
   const byT={};for(const x of parts){const k=TIPOS[x.cat]?x.cat:'otros';byT[k]=(byT[k]||0)+x.val}
   const tseg=[...Object.entries(byT).map(([k,val])=>({l:TIPOS[k][0],c:TIPOS[k][1],val})),{l:'Efectivo',c:'#b9cfc2',val:cash}].filter(x=>x.val>0);
   const best=parts.length?[...parts].sort((a,b)=>b.gp-a.gp)[0]:null,worst=parts.length>1?[...parts].sort((a,b)=>a.gp-b.gp)[0]:null;
@@ -866,34 +954,25 @@ const screens={
     if(crange<9999){const cut=limaDay(Date.now()-crange*864e5);let i=labs.findIndex(d=>d>=cut);if(i>0&&labs.length-i>=2){vals=vals.slice(i);labs=labs.slice(i)}}
     sv._data={vals,labs,dark:true}}};
  },
- tests(){
-  const L=nivel(),best=testBest();
-  const rp=cuenta.riesgo_perfil;
-  return {title:'Tests',html:`
-  ${levelCard(L)}
-  <div class="sec"><h2 style="margin:0">Conócete como inversionista</h2></div>
-  <a class="card tcard" href="#riesgo" style="--c:#d97706"><span class="tico">🧭</span><span><h3>Test de perfil de riesgo</h3><span class="soft small">${rp?`Tu perfil: <b>${esc(rp)}</b> · toca para ver o repetir`:'8 preguntas · descubre si eres conservador, moderado o arriesgado'}</span></span><span class="tpts">${rp?'✓':'+20 pts'}</span></a>
-  <div class="sec"><h2 style="margin:0">Pon a prueba lo que sabes</h2></div>
-  <a class="card tcard" href="#quiz/rapido" style="--c:#7a4bc2"><span class="tico">⚡</span><span><h3>Quiz rápido</h3><span class="soft small">10 preguntas al azar de todos los cursos${best.rapido?` · tu mejor puntaje: <b>${best.rapido.best}/10</b>`:''}</span></span><span class="tpts">+3 pts c/u</span></a>
-  <div class="sec" style="display:block"><h2 style="margin:0">Exámenes por curso</h2><span class="soft small">Aprueba con 80 % y gana 30 puntos por curso</span></div>
-  <div class="tgrid">${CURSOS.map(c=>{const n=c.lecciones.reduce((a,l)=>a+l.quiz.length,0),b=best[c.id],ok=prog.has('test:'+c.id);return `<a class="tmini" href="#quiz/${c.id}" style="--c:${c.color}"><span class="tbadge">${ok?'✓ Aprobado':n+' preguntas'}</span><b>${esc(c.titulo)}</b><span class="soft small">${b?`Mejor: ${b.best}/${b.total}`:'Sin intentar'}</span></a>`}).join('')}</div>
-  <p class="note">Los tests son educativos. El de perfil de riesgo es un ejemplo de los que te harán los intermediarios reales.</p>`};
- },
+ tests(){return screens.aprende()},
  quiz(id){
   if(!quizRun||quizRun.id!==id){
    let qs;
    if(id==='rapido'){qs=shuffle(LECC.flatMap(l=>l.quiz.map(q=>({...q,from:l.titulo})))).slice(0,10)}
-   else{const c=CURSOS.find(x=>x.id===id);if(!c)return screens.tests();qs=c.lecciones.flatMap(l=>l.quiz.map(q=>({...q,from:l.titulo})))}
+   else if(id.startsWith('exam-')){const pg=PROGS.find(x=>'exam-'+x.id===id);if(!pg)return screens.aprende();qs=shuffle(pg.cursos.flatMap(cid=>CURSOS.find(c=>c.id===cid).lecciones.flatMap(l=>l.quiz.map(q=>({...q,from:l.titulo}))))).slice(0,15)}
+   else{const c=CURSOS.find(x=>x.id===id);if(!c)return screens.aprende();qs=c.lecciones.flatMap(l=>l.quiz.map(q=>({...q,from:l.titulo})))}
    quizRun={id,qs,i:0,ok:0,ans:null,done:false};
   }
-  const R=quizRun,name=id==='rapido'?'Quiz rápido':CURSOS.find(x=>x.id===id).titulo,col=id==='rapido'?'#7a4bc2':CURSOS.find(x=>x.id===id).color;
+  const R=quizRun,pg=PROGS.find(x=>'exam-'+x.id===id),cc=CURSOS.find(x=>x.id===id);
+  const name=id==='rapido'?'Reto rápido':pg?'Examen: '+pg.titulo:cc.titulo,col=id==='rapido'?'#7a4bc2':pg?pg.color:cc.color;
   if(R.done){
    const pc=R.ok/R.qs.length,msg=pc>=.9?'¡Excelente! Dominas el tema.':pc>=.8?'¡Aprobado! Muy bien.':pc>=.5?'Vas bien. Repasa las lecciones y vuelve a intentarlo.':'Repasa las lecciones de Aprende y vuelve a intentarlo.';
    return {title:esc(name),back:true,html:`<div class="card" style="text-align:center">
     <svg class="ring big" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--hi)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${pc*314.16} 400" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">${R.ok}/${R.qs.length}</text><text x="60" y="80" text-anchor="middle" font-size="13" fill="var(--soft)">${Math.round(pc*100)} %</text></svg>
     <h2 style="margin:10px 0 4px">${msg}</h2>${R.newPts?`<p class="ok" style="font-size:16px">+${R.newPts} puntos</p>`:''}
     <div class="actions" style="margin-top:14px"><button type="button" class="act main" id="qAgain">Intentar de nuevo</button><button type="button" class="act" data-share="quiz">Compartir</button></div>
-    <a href="#tests" style="color:var(--pink);font-weight:700">Volver a Tests</a></div>`};
+    ${pg&&R.ok/R.qs.length>=.8?(progStats(pg).cert?`<button type="button" class="pri" data-cert="${pg.id}" style="margin-bottom:12px;background:#c9921c;border-color:#c9921c">🏅 Ver mi certificado</button>`:`<p class="small">¡Aprobaste! Completa todas las lecciones del programa para recibir tu certificado.</p>`):''}
+    <a href="${pg?'#programa/'+pg.id:'#aprende'}" style="color:var(--pink);font-weight:700">Volver</a></div>`};
   }
   const q=R.qs[R.i];
   return {title:esc(name),back:true,html:`<div class="card">
@@ -908,16 +987,49 @@ const screens={
   return {title:'Glosario',back:true,html:`<div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Busca un término: ETF, dividendo, PER…" autocomplete="off" aria-label="Buscar en el glosario"></div><div id="glist">${glosList('')}</div>`};
  },
  aprende(){
-  const total=LECC.length,done=LECC.filter(l=>prog.has(l.id)).length;
+  const L=nivel(),tb=testBest();
   return {title:'Aprende',html:`
-  ${levelCard(nivel())}
+  ${levelCard(L)}
   <div class="card dato"><b>💡 Dato del día</b><p style="margin:6px 0 0">${esc(datoHoy())}</p></div>
-  <div class="actions"><a href="#glosario" class="act">📖 Glosario</a><a href="#tests" class="act main">🧠 Ir a Tests</a></div>
-  <div class="card"><h2 style="margin-bottom:4px">Tu avance en los cursos</h2><div class="soft small">${done} de ${total} lecciones completadas · cada lección suma 10 puntos</div><div class="prog"><i style="width:${done/total*100}%"></i></div></div>
-  ${CURSOS.map(c=>{const n=c.lecciones.length,k=c.lecciones.filter(l=>prog.has(l.id)).length,a=k/n*2*Math.PI*21;return `<a class="card course" href="#curso/${c.id}">
-   <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--hi)" stroke-width="6"/><circle cx="26" cy="26" r="21" fill="none" stroke="${c.color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${a} 200" transform="rotate(-90 26 26)"/><text x="26" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${k}/${n}</text></svg>
-   <span><h3>${esc(c.titulo)}</h3><span class="soft small">${esc(c.desc)}</span></span></a>`}).join('')}
+  <div class="sec"><h2 style="margin:0">Tus programas</h2></div>
+  ${PROGS.map(p=>{const st=progStats(p);return `<a class="card prog3" href="#programa/${p.id}" style="--c:${p.color}">
+   <span class="pico">${p.icon}</span>
+   <span><h3>${esc(p.titulo)}</h3><span class="soft small">${st.done} de ${st.total} lecciones · ${p.cursos.length} cursos</span>
+   <span class="prog"><i style="width:${st.done/st.total*100}%;background:${p.color}"></i></span>
+   <span class="small" style="font-weight:700;color:${p.color}">${st.cert?'🏅 Certificado obtenido':st.done===st.total?'Listo para el examen final':'Continuar'}</span></span></a>`}).join('')}
+  <div class="sec"><h2 style="margin:0">Practica y juega</h2></div>
+  <div class="tgrid">
+   <a class="tmini" href="#quiz/rapido" style="--c:#7a4bc2"><span class="tbadge">⚡ 10 preguntas</span><b>Reto rápido</b><span class="soft small">${tb.rapido?`Mejor: ${tb.rapido.best}/10`:'Preguntas al azar'}</span></a>
+   <a class="tmini" href="#riesgo" style="--c:#d97706"><span class="tbadge">🧭 8 preguntas</span><b>Tu perfil de inversionista</b><span class="soft small">${cuenta.riesgo_perfil?esc(cuenta.riesgo_perfil):'Descúbrelo'}</span></a>
+   <a class="tmini" href="#glosario" style="--c:#0a8a8a"><span class="tbadge">📖 ${(window.GLOSARIO||[]).length} términos</span><b>Glosario</b><span class="soft small">Busca cualquier palabra</span></a>
+   <a class="tmini" href="#logros" style="--c:#c9921c"><span class="tbadge">🏆 ${logros().filter(x=>x.ok).length} de ${logros().length}</span><b>Tus logros</b><span class="soft small">Insignias y racha</span></a>
+  </div>
   <p class="note">Contenido educativo general. No es asesoría financiera personalizada.</p>`};
+ },
+ programa(id){
+  const p=PROGS.find(x=>x.id===id);if(!p)return screens.aprende();
+  const st=progStats(p),tb=testBest(),ex=tb['exam-'+p.id];
+  return {title:esc(p.titulo),back:true,html:`
+  <div class="phead2" style="--c:${p.color}"><span class="pico big">${p.icon}</span><div><h1 style="font-size:26px;color:#fff">${esc(p.titulo)}</h1><p style="margin:4px 0 0;color:#eef">${esc(p.desc)}</p>
+   <div class="prog light"><i style="width:${st.done/st.total*100}%"></i></div><small>${st.done} de ${st.total} lecciones completadas</small></div></div>
+  <div class="sec"><h2 style="margin:0">Temario</h2></div>
+  ${p.cursos.map((cid,ci)=>{const c=CURSOS.find(x=>x.id===cid);return `<div class="card"><div class="soft small" style="font-weight:700;color:${c.color}">Módulo ${ci+1}</div><h3 style="margin:2px 0 8px">${esc(c.titulo)}</h3>
+   <div class="list flat">${c.lecciones.map((l,i)=>`<a class="item" href="#leccion/${l.id}"><span class="logo" style="background:${prog.has(l.id)?'var(--up)':c.color};width:36px;height:36px">${prog.has(l.id)?'✓':i+1}</span><span><span class="t">${esc(l.titulo)}</span><span class="s">${l.min} min · ${l.quiz.length} ${l.quiz.length>1?'preguntas':'pregunta'}</span></span><span class="r soft">›</span></a>`).join('')}</div></div>`}).join('')}
+  <div class="card exam" style="--c:${p.color}"><h2>🎓 Examen final</h2>
+   <p class="small">${Math.min(15,st.qs)} preguntas de todo el programa. Aprueba con 80 % ${st.done<st.total?'y completa todas las lecciones ':''}para obtener tu certificado.</p>
+   ${ex?`<p class="small"><b>Tu mejor resultado:</b> ${ex.best}/${ex.total}</p>`:''}
+   <a class="pri" href="#quiz/exam-${p.id}" style="display:flex;align-items:center;justify-content:center;border-radius:12px;text-decoration:none;font-weight:700;background:${p.color};border-color:${p.color}">${ex?'Volver a rendir el examen':'Rendir examen final'}</a>
+   ${st.cert?`<button type="button" class="act" data-cert="${p.id}" style="width:100%;margin-top:10px">🏅 Ver mi certificado</button>`:''}
+  </div>
+  <div class="card"><h2>🎬 Videos y recursos</h2><p class="soft small">Material gratuito de fuentes oficiales para profundizar.</p>
+   ${p.recursos.map(([t,u])=>`<a class="res" href="${u}" target="_blank" rel="noopener"><span>${/youtube/.test(u)?'▶️':'🔗'}</span><span>${esc(t)}</span><span class="soft">↗</span></a>`).join('')}</div>`};
+ },
+ logros(){
+  const Ls=logros(),r=racha();
+  return {title:'Tus logros',back:true,html:`
+  <div class="card streak"><span>🔥</span><div><b>${r} ${r===1?'día':'días'} de racha</b><p class="small" style="margin:0">Entra cada día para mantenerla. Tu mejor racha: ${rachaMax()} ${rachaMax()===1?'día':'días'}.</p></div></div>
+  <div class="card"><h2>🏅 Certificados</h2>${PROGS.map(p=>{const st=progStats(p);return `<div class="item" style="padding:10px 0"><span class="logo" style="background:${st.cert?p.color:'var(--line)'}">${p.icon}</span><span><span class="t">${esc(p.titulo)}</span><span class="s">${st.cert?'Obtenido':`${st.done} de ${st.total} lecciones${prog.has('test:exam-'+p.id)?' · examen aprobado':''}`}</span></span>${st.cert?`<button type="button" class="act" data-cert="${p.id}" style="min-height:40px">Ver</button>`:`<a href="#programa/${p.id}" class="soft">›</a>`}</div>`}).join('')}</div>
+  <div class="badges">${Ls.map(x=>`<div class="bdg ${x.ok?'on':''}"><span>${x.icon}</span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div>`).join('')}</div>`};
  },
  curso(id){
   const c=CURSOS.find(x=>x.id===id);if(!c)return screens.aprende();
@@ -956,6 +1068,7 @@ const screens={
    <div class="stat"><small>Nivel</small><b>${esc(nivel().name)}</b><small class="soft">${nivel().xp} puntos</small></div>
   </div>
   <div class="list menu">
+   <a href="#logros"><span class="mic">🏆</span><span><span class="t">Logros y certificados</span><span class="s">${logros().filter(x=>x.ok).length} de ${logros().length} insignias · ${PROGS.filter(p=>progStats(p).cert).length} certificados · 🔥 ${racha()} días</span></span><span class="soft">›</span></a>
    <a href="#datos"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><span class="t">Mis datos personales</span><span class="s">${filled} de 8 datos completados</span></span><span class="soft">›</span></a>
    <a href="#riesgo"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-6"/></svg></span><span><span class="t">Test de perfil de riesgo</span><span class="s">${pf?'Tu perfil: '+esc(pf)+' · repetir test':'Descubre qué tipo de inversionista eres'}</span></span><span class="soft">›</span></a>
    <a href="#seguridad"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><span class="t">Seguridad y contraseña</span><span class="s">Cambiar tu contraseña</span></span><span class="soft">›</span></a>
@@ -966,7 +1079,7 @@ const screens={
   <div class="list menu"><a href="/terminos.html" target="_blank" rel="noopener"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></span><span><span class="t">Términos y privacidad</span><span class="s">Cómo usamos tus datos</span></span><span class="soft">›</span></a>
    <a href="#eliminar"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><span class="t">Eliminar mi cuenta</span><span class="s">Borra tus datos de forma permanente</span></span><span class="soft">›</span></a></div>
   <div class="list menu"><button type="button" class="mi" id="pOut"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="t" style="color:var(--dn)">Cerrar sesión</span><span></span></button></div>
-  <p class="note">Carhuaz Invest es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
+  <p class="note">Wayna Invest es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
  },
  datos(){
   const v=k=>esc(cuenta[k]||'');
@@ -1044,12 +1157,12 @@ function render(){
  const h=(location.hash||'#inicio').slice(1),[name,arg]=h.split('/');
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
- $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hBeta').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
- const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'tests',perfil:'',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
+ $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
+ const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'aprende',programa:'aprende',logros:'aprende',tests:'aprende',datos:'perfil',riesgo:'perfil',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
- document.title=($('title').textContent||'Inicio')+' · Carhuaz Invest';
+ document.title=($('title').textContent||'Inicio')+' · Wayna Invest';
 }
 addEventListener('hashchange',()=>{closeSheet();if(quizRun&&quizRun.done&&!location.hash.startsWith('#quiz/'))quizRun=null;render()});
 $('back').addEventListener('click',()=>history.length>1?history.back():(location.hash='#inicio'));
@@ -1153,6 +1266,7 @@ $('view').addEventListener('click',async e=>{
  if(t.dataset.range){range=+t.dataset.range;return render()}
  if(t.dataset.mcat){mcat=t.dataset.mcat;return render()}
  if(t.dataset.share)return compartir(t.dataset.share);
+ if(t.dataset.cert)return openCert(t.dataset.cert);
  if(t.dataset.qa!=null&&quizRun&&quizRun.ans==null){const k=+t.dataset.qa;quizRun.ans=k;if(k===quizRun.qs[quizRun.i].ok)quizRun.ok++;return render()}
  if(t.id==='qNext'){quizRun.i++;quizRun.ans=null;if(quizRun.i>=quizRun.qs.length){quizRun.done=true;saveQuiz()}return render()}
  if(t.id==='qAgain'){const id=quizRun.id;quizRun=null;location.hash='#quiz/'+id;return render()}
@@ -1172,7 +1286,7 @@ $('view').addEventListener('click',async e=>{
   const id=location.hash.split('/')[1],l=LECC.find(x=>x.id===id),st=quizState[id]||(quizState[id]={});
   st[+t.dataset.q]=+t.dataset.o;
   const all=l.quiz.every((q,i)=>st[i]===q.ok);
-  if(all&&!prog.has(id)){prog.add(id);const r=await sb.from('progreso').upsert({user_id:user.id,leccion:id},{onConflict:'user_id,leccion',ignoreDuplicates:true});if(r.error)console.warn(r.error);toast('¡Lección completada!')}
+  if(all&&!prog.has(id)){prog.add(id);const r=await sb.from('progreso').upsert({user_id:user.id,leccion:id},{onConflict:'user_id,leccion',ignoreDuplicates:true});if(r.error)console.warn(r.error);toast('¡Lección completada! +10 puntos');confetti()}
   return render();
  }
 
@@ -1243,8 +1357,10 @@ function setAuth(m){
  $('aGo').textContent={login:'Iniciar sesión',signup:'Crear mi cuenta',reset:'Enviar enlace para cambiar contraseña'}[m];
  $('aErr').textContent='';$('aErr').className='err';
 }
-for(const b of document.querySelectorAll('[data-auth]'))b.onclick=()=>{setAuth(b.dataset.auth);show('auth')};
+for(const b of document.querySelectorAll('[data-auth]'))b.onclick=()=>{if(cuenta){show('app');render();return}setAuth(b.dataset.auth);show('auth')};
 $('aBack').onclick=()=>show('landing');
+$('hLogo').onclick=()=>show('landing');
+$('ldGo').onclick=()=>{show('app');render()};
 $('aLogin').onclick=()=>setAuth('login');$('aSign').onclick=()=>setAuth('signup');$('aForgot').onclick=()=>setAuth('reset');
 const authMsg=m=>({'Invalid login credentials':'Correo o contraseña incorrectos.','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','Email not confirmed':'Confirma tu correo antes de entrar.','Password should be at least 6 characters.':'La contraseña debe tener al menos 6 caracteres.','New password should be different from the old password.':'La nueva contraseña debe ser distinta de la anterior.'}[m]||(/rate limit/i.test(m)?'Se enviaron demasiados correos en poco tiempo. Espera una hora e inténtalo de nuevo.':/security purposes.*after (\d+) seconds/i.test(m)?'Por seguridad, espera '+m.match(/after (\d+) seconds/i)[1]+' segundos antes de volver a intentarlo.':m));
 $('aForm').addEventListener('submit',async e=>{
@@ -1275,6 +1391,7 @@ async function saveQuiz(){
  if(!old||R.ok>old.best)tb[R.id]={best:R.ok,total:R.qs.length,fecha:new Date().toISOString()};
  try{localStorage.setItem('ci-tests-'+user.id,JSON.stringify(tb))}catch(e){}
  if(R.id!=='rapido'&&R.ok/R.qs.length>=.8&&!prog.has('test:'+R.id)){prog.add('test:'+R.id);await sb.from('progreso').upsert({user_id:user.id,leccion:'test:'+R.id},{onConflict:'user_id,leccion',ignoreDuplicates:true})}
+ if(R.ok/R.qs.length>=.8&&R.id!=='rapido')confetti();
  R.newPts=Math.max(0,nivel().xp-before);render();
 }
 let starting=false;
@@ -1287,7 +1404,7 @@ async function start(){
    if(user.user_metadata?.acepto_terminos){const r=await sb.rpc('aceptar_terminos');if(!r.error)cuenta.acepto_terminos=new Date().toISOString()}
    if(!cuenta.acepto_terminos){show('consent');return}
   }
-  show('app');render();
+  marcarDia();show('app');render();
  }catch(e){
   console.error(e);show('boot');
   $('boot').innerHTML=`<div style="text-align:center;max-width:360px"><p>No se pudo cargar la información.</p><p class="soft small">${esc(e.message||e)}</p><button type="button" onclick="location.reload()">Reintentar</button></div>`;
