@@ -626,6 +626,140 @@ window.CURSOS.push(
   ],
 });
 
+
+// --- Cursos añadidos: análisis técnico y economía para invertir
+window.CURSOS.push(
+{
+  id: 'tecnico', titulo: 'Análisis técnico', desc: 'Lee gráficos como un profesional.', color: '#c2417a',
+  lecciones: [
+    { id: 'velas', titulo: 'Velas japonesas', min: 3,
+      texto: [
+        'Cada vela resume un día de negociación con cuatro precios: apertura, cierre, máximo y mínimo.',
+        'El cuerpo va de la apertura al cierre. Si cerró más arriba de lo que abrió, la vela es verde (alcista); si cerró más abajo, es roja (bajista).',
+        'Las líneas finas arriba y abajo se llaman mechas: muestran hasta dónde llegó el precio durante el día aunque luego regresara.',
+      ],
+      ejemplo: 'Si Ferreycorp abre en S/ 4.40, sube hasta S/ 4.50, baja hasta S/ 4.35 y cierra en S/ 4.45, la vela es verde, con cuerpo de 4.40 a 4.45 y mechas hasta 4.50 y 4.35.',
+      clave: 'Una vela te cuenta la pelea del día entre compradores y vendedores.',
+      quiz: [
+        { q: '¿Qué indica una vela verde?', ops: ['Que cerró por encima de la apertura', 'Que la empresa pagó dividendos', 'Que el volumen fue bajo'], ok: 0, exp: 'Verde significa que el cierre fue mayor que la apertura.' },
+        { q: '¿Qué muestran las mechas?', ops: ['El precio promedio', 'El máximo y el mínimo del día', 'La comisión'], ok: 1, exp: 'Las mechas marcan hasta dónde llegó el precio durante la sesión.' },
+      ] },
+    { id: 'medias', titulo: 'Tendencias y medias móviles', min: 3,
+      texto: [
+        'Una tendencia alcista hace máximos y mínimos cada vez más altos; una bajista, cada vez más bajos.',
+        'La media móvil de 20 días es el promedio de los últimos 20 cierres. Suaviza el ruido y deja ver la dirección.',
+        'Si el precio está por encima de su media de 50 días y la de 20 está sobre la de 50, muchos analistas lo leen como tendencia alcista. Cuando la media corta cruza a la larga hacia arriba, se habla de un cruce alcista.',
+      ],
+      ejemplo: 'Abre cualquier acción en Mercado, activa "Media 20" y "Media 50" y mira si el precio está por encima o por debajo de ellas.',
+      clave: 'La tendencia es tu amiga, pero ninguna dura para siempre.',
+      quiz: [
+        { q: '¿Qué es la media móvil de 20 días?', ops: ['El precio más alto del mes', 'El promedio de los últimos 20 cierres', 'El dividendo de 20 días'], ok: 1, exp: 'Promedia los últimos 20 precios de cierre.' },
+        { q: 'Una tendencia alcista hace…', ops: ['Mínimos cada vez más bajos', 'Máximos y mínimos cada vez más altos', 'Siempre el mismo precio'], ok: 1, exp: 'Eso define una tendencia alcista.' },
+      ] },
+    { id: 'soportes', titulo: 'Soportes y resistencias', min: 3,
+      texto: [
+        'Un soporte es un nivel donde el precio dejó de caer varias veces porque aparecieron compradores.',
+        'Una resistencia es un nivel donde el precio dejó de subir porque aparecieron vendedores.',
+        'Cuando el precio rompe una resistencia con fuerza, esa resistencia suele convertirse en soporte. Son zonas, no números exactos.',
+      ],
+      ejemplo: 'Si una acción rebotó tres veces cerca de US$ 50, ese nivel funciona como soporte. Si un día cae claramente por debajo, el soporte se rompió.',
+      clave: 'Soportes y resistencias son la memoria del mercado.',
+      quiz: [
+        { q: '¿Qué es una resistencia?', ops: ['Un nivel donde el precio dejó de subir', 'Un impuesto', 'Un tipo de bono'], ok: 0, exp: 'En una resistencia aparecieron vendedores que frenaron la subida.' },
+        { q: 'Si el precio rompe una resistencia, esta suele…', ops: ['Desaparecer del gráfico', 'Convertirse en soporte', 'Duplicarse'], ok: 1, exp: 'Es un patrón muy común en los gráficos.' },
+      ] },
+    { id: 'rsi', titulo: 'RSI y volumen', min: 3,
+      texto: [
+        'El RSI mide de 0 a 100 la fuerza de las subidas frente a las bajadas de los últimos 14 días.',
+        'Por encima de 70 se dice que hay sobrecompra (subió muy rápido); por debajo de 30, sobreventa (cayó muy rápido). No es una orden de compra o venta, es una alerta.',
+        'El volumen es cuántas acciones se negociaron. Un movimiento con mucho volumen tiene más convicción que uno con poco.',
+      ],
+      ejemplo: 'Si una acción sube 15 % en una semana con RSI de 82 y volumen bajo, la subida podría estar agotándose.',
+      clave: 'Indicadores informan; no deciden por ti.',
+      quiz: [
+        { q: 'Un RSI de 80 sugiere…', ops: ['Sobreventa', 'Sobrecompra', 'Que la empresa quebró'], ok: 1, exp: 'Por encima de 70 se considera sobrecompra.' },
+        { q: '¿Qué indica un volumen alto?', ops: ['Que el movimiento tiene más convicción', 'Que el precio es bajo', 'Nada'], ok: 0, exp: 'Muchos participantes respaldan el movimiento.' },
+      ] },
+    { id: 'stoploss', titulo: 'Gestiona tu riesgo', min: 3,
+      texto: [
+        'Un stop loss es un precio que decides de antemano para vender si la acción cae, y así limitar la pérdida.',
+        'Una regla usada por muchos inversionistas: no arriesgar más del 1 % o 2 % de tu cartera en una sola operación.',
+        'Antes de comprar, define por qué entras, dónde saldrías si te equivocas y cuánto esperas ganar. Si la ganancia posible no supera claramente a la pérdida posible, no vale la pena.',
+      ],
+      ejemplo: 'Con S/ 10 000 y una regla del 2 %, lo máximo que arriesgas por operación son S/ 200. Si tu stop está 10 % por debajo de la compra, puedes invertir hasta S/ 2 000.',
+      clave: 'Primero piensa cuánto puedes perder, después cuánto puedes ganar.',
+      quiz: [
+        { q: '¿Para qué sirve un stop loss?', ops: ['Para limitar una pérdida', 'Para pagar menos comisión', 'Para cobrar dividendos'], ok: 0, exp: 'Vende automáticamente si el precio cae hasta el nivel que fijaste.' },
+        { q: 'Con S/ 5 000 y una regla del 2 %, ¿cuánto arriesgas como máximo por operación?', ops: ['S/ 50', 'S/ 100', 'S/ 1 000'], ok: 1, exp: 'El 2 % de S/ 5 000 es S/ 100.' },
+      ] },
+  ],
+},
+{
+  id: 'macro', titulo: 'Economía para invertir', desc: 'Cómo la economía mueve tus inversiones.', color: '#0a8a8a',
+  lecciones: [
+    { id: 'tasabcrp', titulo: 'La tasa de referencia del BCRP', min: 3,
+      texto: [
+        'El Banco Central de Reserva del Perú busca que la inflación se mantenga entre 1 % y 3 % al año. Su herramienta principal es la tasa de interés de referencia.',
+        'Si la inflación sube, el BCRP suele subir la tasa: los créditos se encarecen, se gasta menos y los precios se calman. Si la economía se enfría, la baja.',
+        'Para el inversionista, tasas altas hacen más atractivos los depósitos y los bonos nuevos; tasas bajas suelen favorecer a las acciones.',
+      ],
+      ejemplo: 'Cuando el BCRP bajó su tasa a mínimos históricos en 2020, los depósitos a plazo pagaban muy poco y muchas personas buscaron rentabilidad en la bolsa.',
+      clave: 'Las tasas de interés son la gravedad de las inversiones.',
+      quiz: [
+        { q: '¿Cuál es el rango meta de inflación del BCRP?', ops: ['Entre 1 % y 3 %', 'Entre 5 % y 10 %', '0 % exacto'], ok: 0, exp: 'La meta es 2 % con un margen de un punto hacia arriba o abajo.' },
+        { q: 'Si la inflación sube mucho, el BCRP normalmente…', ops: ['Baja la tasa', 'Sube la tasa', 'Imprime billetes'], ok: 1, exp: 'Subir la tasa encarece el crédito y modera los precios.' },
+      ] },
+    { id: 'tipocambio', titulo: 'El tipo de cambio', min: 3,
+      texto: [
+        'El tipo de cambio es cuántos soles cuesta un dólar. Cambia todos los días según la oferta y la demanda.',
+        'Si inviertes en acciones de EE. UU., ganas o pierdes también por el dólar: si el dólar sube frente al sol, tu inversión vale más en soles.',
+        'Tener parte de tu dinero en dólares diversifica: protege tu patrimonio si el sol se debilita.',
+      ],
+      ejemplo: 'Compraste US$ 100 en acciones con el dólar a S/ 3.70 (S/ 370). Si la acción no se mueve pero el dólar sube a S/ 3.90, tu inversión vale S/ 390.',
+      clave: 'En inversiones en dólares hay dos resultados: el de la acción y el de la moneda.',
+      quiz: [
+        { q: 'Tienes acciones en dólares y el dólar sube frente al sol. En soles, tu inversión…', ops: ['Vale más', 'Vale menos', 'No cambia'], ok: 0, exp: 'Cada dólar se convierte en más soles.' },
+        { q: '¿Por qué tener algo en dólares?', ops: ['Para diversificar la moneda', 'Porque no tiene riesgo', 'Porque paga más impuestos'], ok: 0, exp: 'Reduce la dependencia de una sola moneda.' },
+      ] },
+    { id: 'ciclo', titulo: 'PBI y ciclo económico', min: 3,
+      texto: [
+        'El PBI mide todo lo que produce un país en un año. Cuando crece, las empresas venden más y suelen ganar más.',
+        'La economía se mueve en ciclos: expansión, auge, desaceleración y recesión. La bolsa suele adelantarse a esos cambios porque los inversionistas miran el futuro.',
+        'Algunos sectores sufren más en las recesiones (consumo de lujo, construcción) y otros resisten mejor (alimentos, servicios públicos, salud).',
+      ],
+      ejemplo: 'En una recesión, una empresa de cemento como UNACEM puede vender menos, mientras que Alicorp sigue vendiendo aceite y fideos.',
+      clave: 'La bolsa anticipa la economía: no espera a que lleguen las noticias.',
+      quiz: [
+        { q: '¿Qué mide el PBI?', ops: ['La inflación', 'Todo lo que produce un país', 'El precio del dólar'], ok: 1, exp: 'Es el valor de la producción total del país.' },
+        { q: '¿Qué sector suele resistir mejor una recesión?', ops: ['Alimentos y servicios públicos', 'Autos de lujo', 'Construcción'], ok: 0, exp: 'La gente sigue comprando lo básico.' },
+      ] },
+    { id: 'metales', titulo: 'Cobre, oro y la bolsa peruana', min: 3,
+      texto: [
+        'El Perú es uno de los mayores productores de cobre, oro, plata y zinc del mundo. Por eso la minería pesa mucho en la Bolsa de Lima.',
+        'Cuando sube el precio del cobre, empresas como Southern Copper suelen subir; cuando sube el oro, lo hacen las mineras auríferas como Buenaventura.',
+        'Además, más exportaciones mineras traen más dólares al país, lo que suele fortalecer al sol.',
+      ],
+      ejemplo: 'Revisa en Mercado las acciones del sector Minería y compara cómo se movieron con las noticias del precio del cobre.',
+      clave: 'Para entender la BVL, mira el precio de los metales.',
+      quiz: [
+        { q: 'Si sube el precio del cobre, Southern Copper probablemente…', ops: ['Suba', 'Baje', 'Deje de cotizar'], ok: 0, exp: 'Sus ingresos dependen del precio del cobre.' },
+        { q: '¿Por qué la minería pesa tanto en la BVL?', ops: ['Porque el Perú es gran productor de metales', 'Por una ley que lo obliga', 'Porque no hay otras empresas'], ok: 0, exp: 'Es uno de los principales sectores de la economía peruana.' },
+      ] },
+    { id: 'noticias', titulo: 'Cómo leer noticias económicas', min: 2,
+      texto: [
+        'No todas las noticias mueven el precio. Importa más lo inesperado: si todos esperaban que el BCRP baje la tasa y la baja, el mercado casi no reacciona.',
+        'Distingue hechos de opiniones. "La empresa ganó 20 % más" es un hecho; "la acción va a duplicarse" es una opinión.',
+        'Desconfía de titulares alarmistas y de quien promete ganancias seguras. Revisa la fuente: la SMV publica los hechos de importancia de cada empresa.',
+      ],
+      ejemplo: 'Cuando una empresa peruana anuncia dividendos o resultados, lo publica primero como "hecho de importancia" en la web de la SMV.',
+      clave: 'El mercado se mueve por la sorpresa, no por la noticia.',
+      quiz: [
+        { q: '¿Qué noticia suele mover más el precio?', ops: ['La que todos esperaban', 'La inesperada', 'Cualquiera igual'], ok: 1, exp: 'Lo esperado ya está en el precio.' },
+        { q: '¿Dónde se publican los hechos de importancia de las empresas peruanas?', ops: ['En la SMV', 'En TikTok', 'En el BCRP'], ok: 0, exp: 'La SMV los publica para todos los inversionistas.' },
+      ] },
+  ],
+});
+
 // Programas: agrupan cursos y entregan certificado.
 // recursos: [título, url, fuente]. Videos específicos (no búsquedas). libros: [título, autor, por qué leerlo].
 window.PROGRAMAS = [
@@ -661,11 +795,34 @@ window.PROGRAMAS = [
       ['Los 4 estados financieros básicos', 'https://www.youtube.com/watch?v=ld8mBkF7F-Q', 'Contador Contado'],
       ['Estado de resultados paso a paso en Excel', 'https://www.youtube.com/watch?v=yKXwLn3LZuM', 'Contador Contado'],
       ['Cálculo de VAN y TIR en Excel', 'https://www.youtube.com/watch?v=fCLeNKZSpo0', 'Tutorial práctico'],
+      ['Fórmula DuPont y rentabilidades', 'https://www.youtube.com/watch?v=pg2ui_RUvvM', 'C. Álvarez'],
+      ['¿Qué es el capital de trabajo?', 'https://www.youtube.com/watch?v=sGyebiJPpSw', 'G. Worm'],
       ['Estados financieros de empresas peruanas', 'https://www.smv.gob.pe/SIMV/Frm_InformacionFinanciera?data=A70181B60967D74090DCD93C4920AA1D769614EC12', 'SMV'],
     ],
     libros: [
       ['Principios de finanzas corporativas', 'Brealey, Myers y Allen', 'El manual de referencia: VAN, costo de capital y estructura financiera.'],
       ['El análisis de estados financieros', 'Benjamin Graham y Spencer Meredith', 'Cómo leer un balance y un estado de resultados como inversionista.'],
       ['Valoración de empresas', 'McKinsey & Company (Koller, Goedhart y Wessels)', 'Cómo valorar una empresa con flujos de caja descontados.'],
+    ] },
+  { id: 'tecnico', titulo: 'Análisis técnico', icon: '🕯️', color: '#c2417a', desc: 'Velas japonesas, tendencias, medias móviles, soportes, RSI y gestión del riesgo.', cursos: ['tecnico'],
+    recursos: [
+      ['Velas japonesas: patrones y tipos', 'https://www.rankia.com/blog/bolsa-desde-cero/3648825-velas-japonesas-patrones-tipos-todo-que-necesitas-saber-para-entenderlas', 'Rankia'],
+      ['¿Qué es una vela japonesa?', 'https://www.babypips.com/es/learn/forex/what-is-a-japanese-candlestick', 'BabyPips'],
+    ],
+    libros: [
+      ['Análisis técnico de los mercados financieros', 'John J. Murphy', 'La guía de referencia: tendencias, gráficos e indicadores.'],
+      ['Las velas japonesas', 'Steve Nison', 'El libro que llevó las velas japonesas a Occidente.'],
+      ['Cómo ganar dinero en la bolsa', "William J. O'Neil", 'Combina análisis técnico y fundamental con reglas claras.'],
+    ] },
+  { id: 'macro', titulo: 'Economía para invertir', icon: '🌎', color: '#0a8a8a', desc: 'Tasa del BCRP, tipo de cambio, ciclo económico, metales y noticias.', cursos: ['macro'],
+    recursos: [
+      ['Cómo el Banco Central influye en la inflación', 'https://www.bcrp.gob.pe/docs/Proyeccion-Institucional/sala-economia/009-mecanismos.pdf', 'BCRP'],
+      ['La instrumentación de la política monetaria', 'https://www.bcrp.gob.pe/docs/Proyeccion-Institucional/sala-economia/lecturas/sector-fiscal/lectura-pm-politica-monetaria.pdf', 'BCRP'],
+      ['Folleto institucional del BCRP', 'https://www.bcrp.gob.pe/docs/sobre-el-bcrp/folleto/folleto-institucional-2.pdf', 'BCRP'],
+    ],
+    libros: [
+      ['Economía en una lección', 'Henry Hazlitt', 'Las ideas económicas básicas explicadas en pocas páginas.'],
+      ['Dominar el ciclo del mercado', 'Howard Marks', 'Cómo reconocer en qué parte del ciclo estamos.'],
+      ['Principios', 'Ray Dalio', 'Las reglas de uno de los mayores inversionistas macro del mundo.'],
     ] },
 ];

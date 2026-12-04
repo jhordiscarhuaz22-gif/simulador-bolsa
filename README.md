@@ -1,4 +1,4 @@
-# Áurea Invest
+# Áurea
 
 Simulador de bolsa
 

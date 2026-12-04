@@ -1,17 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 72">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f5a3a"/><stop offset="1" stop-color="#04211a"/></linearGradient>
-    <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
-    <linearGradient id="tx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4a017"/><stop offset="1" stop-color="#9a6f05"/></linearGradient>
-  </defs>
-  <g transform="translate(4 4)">
-    <rect width="64" height="64" rx="15" fill="url(#bg)"/>
-    <circle cx="32" cy="32" r="24" fill="none" stroke="url(#au)" stroke-width="1.6" opacity=".55"/>
-    <path d="M16 48 L32 15 L48 48" fill="none" stroke="url(#au)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M20 39 L28 33.5 L33 36 L42 28.5" fill="none" stroke="#7ef0b0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M38.2 27.6 L44.6 26.4 L43.4 32.8 Z" fill="#7ef0b0"/>
-  </g>
-  <text x="84" y="44" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="34" fill="#0b2e1f" letter-spacing="-0.5">Áurea</text>
-  <text x="190" y="44" font-family="Space Grotesk, Arial, sans-serif" font-weight="500" font-size="34" fill="url(#tx)" letter-spacing="-0.5">Invest</text>
-  <text x="85" y="62" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="12.5" fill="#4d6b5c">Simulador de inversiones</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72">
+<g transform="translate(4 4)"> <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d4a31"/><stop offset="1" stop-color="#03170f"/></linearGradient>
+  <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6a6"/><stop offset=".5" stop-color="#e9c46a"/><stop offset="1" stop-color="#a8781a"/></linearGradient>
+ </defs>
+ <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+ <rect x="3.5" y="3.5" width="57" height="57" rx="12" fill="none" stroke="#e9c46a" stroke-opacity=".28" stroke-width="1"/>
+ <g fill="url(#au)">
+  <path d="M23.5 23.5 C15 23 9.5 17.5 9.5 9.5 C13 14.5 18 17 25.5 18.2 Z"/>
+  <path d="M40.5 23.5 C49 23 54.5 17.5 54.5 9.5 C51 14.5 46 17 38.5 18.2 Z"/>
+  <path d="M21.5 25.5 L14.5 24 C15.5 28 18.5 30 22.5 29.8 Z"/>
+  <path d="M42.5 25.5 L49.5 24 C48.5 28 45.5 30 41.5 29.8 Z"/>
+  <path d="M24 18.5 L40 18.5 Q43 19 42.8 22.5 L41 34 Q40.2 38.5 38.5 41 L36.5 47.5 Q32 51.5 27.5 47.5 L25.5 41 Q23.8 38.5 23 34 L21.2 22.5 Q21 19 24 18.5 Z"/>
+ </g>
+ <g fill="#062a1c">
+  <path d="M26.5 27.5 L30 29.5 L26.8 30.4 Z"/><path d="M37.5 27.5 L34 29.5 L37.2 30.4 Z"/>
+  <ellipse cx="29.6" cy="45" rx="1.3" ry="1.7"/><ellipse cx="34.4" cy="45" rx="1.3" ry="1.7"/>
+ </g>
+</g>
+<text x="82" y="46" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" fill="#0b2e1f" letter-spacing="-0.5">Áurea</text>
+<text x="84" y="64" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="11" fill="#9a6f05" letter-spacing="2">SIMULADOR DE BOLSA</text>
 </svg>
