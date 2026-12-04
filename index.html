@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Áurea · Simulador de bolsa</title>
+<title>Aiora · Simulador de bolsa</title>
 <meta name="description" content="Simulador de bolsa gratis: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y tests para aprender a invertir.">
-<meta name="theme-color" content="#05140d">
+<meta name="theme-color" content="#0b3d27">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Áurea">
-<meta property="og:title" content="Áurea · Aprende a invertir antes de arriesgar tu dinero">
+<meta property="og:site_name" content="Aiora">
+<meta property="og:title" content="Aiora · Aprende a invertir antes de arriesgar tu dinero">
 <meta property="og:description" content="Simulador de bolsa: S/ 10 000 ficticios, precios reales de Lima y EE. UU., cursos y certificados para aprender a invertir.">
 <meta property="og:image" content="https://simulador-bolsa-psi.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,16 +18,16 @@
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Áurea">
+<meta name="apple-mobile-web-app-title" content="Aiora">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE a broker app for first-time investors: calm, clear, encouraging (brand: Áurea)
+/* VOICE a broker app for first-time investors: calm, clear, encouraging (brand: Aiora)
    IDEA a pocket broker like the apps they will use later: balance card, market list, order sheet
    PICTURE the portfolio value line on Inicio; the stock price chart on each detail screen
    COLOUR mint ground, deep Andean green card, green actions, gold accent; green up, red down
-   TYPE Space Grotesk for figures and titles + Inter for text
+   TYPE Inter for everything (one typeface)
    LAYOUT one phone column (max 560px) with a fixed bottom tab bar; same column centred on a laptop */
 :root{color-scheme:light dark;
 --bg:light-dark(#e9f5ee,#05241a);
@@ -45,7 +45,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1,h2,h3,.num{font-family:Inter,sans-serif}
 h1{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0}
 h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
 h3{font-size:17px;margin:0}
@@ -64,84 +64,92 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .small{font-size:14px}
 .err{color:var(--dn);font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
 .ok{color:var(--up);font-weight:600;font-size:14px}
-/* landing (Áurea: emerald black, gold, editorial serif) */
-#landing{--au:#e9c46a;--au2:#f5d98b;--ldbg:#05140d;--ldink:#eef5f0;--ldsoft:#9fb5a8;--ldline:rgba(233,196,106,.16);background:var(--ldbg);color:var(--ldink)}
+/* landing: ivory, emerald and gold */
+#landing{--au:#b8860b;--au2:#e9c46a;--em:#0b3d27;--ldbg:#f7f4ec;--ldink:#0b2a1c;--ldsoft:#506559;--ldline:rgba(11,42,28,.10);background:var(--ldbg);color:var(--ldink)}
 .ldwrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
 .ldwrap.narrow{max-width:780px}
-.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em}
-.ldtop{position:sticky;top:0;z-index:10;background:rgba(5,20,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--ldline)}
+.ldtop{position:sticky;top:0;z-index:10;background:rgba(247,244,236,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--ldline)}
 .ldtop .ldwrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px}
-.ldbrand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 20px Fraunces,Georgia,serif;letter-spacing:-.01em}
-.ldbrand img{border-radius:9px}.ldbrand span{color:var(--au);font-style:italic}
+.ldbrand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.ldbrand img{border-radius:10px}.ldbrand b{font:800 22px Inter,sans-serif;letter-spacing:-.03em;color:var(--em)}
+.ldtag{font:700 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--au);border-left:1px solid var(--ldline);padding-left:10px;margin-left:2px}
 .ldnav{display:flex;gap:8px;align-items:center}
 .ldlink{background:none;border:0;color:var(--ldink);font-weight:600;min-height:40px;padding:0 10px;font-size:15px}
-.ldcta{background:linear-gradient(180deg,var(--au2),var(--au));color:#2a1e00;border:0;font:700 16px Inter,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;box-shadow:0 10px 30px rgba(233,196,106,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.ldcta{background:linear-gradient(180deg,#f3d27a,#d9a93a);color:#2a1e00;border:0;font:700 16px Inter,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;box-shadow:0 10px 24px rgba(185,134,11,.25),inset 0 1px 0 rgba(255,255,255,.55)}
 .ldcta.sm{min-height:40px;font-size:14px;padding:0 18px;box-shadow:none}
 .ldcta.big{min-height:58px;font-size:18px;padding:0 36px}
-.ldhero{position:relative;overflow:hidden;padding:clamp(40px,8vw,110px) 0 clamp(48px,7vw,100px);background:radial-gradient(60% 70% at 85% 30%,rgba(233,196,106,.14),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(18,161,80,.18),transparent 60%),var(--ldbg)}
-.ldhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(233,196,106,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(233,196,106,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);pointer-events:none}
+.ldhero{position:relative;overflow:hidden;padding:clamp(40px,7vw,96px) 0 clamp(44px,6vw,88px);background:radial-gradient(55% 70% at 88% 25%,rgba(233,196,106,.30),transparent 62%),radial-gradient(50% 60% at 0% 100%,rgba(18,161,80,.14),transparent 62%),var(--ldbg)}
+.ldhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,61,39,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,61,39,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);pointer-events:none}
 .ldgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--au)}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--au)}
-.ldhero h1{font:500 clamp(40px,6.4vw,78px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:18px 0 22px;color:#fff;text-wrap:balance}
-.ldhero h1 em{font-style:italic;color:var(--au);background:linear-gradient(180deg,var(--au2),#c9952c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ldlead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--ldsoft);max-width:34em;margin-bottom:26px}
-.ldlead b{color:var(--ldink);font-weight:600}
-.ldmini{display:flex;gap:22px;flex-wrap:wrap;color:var(--ldsoft);font-size:14px}
-.ldmini span{display:inline-flex;align-items:center;gap:8px}.ldmini span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--au)}
-.phone{justify-self:center;width:min(310px,80vw);aspect-ratio:9/19;background:#0a1a12;border-radius:46px;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(233,196,106,.25),inset 0 0 0 2px #1d3327;transform:rotate(2.5deg)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--au)}
+.eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--au2)}
+.ldhero h1{font:800 clamp(38px,6vw,72px)/1.02 Inter,sans-serif;letter-spacing:-.045em;margin:16px 0 20px;color:var(--em);text-wrap:balance}
+.ldhero h1 em{font-style:normal;background:linear-gradient(180deg,#d6a531,#94680c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ldlead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--ldsoft);max-width:34em;margin-bottom:24px}
+.ldlead b{color:var(--ldink);font-weight:700}
+.ldmini{display:flex;gap:10px;flex-wrap:wrap;color:var(--ldink);font-size:14px;font-weight:600}
+.ldmini span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ldline);padding:7px 12px;border-radius:999px}.ldmini span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--au2)}
+.phone{justify-self:center;width:min(310px,80vw);aspect-ratio:9/19;background:#0b1a12;border-radius:46px;padding:11px;box-shadow:0 40px 80px rgba(11,42,28,.28),0 0 0 1px rgba(185,134,11,.35);transform:rotate(2.5deg)}
 .phscreen{background:#eef5f0;border-radius:36px;height:100%;overflow:hidden;padding:16px 12px;color:#0b2e1f;display:flex;flex-direction:column;gap:8px}
-.phbar{display:flex;align-items:center;gap:6px;font-size:14px}.phbar img{border-radius:6px}.phbar i{margin-left:auto;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#e9c46a,#b8860b)}
+.phbar{display:flex;align-items:center;gap:6px;font-size:14px}.phbar img{border-radius:6px}.phbar i{margin-left:auto;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f6dc8e,#c9952c)}
 .phhero{background:radial-gradient(120% 80% at 100% 0,rgba(245,197,66,.2),transparent 55%),linear-gradient(150deg,#0e5a39,#062a1c 75%);color:#fff;border-radius:20px;padding:12px;display:flex;flex-direction:column}
-.phhero small{font-size:10px;opacity:.75}.phhero b{font:700 24px "Space Grotesk",sans-serif}.phhero span{font-size:11px;color:#7ef0b0;font-weight:600}
+.phhero small{font-size:10px;opacity:.75}.phhero b{font:800 24px Inter,sans-serif;letter-spacing:-.02em}.phhero span{font-size:11px;color:#7ef0b0;font-weight:600}
 .phhero svg{width:100%;height:56px;margin:8px 0 6px}
-.phk{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.14);padding-top:6px;font-size:9px;opacity:.9}.phk b{display:block;font:700 11px "Space Grotesk",sans-serif}
+.phk{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.14);padding-top:6px;font-size:9px;opacity:.9}.phk b{display:block;font:700 11px Inter,sans-serif}
 .phrow{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:7px 8px;font-size:12px}
-.phrow small{display:block;color:#4d6b5c;font-size:10px}.phrow .lg{width:32px;height:32px;border-radius:9px;color:#fff;display:grid;place-items:center;font:700 9px "Space Grotesk",sans-serif}
+.phrow small{display:block;color:#4d6b5c;font-size:10px}.phrow .lg{width:32px;height:32px;border-radius:9px;color:#fff;display:grid;place-items:center;font:700 9px Inter,sans-serif}
 .phrow .up{color:#0a8a4a;font-weight:700}.phrow .dn{color:#d3343b;font-weight:700}
-.ticker{background:#071d13;color:var(--ldink);overflow:hidden;border-top:1px solid var(--ldline);border-bottom:1px solid var(--ldline)}
-.tktrack{display:flex;gap:34px;padding:14px 0;white-space:nowrap;width:max-content;animation:tk 70s linear infinite;font:500 14px "Space Grotesk",sans-serif}
-.tktrack span b{margin-right:8px;color:var(--au);font-weight:700}.tktrack .u{color:#7ef0b0}.tktrack .d{color:#ffb0a8}
+.ticker{background:var(--em);color:#eef5f0;overflow:hidden}
+.tktrack{display:flex;gap:34px;padding:14px 0;white-space:nowrap;width:max-content;animation:tk 70s linear infinite;font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.ticker.rev .tktrack{animation-direction:reverse;animation-duration:80s}
+.tktrack span b{margin-right:8px;color:#f3d27a;font-weight:800}.tktrack .u{color:#7ef0b0}.tktrack .d{color:#ffb0a8}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tktrack{animation:none}}
-.ldsec{padding:clamp(56px,8vw,110px) 0;background:var(--ldbg)}
-.ldsec.alt{background:#071a11;border-top:1px solid var(--ldline);border-bottom:1px solid var(--ldline)}
-.ldsec h2{font:500 clamp(32px,4.4vw,54px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:12px 0 16px;color:#fff;text-wrap:balance;max-width:16em}
-.ldsec h2 em{font-style:italic;color:var(--au)}
-.ldsub{color:var(--ldsoft);font-size:18px;max-width:38em;margin-bottom:40px}
+.ldsec{padding:clamp(56px,8vw,104px) 0;background:var(--ldbg)}
+.ldsec.alt{background:#efeadc}
+.ldsec h2{font:800 clamp(30px,4.2vw,50px)/1.06 Inter,sans-serif;letter-spacing:-.04em;margin:12px 0 14px;color:var(--em);text-wrap:balance;max-width:17em}
+.ldsec h2 em{font-style:normal;color:var(--au)}
+.ldsub{color:var(--ldsoft);font-size:18px;max-width:38em;margin-bottom:36px}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.bx{grid-column:span 2;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--ldline);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.bx{grid-column:span 2;background:#fff;border:1px solid var(--ldline);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:190px;box-shadow:0 1px 2px rgba(11,42,28,.04),0 12px 30px rgba(11,42,28,.05)}
 .bx.w3{grid-column:span 3}.bx.w4{grid-column:span 4}
-.bx .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--ldline);color:var(--au);margin-bottom:6px}
-.bx h3{font:600 21px Fraunces,Georgia,serif;color:#fff;letter-spacing:-.01em}.bx p{margin:0;color:var(--ldsoft);font-size:15px;line-height:1.55}
+.bx .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fbf3dc;color:var(--au);margin-bottom:6px}
+.bx h3{font:800 20px Inter,sans-serif;color:var(--em);letter-spacing:-.02em}.bx p{margin:0;color:var(--ldsoft);font-size:15px;line-height:1.55}
+.bx.dark{background:linear-gradient(150deg,#0e5a39,#062a1c);border:0}.bx.dark h3{color:#fff}.bx.dark p{color:#cfe5d8}.bx.dark .ic{background:rgba(233,196,106,.15);color:#f3d27a}
 .bx svg.cnd{width:100%;height:110px;margin-top:auto}
-.bx .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.bx .tags span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--ldline);color:var(--ldsoft)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ldline);border-radius:22px;overflow:hidden;margin-top:14px}
-.nums div{padding:26px 20px;border-left:1px solid var(--ldline)}.nums div:first-child{border-left:0}
-.nums b{display:block;font:500 clamp(34px,4.4vw,52px)/1 Fraunces,Georgia,serif;color:var(--au);margin-bottom:6px}.nums span{color:var(--ldsoft);font-size:14px}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
-.steps li{counter-increment:s;border-top:1px solid var(--ldline);padding-top:22px}
-.steps li::before{content:"0" counter(s);display:block;font:500 15px "Space Grotesk",sans-serif;color:var(--au);letter-spacing:.1em;margin-bottom:14px}
-.steps b{display:block;font:600 22px Fraunces,Georgia,serif;color:#fff;margin-bottom:6px}.steps span{color:var(--ldsoft)}
+.bx .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.bx .tags span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ldbg);color:var(--ldsoft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--ldline);border-radius:22px;overflow:hidden;margin-top:14px}
+.nums div{padding:24px 20px;border-left:1px solid var(--ldline)}.nums div:first-child{border-left:0}
+.nums b{display:block;font:800 clamp(32px,4vw,46px)/1 Inter,sans-serif;letter-spacing:-.04em;color:var(--au);margin-bottom:6px}.nums span{color:var(--ldsoft);font-size:14px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--ldline);border-radius:22px;padding:24px}
+.steps li::before{content:"0" counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--em);color:#f3d27a;font:800 15px Inter,sans-serif;margin-bottom:14px}
+.steps b{display:block;font:800 20px Inter,sans-serif;color:var(--em);margin-bottom:6px;letter-spacing:-.02em}.steps span{color:var(--ldsoft)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.who div{background:#fff;border:1px solid var(--ldline);border-radius:22px;padding:22px}
+.who span{font-size:28px}.who b{display:block;font:800 18px Inter,sans-serif;color:var(--em);margin:8px 0 4px}.who p{margin:0;color:var(--ldsoft);font-size:15px}
+.testi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.testi figure{margin:0;background:#fff;border:1px solid var(--ldline);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.testi blockquote{margin:0;font-size:16px;line-height:1.55;color:var(--ldink)}.testi figcaption{font-size:14px;color:var(--ldsoft)}.testi figcaption b{color:var(--em)}
 .quote{margin:0 auto;max-width:860px;text-align:center}
-.quote p{font:italic 500 clamp(24px,3vw,36px)/1.3 Fraunces,Georgia,serif;color:#fff;letter-spacing:-.01em;margin:0 0 16px}
-.quote small{color:var(--au);letter-spacing:.1em;text-transform:uppercase;font-size:13px;font-weight:600}
-#landing details{background:none;border:0;border-bottom:1px solid var(--ldline);border-radius:0;padding:4px 0;margin:0}
-#landing summary{cursor:pointer;font:500 19px Fraunces,Georgia,serif;padding:20px 0;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.quote p{font:800 clamp(24px,3vw,36px)/1.25 Inter,sans-serif;color:var(--em);letter-spacing:-.03em;margin:0 0 14px}
+.quote small{color:var(--au);letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;font-weight:700}
+#landing details{background:#fff;border:1px solid var(--ldline);border-radius:16px;padding:2px 20px;margin:0 0 10px}
+#landing summary{cursor:pointer;font:700 17px Inter,sans-serif;padding:18px 0;color:var(--em);list-style:none;display:flex;justify-content:space-between;gap:12px}
 #landing summary::-webkit-details-marker{display:none}
 #landing summary::after{content:"+";color:var(--au);font:400 26px/1 Inter,sans-serif}
 #landing details[open] summary::after{content:"−"}
-#landing details p{color:var(--ldsoft);margin:-6px 0 20px}
-.ldfinal{position:relative;overflow:hidden;background:radial-gradient(60% 90% at 50% 0,rgba(233,196,106,.18),transparent 70%),#05140d;text-align:center;padding:clamp(64px,9vw,130px) 0;border-top:1px solid var(--ldline)}
-.ldfinal h2{font:500 clamp(34px,5vw,62px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:0 auto 14px;max-width:14em;color:#fff;text-wrap:balance}
-.ldfinal h2 em{font-style:italic;color:var(--au)}
-.ldfinal p{color:var(--ldsoft);margin:0 auto 30px;max-width:30em}
-.ldfoot{background:#030d08;color:var(--ldsoft);font-size:14px;padding:28px 0;border-top:1px solid var(--ldline)}
-.ldfoot .ldwrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ldfoot a{color:var(--au)}
+#landing details p{color:var(--ldsoft);margin:-4px 0 18px}
+.ldfinal{position:relative;overflow:hidden;background:radial-gradient(60% 90% at 50% 0,rgba(233,196,106,.22),transparent 70%),linear-gradient(160deg,#0e5a39,#04190f);text-align:center;padding:clamp(60px,8vw,120px) 0;color:#fff}
+.ldfinal h2{font:800 clamp(32px,4.6vw,56px)/1.05 Inter,sans-serif;letter-spacing:-.04em;margin:0 auto 14px;max-width:14em;color:#fff;text-wrap:balance}
+.ldfinal h2 em{font-style:normal;color:#f3d27a}
+.ldfinal p{color:#cfe5d8;margin:0 auto 30px;max-width:30em}
+.ldfoot{background:#04190f;color:#9fb5a8;font-size:14px;padding:28px 0}
+.ldfoot .ldwrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ldfoot a{color:#f3d27a}.ldfoot b{color:#fff}
 .backl{background:none;border:0;color:var(--pink);font-weight:700;padding:0;margin-bottom:12px}
-@media(max-width:900px){.ldgrid{grid-template-columns:minmax(0,1fr)}.phone{transform:none;width:min(270px,72vw)}.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bx,.bx.w3,.bx.w4{grid-column:span 2}.steps{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--ldline)}}
-@media(min-width:600px) and (max-width:900px){.bx{grid-column:span 1}.bx.w4{grid-column:span 2}}
-@media(max-width:420px){.ldbrand{font-size:17px}.ldcta.sm{padding:0 12px;font-size:13px}.ldlink{padding:0 4px;font-size:14px}}
+@media(max-width:900px){.ldgrid{grid-template-columns:minmax(0,1fr)}.phone{transform:none;width:min(270px,72vw)}.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bx,.bx.w3,.bx.w4{grid-column:span 2}.steps,.who,.testi{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--ldline)}}
+@media(min-width:600px) and (max-width:900px){.bx{grid-column:span 1}.bx.w4{grid-column:span 2}.who{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.ldtag{display:none}.ldbrand b{font-size:19px}.ldcta.sm{padding:0 12px;font-size:13px}.ldlink{padding:0 4px;font-size:14px}}
 
 /* programs, badges, certificate */
 .prog3{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;border-left:6px solid var(--c)}
@@ -167,7 +175,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .tpts{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .tmini{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:inherit;border-top:5px solid var(--c)}
-.tmini b{font:700 16px "Space Grotesk",sans-serif;line-height:1.2}
+.tmini b{font:700 16px Inter,sans-serif;line-height:1.2}
 .tbadge{font-size:12px;font-weight:700;color:var(--c)}
 .lvl{background:linear-gradient(135deg,#7a4bc2,#3b1f73);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
 .lvl .lb{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:28px}
@@ -177,7 +185,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .dato{background:linear-gradient(135deg,#fff6db,#ffe9a8);color:#3a2a00;border:0}
 :root[data-theme=dark] .dato{background:linear-gradient(135deg,#3a2f0a,#2a2208);color:#ffe9a8}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dato{background:linear-gradient(135deg,#3a2f0a,#2a2208);color:#ffe9a8}}
-.gl{padding:12px 0;border-top:1px solid var(--line)}.gl:first-child{border-top:0}.gl b{display:block;font:700 17px "Space Grotesk",sans-serif}.gl p{margin:2px 0 0;font-size:15px}
+.gl{padding:12px 0;border-top:1px solid var(--line)}.gl:first-child{border-top:0}.gl b{display:block;font:700 17px Inter,sans-serif}.gl p{margin:2px 0 0;font-size:15px}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto 5em;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}
 .prow:first-of-type{border-top:0}.prow b,.ppct{text-align:right;white-space:nowrap}.ppct{font-weight:600;font-size:14px}
 .gbar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -194,7 +202,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .hbeta{font:700 10px Inter,sans-serif;background:#f5c542;color:#3a2a00;padding:2px 6px;border-radius:999px;align-self:center}
 .pdate{font-size:13px;color:var(--soft)}
 
-/* ---- Áurea: numbers, home summary, tools ---- */
+/* ---- Aiora: numbers, home summary, tools ---- */
 .num,.stat b,.kv>span:nth-child(2n),.item .r,.hero .big{font-variant-numeric:tabular-nums}
 .hero{background:radial-gradient(120% 80% at 100% 0,rgba(245,197,66,.16),transparent 55%),linear-gradient(150deg,#0e5a39,#062a1c 75%)}
 .h2o{padding:18px 18px 16px}
@@ -211,7 +219,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .kpis>div{display:flex;flex-direction:column;gap:2px;padding:0 10px;border-left:1px solid rgba(255,255,255,.12)}
 .kpis>div:first-child{padding-left:0;border-left:0}
 .kpis small{font-size:12px;opacity:.7;font-weight:600}
-.kpis b{font:700 clamp(13px,3.7vw,17px)/1.15 "Space Grotesk",sans-serif;white-space:nowrap;letter-spacing:-.01em}
+.kpis b{font:700 clamp(13px,3.7vw,17px)/1.15 Inter,sans-serif;white-space:nowrap;letter-spacing:-.01em}
 .kpis em{font-style:normal;font-size:12px;font-weight:600}
 .mixh{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:14px;background:rgba(255,255,255,.1)}.mixh i{display:block;height:100%}
 .mixl{display:flex;gap:14px;margin-top:6px;font-size:12px;opacity:.85}.mixl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
@@ -220,7 +228,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .quick a span{font-size:22px}
 .status.mk{gap:14px;flex-wrap:wrap}.status.mk>span{display:inline-flex;align-items:center;gap:6px}
 .closed{display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0 0}
-.chips.secs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:0 16px 2px}.chips.secs::-webkit-scrollbar{display:none}.chips.secs button{white-space:nowrap;flex:none}
+.chips.secs{flex-wrap:wrap;gap:6px;margin:0 0 8px}.chips.secs button{white-space:nowrap;min-height:34px;font-size:13px;padding:0 12px}.ranges.mini{margin:8px 0 0}.ranges.mini button{min-height:32px;font-size:13px}
 .tools2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 .tools2 a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
 .tools2 a span{font-size:20px}
@@ -232,7 +240,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 /* events */
 .evc{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:start}
 .evd{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(160deg,#0e5a39,#062a1c);color:#fff;padding:8px 0;min-height:62px}
-.evd b{font:700 24px/1 "Space Grotesk",sans-serif;color:#f5c542}.evd small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.evd b{font:700 24px/1 Inter,sans-serif;color:#f5c542}.evd small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 .evc.fer .evd{background:linear-gradient(160deg,#7a2b2f,#3d1214)}.evc.past{opacity:.6}
 .evtag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}.evtag span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--hi);color:var(--soft);border:1px solid var(--line)}
 .evtag span.free{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up);border-color:transparent}
@@ -248,13 +256,13 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .books{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .book{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
 .book .cover{aspect-ratio:2/3;border-radius:6px 10px 10px 6px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));color:#fff;padding:6px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 4px 0 0 rgba(0,0,0,.25)}
-.book .cover b{font:700 9px/1.15 "Space Grotesk",sans-serif}.book .cover small{font-size:7px;opacity:.85}
-.book>span:last-child b{display:block;font:700 16px "Space Grotesk",sans-serif}
+.book .cover b{font:700 9px/1.15 Inter,sans-serif}.book .cover small{font-size:7px;opacity:.85}
+.book>span:last-child b{display:block;font:700 16px Inter,sans-serif}
 @media(max-width:380px){.quick a{font-size:12px}.kpis>div{padding:0 6px}}
 
-/* ---- Áurea v3 ---- */
-.top h1{font:600 23px/1.15 Fraunces,Georgia,serif;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sec h2,.card>h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em}
+/* ---- Aiora v3 ---- */
+.top h1{font:800 22px/1.15 Inter,sans-serif;letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec h2,.card>h2{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
 .sec{gap:10px}.sec h2{min-width:0}
 .kv>span:nth-child(2n){text-align:right}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.duo.one{grid-template-columns:1fr}
@@ -263,12 +271,12 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .duo b{display:block;font-size:15px;line-height:1.2}.duo small{display:block;font-size:12px;color:var(--soft);line-height:1.3;margin-top:2px}.duo i{font-style:normal;color:var(--soft);font-size:20px}
 .evhero{background:radial-gradient(120% 90% at 100% 0,rgba(233,196,106,.22),transparent 55%),linear-gradient(150deg,#0e5a39,#062a1c 75%);color:#eefaf3;border-radius:22px;padding:18px;margin-bottom:12px}
 .evhero small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#e9c46a;font-weight:700}
-.evhero h2{font:600 24px/1.15 Fraunces,Georgia,serif;color:#fff;margin:6px 0 4px}.evhero p{margin:0 0 10px;color:#cfe5d8;font-size:14px}.evhero span{font-size:13px;opacity:.75}
+.evhero h2{font:600 24px/1.15 Inter,sans-serif;color:#fff;margin:6px 0 4px}.evhero p{margin:0 0 10px;color:#cfe5d8;font-size:14px}.evhero span{font-size:13px;opacity:.75}
 .evc{grid-template-columns:56px minmax(0,1fr)}
 .evd{min-height:64px;padding:8px 2px}
 .evd b.m{font-size:18px;text-transform:capitalize}
 .evd.perm{background:linear-gradient(160deg,#6b5310,#3a2c05)}.evd.perm .ico{color:#f5d98b;display:grid;place-items:center}.evd.perm small{margin-top:4px;font-size:10px}
-.evb h3{font:600 18px/1.25 Fraunces,Georgia,serif;margin:2px 0 4px}
+.evb h3{font:600 18px/1.25 Inter,sans-serif;margin:2px 0 4px}
 .evm{margin:0;font-size:13px;color:var(--soft);font-weight:600}
 .evw{margin:2px 0 0;font-size:13px;color:var(--ink);font-weight:600}
 .evdsc{margin:8px 0 0;color:var(--soft)}
@@ -279,11 +287,24 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .evcal{min-height:38px;font-size:14px;padding:0 12px;border-radius:12px;background:none;color:var(--ink)}
 .evc.fer .evdsc{display:none}
 .blink{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:var(--pink);font-weight:700;font-size:13px;text-decoration:none}
-.ldbrand{flex-direction:row}.ldbrand b{font:600 22px Fraunces,Georgia,serif;color:#fff}
-.ldtag{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--au);border-left:1px solid var(--ldline);padding-left:10px;margin-left:2px}
-@media(max-width:420px){.ldtag{display:none}}
-h1.serif{font:600 34px Fraunces,Georgia,serif;letter-spacing:-.02em}
+h1.serif{font:800 32px Inter,sans-serif;letter-spacing:-.03em}
 nav.tabs a{font-size:11.5px}
+
+/* ---- Aiora v4 ---- */
+.mkt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mkt2 .card{display:flex;flex-direction:column;gap:2px;padding:14px;margin-bottom:10px}
+.mkt2 .dot{margin-bottom:4px}.mkt2 b{font-size:15px}.mkt2 small{font-size:12.5px;line-height:1.35}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--soft);margin:2px 2px 4px}
+.item.cal{grid-template-columns:44px minmax(0,1fr) auto}
+.cday{width:44px;height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--hi);border:1px solid var(--line)}
+.cday small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:700}.cday b{font-size:18px;line-height:1}
+.item.cal.lima .cday{background:#fdecec;border-color:#f6c9cb}.item.cal.ny .cday{background:#e9f0fb;border-color:#c9d8f2}.item.cal.bcrp .cday,.item.cal.fed .cday{background:#fbf3dc;border-color:#f0dfa8}
+:root[data-theme=dark] .item.cal .cday{background:var(--hi)!important;border-color:var(--line)!important}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 16px;margin-bottom:10px}
+details.faq summary{font-size:15.5px;padding:14px 0}
+details.faq p{color:var(--soft);font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:12px 0 0}.chk input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none}
+.list.menu button.mi{width:100%;text-align:left}
 /* boot and auth */
 .center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -299,15 +320,15 @@ nav.tabs a{font-size:11.5px}
 .back{min-height:40px;width:40px;padding:0;border-radius:50%;display:grid;place-items:center}
 main{padding:4px 0 calc(92px + env(safe-area-inset-bottom))}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .col{display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px}
+nav.tabs .col{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 2px}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;font-weight:600;color:var(--soft);text-decoration:none;min-height:58px}
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:var(--pink)}
-nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,transparent);border-radius:12px;width:52px;padding:2px 14px;box-sizing:content-box;margin:0 -14px}
+nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,transparent);border-radius:12px;width:40px;padding:2px 8px;box-sizing:content-box;margin:0 -8px}
 /* hero balance */
 .hero{background:linear-gradient(135deg,#0f7a45,#073b24 70%);color:#eefaf3;border-radius:22px;padding:18px 18px 12px;margin-bottom:12px}
 .hero small{opacity:.75;font-weight:600;font-size:13px}
-.hero .big{font:700 clamp(34px,10vw,44px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:4px 0 6px;white-space:nowrap}
+.hero .big{font:700 clamp(34px,10vw,44px)/1.05 Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 6px;white-space:nowrap}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:15px}
 .hero .up{color:#7ef0b0}.hero .dn{color:#ffb0a8}
 .hero .fig{height:150px;margin:10px -6px 0}
@@ -315,7 +336,7 @@ nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,t
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .stat small{color:var(--soft);font-weight:600;font-size:13px}
-.stat b{display:block;font:700 21px/1.2 "Space Grotesk",sans-serif;white-space:nowrap}
+.stat b{display:block;font:700 21px/1.2 Inter,sans-serif;white-space:nowrap}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .actions a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .actions a.main{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -326,7 +347,7 @@ nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,t
 .item{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);text-decoration:none;color:inherit;min-height:64px}
 .item:first-child{border-top:0}
 .item:active{background:var(--hi)}
-.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 13px "Space Grotesk",sans-serif}
+.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 13px Inter,sans-serif}
 .item .t{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .s{font-size:13px;color:var(--soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
@@ -337,7 +358,7 @@ nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,t
 .dot{width:9px;height:9px;border-radius:50%;background:var(--soft);flex:none}
 .dot.on{background:var(--up)}
 /* detail */
-.dhead .big{font:700 40px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.dhead .big{font:700 40px/1 Inter,sans-serif;white-space:nowrap}
 .fig{position:relative;height:250px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:13px Inter,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
@@ -357,7 +378,7 @@ nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,t
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:92%;overflow:auto}
 .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
 .stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px auto;gap:8px;align-items:center}
-.stepper input{text-align:center;font:700 22px "Space Grotesk",sans-serif}
+.stepper input{text-align:center;font:700 22px Inter,sans-serif}
 .stepper button{min-height:52px;padding:0;font-size:22px}
 .lines{margin:14px 0;display:grid;gap:6px}
 .lines div{display:flex;justify-content:space-between;gap:10px}
@@ -390,7 +411,7 @@ nav.tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--pink) 16%,t
 select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .pw{position:relative}.pw input{padding-right:52px}
 .eye{position:absolute;right:4px;top:2px;min-height:44px;width:44px;padding:0;border:0;background:none;color:var(--soft);display:grid;place-items:center}
-.av{border-radius:50%;object-fit:cover;background:var(--pink);color:#fff;display:inline-grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;flex:none;overflow:hidden}
+.av{border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#f6dc8e,#c9952c);color:#3a2a00;box-shadow:0 0 0 2px var(--card),0 2px 8px rgba(0,0,0,.15);display:inline-grid;place-items:center;font:700 16px Inter,sans-serif;flex:none;overflow:hidden}
 .avbtn{margin-left:auto;padding:0;border:0;background:none;min-height:40px;border-radius:50%}
 .phead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 0 4px}
 .phead .av{width:96px;height:96px;font-size:34px;border:4px solid var(--card);box-shadow:0 6px 18px rgba(7,59,36,.18)}
@@ -422,8 +443,8 @@ select{font:500 16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radi
 .wbar{display:block;height:6px;border-radius:3px;background:var(--hi);overflow:hidden;margin:6px 0 2px}.wbar i{display:block;height:100%;border-radius:3px}
 .item.hold{align-items:start}
 .money{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
-.money span{font:700 22px "Space Grotesk",sans-serif;color:var(--soft)}
-.money input{border:0;padding:0;background:none;font:700 24px "Space Grotesk",sans-serif;outline:none}
+.money span{font:700 22px Inter,sans-serif;color:var(--soft)}
+.money input{border:0;padding:0;background:none;font:700 24px Inter,sans-serif;outline:none}
 .money:focus-within{border-color:var(--pink)}
 @media(max-width:360px){.donutwrap{grid-template-columns:1fr;justify-items:center}}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:14px 0 0;line-height:1.4}
@@ -442,7 +463,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 
 <div id="landing" hidden>
  <header class="ldtop"><div class="ldwrap">
-  <a class="ldbrand" href="#"><img src="/logo-mark.svg" alt="" width="34" height="34"><b>Áurea</b><small class="ldtag">Simulador de bolsa</small></a>
+  <a class="ldbrand" href="#"><img src="/logo-mark.svg" alt="" width="34" height="34"><b>Aiora</b><small class="ldtag">Simulador de bolsa</small></a>
   <div class="ldnav" id="ldOut"><button type="button" class="ldlink" data-auth="login">Iniciar sesión</button><button type="button" class="ldcta sm" data-auth="signup">Crear cuenta</button></div><div class="ldnav" id="ldIn" hidden><button type="button" class="ldcta sm" id="ldGo">Ir a mi cuenta →</button></div>
  </div></header>
 
@@ -473,7 +494,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
   <h2>Todo lo de un bróker real. <em>Nada que perder.</em></h2>
   <p class="ldsub">Diseñado para que aprendas a invertir como lo harás después en Trii, Hapi o tu SAB, con las mismas reglas del mercado.</p>
   <div class="bento">
-   <div class="bx w4"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4v16M12 7v10M18 5v12"/><rect x="4" y="8" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="7" width="4" height="6" rx="1"/></svg></span><h3>Gráficos profesionales</h3><p>Velas japonesas, medias móviles de 20 y 50 días, RSI, soportes y resistencias en cada una de las más de 120 acciones, ETF y bonos.</p>
+   <div class="bx w4 dark"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4v16M12 7v10M18 5v12"/><rect x="4" y="8" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="7" width="4" height="6" rx="1"/></svg></span><h3>Gráficos profesionales</h3><p>Velas japonesas, medias móviles de 20 y 50 días, RSI, soportes y resistencias en cada una de las más de 120 acciones, ETF y bonos.</p>
     <svg class="cnd" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C60 76 90 60 140 62 S220 40 260 44 330 22 400 18" fill="none" stroke="#e9c46a" stroke-width="1.6" opacity=".8"/><line x1="0" x2="400" y1="92" y2="92" stroke="#0a8a8a" stroke-dasharray="2 5"/><g stroke-width="1.4"><line x1="30" x2="30" y1="64" y2="96" stroke="#3ddc8a"/><rect x="25" y="70" width="10" height="18" fill="#3ddc8a"/><line x1="70" x2="70" y1="60" y2="90" stroke="#ff6b70"/><rect x="65" y="66" width="10" height="14" fill="#ff6b70"/><line x1="110" x2="110" y1="52" y2="84" stroke="#3ddc8a"/><rect x="105" y="58" width="10" height="18" fill="#3ddc8a"/><line x1="150" x2="150" y1="46" y2="76" stroke="#3ddc8a"/><rect x="145" y="52" width="10" height="16" fill="#3ddc8a"/><line x1="190" x2="190" y1="40" y2="70" stroke="#ff6b70"/><rect x="185" y="46" width="10" height="12" fill="#ff6b70"/><line x1="230" x2="230" y1="34" y2="64" stroke="#3ddc8a"/><rect x="225" y="40" width="10" height="16" fill="#3ddc8a"/><line x1="270" x2="270" y1="26" y2="56" stroke="#3ddc8a"/><rect x="265" y="32" width="10" height="16" fill="#3ddc8a"/><line x1="310" x2="310" y1="22" y2="52" stroke="#ff6b70"/><rect x="305" y="28" width="10" height="12" fill="#ff6b70"/><line x1="350" x2="350" y1="12" y2="44" stroke="#3ddc8a"/><rect x="345" y="18" width="10" height="18" fill="#3ddc8a"/></g></svg></div>
    <div class="bx"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h3>Horario real</h3><p>Compras y ventas solo cuando la bolsa está abierta: Lima de 9:00 a 4:00 p. m. y Wall Street en su horario.</p></div>
    <div class="bx w3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg></span><h3>Tu patrimonio, claro</h3><p>Disponible, invertido y ganancia de un vistazo. Rentabilidad por periodo y comparación contra el S&amp;P 500 y la bolsa peruana.</p></div>
@@ -496,10 +517,21 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
  </div></section>
 
  <section class="ldsec"><div class="ldwrap">
-  <div class="quote"><p>“Invertir no es adivinar: es aprender, practicar y tener paciencia.”</p><small>La idea detrás de Áurea</small></div>
+  <span class="eyebrow">Para quién es</span>
+  <h2>Hecho para quienes <em>empiezan a invertir.</em></h2>
+  <div class="who" style="margin-top:28px">
+   <div><span>🎓</span><b>Estudiantes</b><p>Practica lo que ves en clase de finanzas con precios reales, sin poner un sol.</p></div>
+   <div><span>💼</span><b>Primer sueldo</b><p>Antes de abrir tu cuenta en una SAB, aprende a comprar, vender y diversificar.</p></div>
+   <div><span>🏫</span><b>Docentes</b><p>Usa los programas y el simulador para tus clases de economía y finanzas.</p></div>
+  </div>
+  <div id="testiWrap" hidden><span class="eyebrow" style="margin-top:48px">Opiniones</span><h2>Lo que dicen <em>quienes ya lo usan.</em></h2><div class="testi" id="testi" style="margin-top:28px"></div></div>
  </div></section>
 
- <section class="ldsec alt"><div class="ldwrap narrow">
+ <section class="ldsec alt"><div class="ldwrap">
+  <div class="quote"><p>“Invertir no es adivinar: es aprender, practicar y tener paciencia.”</p><small>La idea detrás de Aiora</small></div>
+ </div></section>
+
+ <section class="ldsec"><div class="ldwrap narrow">
   <span class="eyebrow">Preguntas frecuentes</span>
   <h2>Lo que <em>todos preguntan.</em></h2>
   <details><summary>¿Uso dinero real?</summary><p>No. Todo el dinero es ficticio. Puedes practicar sin riesgo y equivocarte todas las veces que quieras.</p></details>
@@ -510,6 +542,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
   <details><summary>¿Puedo usarlo desde el celular?</summary><p>Sí. Ábrelo desde Chrome o Safari y agrégalo a tu pantalla de inicio para usarlo como app.</p></details>
  </div></section>
 
+ <div class="ticker rev" aria-hidden="true"><div class="tktrack" id="tk2"></div></div>
  <section class="ldfinal"><div class="ldwrap">
   <h2>Tu primera inversión empieza hoy, <em>sin riesgo.</em></h2>
   <p>Únete gratis y aprende a invertir con precios reales.</p>
@@ -517,8 +550,8 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
  </div></section>
 
  <footer class="ldfoot"><div class="ldwrap">
-  <span><b style="color:#fff">Áurea</b> · Simulador educativo. Dinero ficticio, precios reales con retraso. No es asesoría de inversión.</span>
-  <a href="/terminos.html">Términos y privacidad</a>
+  <span><b>Aiora</b> · Simulador educativo. Dinero ficticio, precios reales con retraso. No es asesoría de inversión.</span>
+  <span><a href="/terminos.html">Términos, privacidad y créditos</a></span>
  </div></footer>
 </div>
 
@@ -526,7 +559,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
   <div class="authbox">
     <button type="button" class="backl" id="aBack">← Volver</button>
     <div class="brand">
-      <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1 class="serif">Áurea</h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
+      <img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1 class="serif">Aiora</h1><div class="soft small">Simulador de bolsa · aprende a invertir con precios reales y dinero ficticio</div></div>
     </div>
     <div class="seg" role="group" aria-label="Acceso">
       <button type="button" id="aLogin" aria-pressed="true">Iniciar sesión</button>
@@ -554,10 +587,19 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
   </form>
 </div>
 
+<div id="suspended" class="center" hidden>
+  <div class="authbox">
+    <div class="brand"><img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Cuenta suspendida</h1><div class="soft small">Tus datos siguen guardados</div></div></div>
+    <div class="card small"><p style="margin:0">Suspendiste tu cuenta. Tu cartera, tu historial y tu avance están intactos. ¿Quieres reactivarla?</p></div>
+    <div class="err" id="spErr"></div>
+    <button class="pri" type="button" id="spOk">Reactivar mi cuenta</button>
+    <p style="text-align:center"><button type="button" class="ghost" id="spOut" style="color:var(--soft)">Cerrar sesión</button></p>
+  </div>
+</div>
 <div id="consent" class="center" hidden>
   <div class="authbox">
     <div class="brand"><img src="/logo-mark.svg" alt="" width="60" height="60" style="border-radius:16px"><div><h1>Antes de seguir</h1><div class="soft small">Actualizamos nuestros términos</div></div></div>
-    <div class="card small"><p>Áurea es un simulador educativo con dinero ficticio. No es asesoría de inversión. Guardamos tus datos solo para que la app funcione y puedes eliminar tu cuenta cuando quieras.</p><a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Leer los Términos y la Política de privacidad</a></div>
+    <div class="card small"><p>Aiora es un simulador educativo con dinero ficticio. No es asesoría de inversión. Guardamos tus datos solo para que la app funcione y puedes eliminar tu cuenta cuando quieras.</p><a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Leer los Términos y la Política de privacidad</a></div>
     <div class="err" id="cErr"></div>
     <button class="pri" type="button" id="cOk">Acepto y continuar</button>
     <p style="text-align:center"><button type="button" class="ghost" id="cOut" style="color:var(--soft)">Cerrar sesión</button></p>
@@ -573,6 +615,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
     <a href="#cartera" data-tab="cartera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Cartera</a>
     <a href="#aprende" data-tab="aprende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Aprende</a>
     <a href="#eventos" data-tab="eventos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg>Eventos</a>
+    <a href="#perfil" data-tab="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
   </div></nav>
 </div>
 <div id="sheetRoot"></div>
@@ -580,6 +623,7 @@ textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;bor
 
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="/testimonios.js"></script>
 <script src="/lecciones.js"></script>
 <script src="/glosario.js"></script>
 <script>
@@ -610,7 +654,7 @@ const LECC=CURSOS.flatMap(c=>c.lecciones.map(l=>({...l,curso:c})));
 const cfg=window.APP_CONFIG||{};
 let sb=null;
 let user=null,cuenta=null,pos=[],ops=[],movs=[],prog=new Set(),mkt=null,crange=9999;
-let quizRun=null,evolData=null,ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',msec='todos',mq='',mres=null,cmode='linea',ind={ma20:true,ma50:false,sr:true},divData=null,divReq=null,evFilt='todos';
+let quizRun=null,evolData=null,ctipo='error',range=132,filt='todas',tabCartera='posiciones',authMode='login',mcat='lima',msec='todos',mq='',mres=null,cmode='linea',ind={ma20:true,ma50:false,sr:true},divData=null,divReq=null,evFilt='todos',evView='eventos';
 const quizState={};
 const RIESGO=[
  {q:'¿Cuál es tu principal objetivo al invertir?',ops:['Proteger mi dinero, aunque gane poco','Hacerlo crecer de forma moderada','Hacerlo crecer lo más posible, aunque haya altibajos']},
@@ -644,7 +688,7 @@ async function resizeImage(file){
 
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3200)};
-const show=id=>{for(const k of ['boot','landing','auth','newpass','consent','app'])$(k).hidden=k!==id;if(id==='landing'){loadTicker();$('ldOut').hidden=!!cuenta;$('ldIn').hidden=!cuenta;for(const b of document.querySelectorAll('#landing [data-auth]'))if(b.closest('.ldfinal'))b.textContent=cuenta?'Ir a mi cuenta':'Crear mi cuenta'}window.scrollTo(0,0)};
+const show=id=>{for(const k of ['boot','landing','auth','newpass','consent','suspended','app'])$(k).hidden=k!==id;if(id==='landing'){loadTicker();$('ldOut').hidden=!!cuenta;$('ldIn').hidden=!cuenta;for(const b of document.querySelectorAll('#landing [data-auth]'))if(b.closest('.ldfinal'))b.textContent=cuenta?'Ir a mi cuenta':'Crear mi cuenta'}window.scrollTo(0,0)};
 
 /* ---------- market ---------- */
 const stock=tk=>mkt&&mkt.items[tk];
@@ -763,6 +807,7 @@ function drawChart(svg){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
  const {vals,labs,avg,dark,noAxis,ohlc,ma20,ma50,sr,vol}=data;
  let mn=Math.min(...vals),mx=Math.max(...vals);if(avg){mn=Math.min(mn,avg);mx=Math.max(mx,avg)}
+ if(data.base&&Math.abs(data.base-vals[vals.length-1])/data.base<.25){mn=Math.min(mn,data.base);mx=Math.max(mx,data.base)}
  if(ohlc){mn=Math.min(mn,...ohlc.map(o=>o[3]));mx=Math.max(mx,...ohlc.map(o=>o[2]))}
  for(const m of [ma20,ma50])if(m)for(const v of m)if(v!=null){mn=Math.min(mn,v);mx=Math.max(mx,v)}
  const pad=(mx-mn)*.1||mx*.02||1;mn-=pad;mx+=pad;
@@ -773,7 +818,9 @@ function drawChart(svg){
  const gid='g'+Math.random().toString(36).slice(2,7);
  let g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?(upc?'#f5c542':'#ffb0a8'):hex}" stop-opacity=".25"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient></defs>`;
  for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${dark?'rgba(255,255,255,.10)':'var(--line)'}" ${noAxis?'stroke-dasharray="2 6"':''}/>${noAxis?'':`<text x="${W-2}" y="${y+4}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${fmt.format(v)}</text>`}`}
- const d=vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+ let d=vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+ if(data.smooth&&vals.length>2){const P=vals.map((v,i)=>[X(i),Y(v)]);d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,t=.18;const c1=[p1[0]+(p2[0]-p0[0])*t,p1[1]+(p2[1]-p0[1])*t],c2=[p2[0]-(p3[0]-p1[0])*t,p2[1]-(p3[1]-p1[1])*t];c1[1]=Math.max(Math.min(c1[1],Math.max(p1[1],p2[1])),Math.min(p1[1],p2[1]));c2[1]=Math.max(Math.min(c2[1],Math.max(p1[1],p2[1])),Math.min(p1[1],p2[1]));d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}}
+ if(data.base&&data.base>mn&&data.base<mx){const y=Y(data.base);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5"/><text x="${L+4}" y="${y-6}" fill="rgba(255,255,255,.6)" font-size="11" font-weight="600">Capital inicial</text>`}
  if(vol){const vm=Math.max(...vol)||1,vb=H-B,vh=Math.round(H*.14),bw=Math.max(1,w/vals.length*.7);vol.forEach((v,i)=>{const hgt=v/vm*vh;const up=ohlc?ohlc[i][1]>=ohlc[i][0]:i&&vals[i]>=vals[i-1];g+=`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(vb-hgt).toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" fill="${up?'var(--up)':'var(--dn)'}" opacity=".28"/>`})}
  if(sr){for(const z of sr){const y=Y(z.v);if(y<T||y>T+hh)continue;const sc=z.t==='s'?'#0a8a8a':'#c2417a';g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${sc}" stroke-width="1.4" stroke-dasharray="2 4"/><text x="${L+4}" y="${z.t==='s'?y+14:y-6}" fill="${sc}" font-weight="700" font-size="11">${z.t==='s'?'Soporte':'Resistencia'} ${fmt.format(z.v)}</text>`}}
  if(ohlc){const bw=Math.max(1.5,Math.min(10,w/ohlc.length*.62));ohlc.forEach((o,i)=>{const [op,cl,hi,lo]=o,up=cl>=op,cc=up?'var(--up)':'var(--dn)',x=X(i);const y1=Y(Math.max(op,cl)),y2=Y(Math.min(op,cl));g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(hi).toFixed(1)}" y2="${Y(lo).toFixed(1)}" stroke="${cc}" stroke-width="1"/><rect x="${(x-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,y2-y1).toFixed(1)}" fill="${up?'var(--card)':cc}" stroke="${cc}" stroke-width="1.1"/>`})}
@@ -793,7 +840,7 @@ const ICO={
  cal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>',
  trophy:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>',
  open:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'};
-const divCountTxt=()=>{const n=held().length;return n?'Próximos pagos de tu cartera':'Quién paga y cuándo'};
+const divCountTxt=()=>{const n=held().length;return n?'Tus próximos pagos':'Quién paga y cuándo'};
 const smaArr=(cl,n)=>cl.map((_,i)=>i<n-1?null:cl.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
 function rsi(cl,n=14){if(cl.length<n+1)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=cl[i]-cl[i-1];d>=0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<cl.length;i++){const d=cl[i]-cl[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
 // Soportes y resistencias: mínimos y máximos locales del periodo, agrupados si están a menos de 1,5 % entre sí.
@@ -830,35 +877,40 @@ function divInfo(tk,arr){
 }
 
 /* ---------- eventos ---------- */
+// Eventos: solo convocatorias vigentes o futuras. "insc": abierta | proxima (aún no abre) | cerrada.
 const EVENTOS=[
- {f:'2026-12-05',h:'3:00 a 7:00 p. m.',t:'Investor Fest Lima 2026',org:'InValor',lugar:'Centro de Convenciones de Lima, San Borja',mod:'Presencial',precio:'Desde S/ 119',tipo:'Conferencia',url:'https://investor-fest2026.invalor.pe/',d:'Charlas sobre cómo abrir tu cuenta, comprar tu primera acción en la BVL, ETF e inversión inmobiliaria.'},
- {f:'2026-12-08',t:'Bolsa de Lima cerrada: Inmaculada Concepción',org:'BVL',mod:'Feriado',tipo:'Feriado',d:'No hay negociación en la Bolsa de Valores de Lima. Wall Street opera con normalidad.'},
- {f:'2026-12-09',t:'Bolsa de Lima cerrada: Batalla de Ayacucho',org:'BVL',mod:'Feriado',tipo:'Feriado',d:'No hay negociación en la Bolsa de Valores de Lima. Wall Street opera con normalidad.'},
- {f:'2026-12-09',t:'BCRP publica a los ingresantes de sus Cursos de Extensión 2027',org:'Banco Central de Reserva del Perú',mod:'Virtual',precio:'Gratis',tipo:'Programa',url:'https://catalogomucen.bcrp.gob.pe/cursos_extension/landing/index/cursos',d:'Resultados de los cursos de Economía Avanzada y Finanzas Avanzadas, que se dictan del 4 de enero al 29 de marzo de 2027. La postulación ya cerró.'},
- {f:'2026-12-25',t:'Navidad: bolsas cerradas',org:'BVL y NYSE',mod:'Feriado',tipo:'Feriado',d:'No hay negociación ni en Lima ni en Nueva York.'},
- {f:'2027-01-01',t:'Año Nuevo: bolsas cerradas',org:'BVL y NYSE',mod:'Feriado',tipo:'Feriado',d:'No hay negociación ni en Lima ni en Nueva York.'},
- {f:'2027-01-04',f2:'2027-03-29',t:'Cursos de Extensión del BCRP: Economía y Finanzas Avanzadas',org:'Banco Central de Reserva del Perú',lugar:'Lima',mod:'Presencial',precio:'Gratis, por concurso',tipo:'Programa',url:'https://catalogomucen.bcrp.gob.pe/cursos_extension/landing/index/cursos',d:'El programa de verano más prestigioso para estudiantes de economía y finanzas. Postula a la próxima edición desde septiembre.',cerrado:true},
- {f:'2027-01-11',f2:'2027-03-31',t:'Programa de Especialización en Mercado de Valores (PEMV)',org:'SMV',lugar:'Lima',mod:'Presencial',precio:'Por concurso',tipo:'Programa',url:'https://www.gob.pe/institucion/smv/noticias/1447104-hoy-se-inician-las-inscripciones-para-participar-en-el-xxviii-programa-de-especializacion-en-mercado-de-valores',d:'Para estudiantes con al menos 80 % de créditos o egresados recientes. La admisión de esta edición cerró el 1 de noviembre de 2026.',cerrado:true},
- {f:'2027-02-01',f2:'2027-03-22',h:'Lunes, 8:00 a 11:00 p. m.',t:'Curso: Inversión en la Bolsa de Valores de Lima 2027-1',org:'Cámara de Comercio de Lima',mod:'Virtual',precio:'Pago',tipo:'Curso',url:'https://lacamara.pe/eventos/curso-inversion-en-la-bolsa-de-valores-de-lima-2027-1/',d:'32 horas en vivo por Teams: funcionamiento de la BVL, análisis de empresas con ratios, gráficos de precios y diversificación. Certificado de la CCL.'},
- {f:'2027-04-15',t:'Wealth Expo Perú 2027',org:'Wealth Expo',lugar:'Lima',mod:'Presencial',precio:'Entrada general gratis',tipo:'Conferencia',url:'https://wealthexpo.la/en/peru/',d:'Charlas, paneles y talleres de trading, inversiones y mercados financieros. La edición 2026 fue el 17 y 18 de abril; revisa la fecha de 2027 en su web.',aprox:'Abril 2027'},
- {f:'2027-05-01',f2:'2027-05-02',t:'Circum Experiencia 2027',org:'Circum',lugar:'Lima',mod:'Presencial',precio:'Pago',tipo:'Conferencia',url:'https://circumexperiencia.com/',d:'Dos días de conferencias sobre inversiones, emprendimiento y crecimiento personal.'},
- {f:'2027-10-11',f2:'2027-10-17',t:'Semana Mundial del Inversionista 2027',org:'SMV e IOSCO',mod:'Presencial y virtual',precio:'Gratis',tipo:'Semana',url:'https://www.gob.pe/institucion/smv/campa%C3%B1as/142774-eventos-dirigidos-al-publico-en-general-como-potenciales-inversionistas',d:'Cada octubre la SMV organiza decenas de charlas y talleres gratuitos. La edición 2026 tuvo más de 50 actividades.',aprox:'Octubre 2027'},
- {t:'Cursos online de la Bolsa de Valores de Lima',org:'Bursen · Grupo BVL',mod:'Virtual',precio:'Pago',tipo:'Curso',url:'https://teleticket.com.pe/cursos-bursen-bvl',d:'Cursos cortos de la escuela de la BVL: inducción a la bolsa, cómo invertir en el mercado de valores y práctica con el simulador Rueda de Bolsa.',perm:true},
- {t:'Taller gratuito: cómo comprar tu primera acción',org:'InValor',mod:'Virtual',precio:'Gratis',tipo:'Taller',url:'https://landing5.invalor.pe/',d:'Introducción a la bolsa, value investing y cómo evaluar empresas. Al inscribirte te envían la fecha por WhatsApp.',perm:true},
- {t:'Cursos virtuales gratuitos de educación financiera',org:'SBS, ASBANC y bancos',mod:'Virtual',precio:'Gratis',tipo:'Curso',url:'https://www.sbs.gob.pe/Portals/1/Archivos/SMA/Cursos%20virtuales.pdf',d:'Lista oficial de la SBS con cursos gratuitos y a tu ritmo: Finanzas al toque, ABC del BCP, Gestionando mis finanzas y más.',perm:true},
- {t:'Charlas de la SMV para el público',org:'SMV',mod:'Presencial y virtual',precio:'Gratis',tipo:'Charlas',url:'https://www.gob.pe/institucion/smv/campa%C3%B1as/142774-eventos-dirigidos-al-publico-en-general-como-potenciales-inversionistas',d:'Charlas, material educativo y módulos de orientación de la Superintendencia del Mercado de Valores durante todo el año.',perm:true},
+ {f:'2026-12-05',h:'3:00 a 7:00 p. m.',t:'Investor Fest Lima 2026',org:'InValor',lugar:'Centro de Convenciones de Lima, San Borja',mod:'Presencial',precio:'Desde S/ 119',tipo:'Conferencia',insc:'abierta',url:'https://investor-fest2026.invalor.pe/',d:'Charlas para dar tus primeros pasos: cómo abrir tu cuenta, comprar tu primera acción en la BVL, invertir en ETF y en inmuebles.'},
+ {f:'2027-02-01',f2:'2027-03-22',h:'Lunes, 8:00 a 11:00 p. m.',t:'Curso: Inversión en la Bolsa de Valores de Lima 2027-1',org:'Cámara de Comercio de Lima',mod:'Virtual en vivo',precio:'Pago',tipo:'Curso',insc:'abierta',url:'https://lacamara.pe/eventos/curso-inversion-en-la-bolsa-de-valores-de-lima-2027-1/',d:'32 horas por Teams: cómo funciona la BVL, análisis de empresas con ratios, lectura de gráficos y diversificación. Certificado de la CCL.'},
+ {f:'2027-04-15',t:'Wealth Expo Perú 2027',org:'Wealth Expo',lugar:'Lima',mod:'Presencial',precio:'Entrada general gratis',tipo:'Conferencia',insc:'proxima',aprox:'Abril 2027',url:'https://wealthexpo.la/en/peru/',d:'Charlas, paneles y talleres de inversiones, trading y mercados financieros. La edición 2026 fue el 17 y 18 de abril; la fecha de 2027 aún no se anuncia.'},
+ {f:'2027-05-01',f2:'2027-05-02',t:'Circum Experiencia 2027',org:'Circum',lugar:'Lima',mod:'Presencial',precio:'Pago',tipo:'Conferencia',insc:'abierta',url:'https://circumexperiencia.com/',d:'Dos días de conferencias sobre inversiones, emprendimiento y crecimiento personal.'},
+ {f:'2027-09-21',t:'Convocatoria: Cursos de Extensión del BCRP 2028',org:'Banco Central de Reserva del Perú',mod:'Presencial',precio:'Gratis, por concurso',tipo:'Programa',insc:'proxima',aprox:'Septiembre 2027',url:'https://catalogomucen.bcrp.gob.pe/cursos_extension/landing/index/cursos',d:'Cursos de verano de Economía Avanzada y Finanzas Avanzadas, de enero a marzo. Para estudiantes de los últimos ciclos y egresados recientes. La convocatoria de 2027 abrió el 21 de septiembre de 2026.'},
+ {f:'2027-09-21',t:'Convocatoria: Programa de Especialización en Mercado de Valores (SMV)',org:'SMV',mod:'Presencial',precio:'Por concurso',tipo:'Programa',insc:'proxima',aprox:'Septiembre 2027',url:'https://www.gob.pe/institucion/smv/noticias/1447104-hoy-se-inician-las-inscripciones-para-participar-en-el-xxviii-programa-de-especializacion-en-mercado-de-valores',d:'Programa de enero a marzo para estudiantes con al menos 80 % de créditos o egresados recientes. La última convocatoria fue del 21 de septiembre al 1 de noviembre de 2026.'},
+ {f:'2027-10-11',f2:'2027-10-17',t:'Semana Mundial del Inversionista 2027',org:'SMV e IOSCO',mod:'Presencial y virtual',precio:'Gratis',tipo:'Semana',insc:'proxima',aprox:'Octubre 2027',url:'https://www.gob.pe/institucion/smv/campa%C3%B1as/142774-eventos-dirigidos-al-publico-en-general-como-potenciales-inversionistas',d:'Cada octubre la SMV organiza decenas de charlas y talleres gratuitos en todo el país. La edición 2026 tuvo más de 50 actividades.'},
+ {t:'Cursos online de la Bolsa de Valores de Lima',org:'Bursen · Grupo BVL',mod:'Virtual',precio:'Pago',tipo:'Curso',insc:'abierta',url:'https://teleticket.com.pe/cursos-bursen-bvl',d:'Cursos cortos de la escuela de la BVL: inducción a la bolsa, cómo invertir en el mercado de valores y práctica con el simulador Rueda de Bolsa.',perm:true},
+ {t:'Taller gratuito: cómo comprar tu primera acción',org:'InValor',mod:'Virtual',precio:'Gratis',tipo:'Taller',insc:'abierta',url:'https://landing5.invalor.pe/',d:'Introducción a la bolsa, value investing y cómo evaluar empresas. Al inscribirte te envían la fecha por WhatsApp.',perm:true},
+ {t:'Cursos virtuales gratuitos de educación financiera',org:'SBS, ASBANC y bancos',mod:'Virtual',precio:'Gratis',tipo:'Curso',insc:'abierta',url:'https://www.sbs.gob.pe/Portals/1/Archivos/SMA/Cursos%20virtuales.pdf',d:'Lista oficial de la SBS con cursos gratuitos y a tu ritmo: Finanzas al toque, ABC del BCP, Gestionando mis finanzas y más.',perm:true},
+ {t:'Charlas de la SMV para el público',org:'SMV',mod:'Presencial y virtual',precio:'Gratis',tipo:'Charlas',insc:'abierta',url:'https://www.gob.pe/institucion/smv/campa%C3%B1as/142774-eventos-dirigidos-al-publico-en-general-como-potenciales-inversionistas',d:'Charlas, material educativo y módulos de orientación de la Superintendencia del Mercado de Valores durante todo el año.',perm:true},
 ];
+// Calendario bursátil: feriados (BVL = feriados nacionales del Perú; NYSE) y decisiones de tasas.
+const CAL=[
+ ...[['2026-12-08','Inmaculada Concepción'],['2026-12-09','Batalla de Ayacucho'],['2026-12-25','Navidad'],['2027-01-01','Año Nuevo'],['2027-03-25','Jueves Santo'],['2027-03-26','Viernes Santo'],['2027-06-07','Batalla de Arica y Día de la Bandera'],['2027-06-29','San Pedro y San Pablo'],['2027-07-23','Día de la Fuerza Aérea'],['2027-07-28','Fiestas Patrias'],['2027-07-29','Fiestas Patrias'],['2027-08-06','Batalla de Junín'],['2027-08-30','Santa Rosa de Lima'],['2027-10-08','Combate de Angamos'],['2027-11-01','Todos los Santos'],['2027-12-08','Inmaculada Concepción'],['2027-12-09','Batalla de Ayacucho']].map(([f,n])=>({f,k:'lima',t:'Bolsa de Lima cerrada',n})),
+ ...[['2026-12-25','Navidad'],['2027-01-01','Año Nuevo'],['2027-01-18','Día de Martin Luther King Jr.'],['2027-02-15','Día de los Presidentes'],['2027-03-26','Viernes Santo'],['2027-05-31','Día de los Caídos'],['2027-06-18','Juneteenth (se observa)'],['2027-07-05','Día de la Independencia (se observa)'],['2027-09-06','Día del Trabajo'],['2027-11-25','Día de Acción de Gracias'],['2027-12-24','Navidad (se observa)']].map(([f,n])=>({f,k:'ny',t:'Wall Street cerrada',n})),
+ {f:'2026-12-10',k:'bcrp',t:'BCRP decide su tasa de referencia',n:'Hoy está en 4,50 %. El BCRP anuncia las fechas de 2027 en cada sesión.'},
+ ...['2027-01-27','2027-03-17','2027-04-28','2027-06-09','2027-07-28','2027-09-15','2027-11-17'].map(f=>({f,k:'fed',t:'La Fed decide su tasa de interés',n:'Reunión del Comité de Mercado Abierto (FOMC). Mueve a Wall Street y al dólar.'})),
+];
+const CALK={lima:['🇵🇪','Feriado BVL'],ny:['🇺🇸','Feriado NYSE'],bcrp:['🏦','BCRP'],fed:['🏛️','Reserva Federal']};
 const evFin=e=>e.f2||e.f;
-function proxEventos(n){const t=limaDay(Date.now());return EVENTOS.filter(e=>e.f&&evFin(e)>=t&&e.tipo!=='Feriado'&&!e.cerrado).sort((a,b)=>a.f<b.f?-1:1).slice(0,n)}
+function proxEventos(n){const t=limaDay(Date.now());return EVENTOS.filter(e=>e.f&&evFin(e)>=t&&e.insc==='abierta').sort((a,b)=>a.f<b.f?-1:1).slice(0,n)}
 const dEv=new Intl.DateTimeFormat('es-PE',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
 function evCard(e,i){
- const t=limaDay(Date.now()),past=e.f&&evFin(e)<t,fer=e.tipo==='Feriado',now=e.f&&e.f<=t&&evFin(e)>=t;
- const days=e.f?Math.round((D(e.f)-D(t))/864e5):null,dd=e.f?D(e.f):null;
+ const t=limaDay(Date.now()),now=e.f&&!e.aprox&&e.f<=t&&evFin(e)>=t;
+ const days=e.f&&!e.aprox?Math.round((D(e.f)-D(t))/864e5):null,dd=e.f?D(e.f):null;
  const badge=e.perm?`<div class="evd perm"><span class="ico">${ICO.open}</span><small>Abierto</small></div>`:e.aprox?`<div class="evd"><small>${esc(e.aprox.split(' ')[1]||'')}</small><b class="m">${esc(MES[dd.getUTCMonth()])}</b></div>`:`<div class="evd"><small>${MES[dd.getUTCMonth()]}</small><b>${dd.getUTCDate()}</b></div>`;
  const when=e.perm?'Inscripción abierta todo el año':e.aprox?`${esc(e.aprox)} · fecha por confirmar`:`${esc(dEv.format(dd))}${e.f2?` al ${esc(dEv.format(D(e.f2)))}`:''}${e.h?' · '+esc(e.h):''}`;
- const st=past?'<span class="st off">Finalizado</span>':now?'<span class="st live">En curso</span>':e.cerrado?'<span class="st off">Inscripciones cerradas</span>':days!=null&&days>=0&&days<=21&&!e.aprox?`<span class="st soon">${days===0?'Hoy':days===1?'Mañana':`En ${days} días`}</span>`:'';
- return `<article class="card evc${fer?' fer':''}${past?' past':''}">
+ const st=now?'<span class="st live">En curso</span>':e.insc==='proxima'?'<span class="st off">Aún no abre</span>':days!=null&&days>=0&&days<=21?`<span class="st soon">${days===0?'Hoy':days===1?'Mañana':`En ${days} días`}</span>`:'';
+ const btn=e.insc==='abierta'?(e.perm?'Ver cursos':/Pago|Desde/.test(e.precio||'')&&e.tipo==='Conferencia'?'Comprar entrada':'Inscribirme'):'Ver información';
+ return `<article class="card evc">
   ${badge}
   <div class="evb"><div class="evtag"><span class="k">${esc(e.tipo)}</span><span>${esc(e.mod)}</span>${e.precio?`<span class="${/Gratis|gratis/.test(e.precio)?'free':''}">${esc(e.precio)}</span>`:''}</div>
    <h3>${esc(e.t)}</h3>
@@ -866,8 +918,8 @@ function evCard(e,i){
    <p class="evw">${when}</p>
    <p class="small evdsc">${esc(e.d)}</p>
    <div class="evact">${st}
-    ${e.url&&!past?`<a href="${esc(e.url)}" target="_blank" rel="noopener" class="evbtn${e.cerrado||fer?' sec':''}">${e.cerrado||fer?'Ver información':e.perm?'Ver cursos':'Inscribirme'} ↗</a>`:''}
-    ${e.f&&!past&&!e.aprox&&!fer?`<button type="button" class="evcal" data-ics="${i}">+ Calendario</button>`:''}</div></div></article>`;
+    ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" class="evbtn${e.insc==='abierta'?'':' sec'}">${btn} ↗</a>`:''}
+    ${e.f&&!e.aprox&&!now?`<button type="button" class="evcal" data-ics="${i}">+ Calendario</button>`:''}</div></div></article>`;
 }
 function descargarICS(i){
  const e=EVENTOS[i];if(!e||!e.f)return;const z=s=>s.replace(/-/g,'');const end=D(evFin(e));end.setUTCDate(end.getUTCDate()+1);
@@ -911,11 +963,11 @@ function glosList(q){
  return L.length?`<div class="card">${L.map(([t,d])=>`<div class="gl"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`:'<div class="card empty">No encontramos ese término.</div>';
 }
 function compartir(kind){
- let text='Estoy aprendiendo a invertir en la bolsa con Áurea: precios reales y dinero ficticio. ¡Pruébalo gratis!';
- if(kind==='cartera'&&cuenta){const g=valor()-cuenta.capital;text=`Mi cartera en Áurea va ${pct(g/cuenta.capital)} (${sgn(g)}) invirtiendo con dinero ficticio y precios reales. ¿Me ganas? 📈`}
- if(kind==='quiz'&&quizRun){text=`Saqué ${quizRun.ok}/${quizRun.qs.length} en el test de inversiones de Áurea. ¿Cuánto sacas tú? 🧠`}
+ let text='Estoy aprendiendo a invertir en la bolsa con Aiora: precios reales y dinero ficticio. ¡Pruébalo gratis!';
+ if(kind==='cartera'&&cuenta){const g=valor()-cuenta.capital;text=`Mi cartera en Aiora va ${pct(g/cuenta.capital)} (${sgn(g)}) invirtiendo con dinero ficticio y precios reales. ¿Me ganas? 📈`}
+ if(kind==='quiz'&&quizRun){text=`Saqué ${quizRun.ok}/${quizRun.qs.length} en el test de inversiones de Aiora. ¿Cuánto sacas tú? 🧠`}
  const url=location.origin;
- if(navigator.share){navigator.share({title:'Áurea',text,url}).catch(()=>{});return}
+ if(navigator.share){navigator.share({title:'Aiora',text,url}).catch(()=>{});return}
  window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');
 }
 let tickerLoaded=false;
@@ -923,7 +975,8 @@ async function loadTicker(){
  if(tickerLoaded)return;tickerLoaded=true;
  try{const r=await fetch('/api/market');const j=await r.json();const it=(j.items||[]).filter(s=>s.price&&s.prev);
   const html=it.map(s=>{const c=s.price/s.prev-1;return `<span><b>${esc(s.id)}</b>${s.cur==='USD'?'US$ ':'S/ '}${fmt.format(s.price)} <span class="${c>=0?'u':'d'}">${c>=0?'▲':'▼'} ${fmt.format(Math.abs(c)*100)}%</span></span>`}).join('');
-  $('tk').innerHTML=html+html;}catch(e){$('tk').parentElement.hidden=true}
+  $('tk').innerHTML=html+html;$('tk2').innerHTML=[...it].reverse().map(s=>{const c=s.price/s.prev-1;return `<span><b>${esc(s.id)}</b>${s.cur==='USD'?'US$ ':'S/ '}${fmt.format(s.price)} <span class="${c>=0?'u':'d'}">${c>=0?'▲':'▼'} ${fmt.format(Math.abs(c)*100)}%</span></span>`}).join('').repeat(2);}catch(e){$('tk').parentElement.hidden=true;$('tk2').parentElement.hidden=true}
+ const T=window.TESTIMONIOS||[];if(T.length){$('testi').innerHTML=T.slice(0,6).map(t=>`<figure><blockquote>“${esc(t.texto)}”</blockquote><figcaption><b>${esc(t.nombre)}</b>${t.detalle?' · '+esc(t.detalle):''}</figcaption></figure>`).join('');$('testiWrap').hidden=false}
 }
 const PROGS=window.PROGRAMAS||[];
 function progStats(p){const ls=p.cursos.flatMap(cid=>(CURSOS.find(c=>c.id===cid)||{lecciones:[]}).lecciones);const done=ls.filter(l=>prog.has(l.id)).length;return {total:ls.length,done,qs:ls.reduce((a,l)=>a+l.quiz.length,0),cert:done===ls.length&&prog.has('test:exam-'+p.id)}}
@@ -957,7 +1010,7 @@ function confetti(){
  let f=0;const tick=()=>{x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++f<110)requestAnimationFrame(tick);else c.remove()};tick();
 }
 const LOGO_IMG=new Image();LOGO_IMG.src='/icon-512.png';
-const certCode=pid=>{let h=7;for(const ch of user.id+pid)h=(h*31+ch.charCodeAt(0))>>>0;return 'AU-'+pid.slice(0,3).toUpperCase()+'-'+h.toString(36).toUpperCase().slice(0,6)};
+const certCode=pid=>{let h=7;for(const ch of user.id+pid)h=(h*31+ch.charCodeAt(0))>>>0;return 'AI-'+pid.slice(0,3).toUpperCase()+'-'+h.toString(36).toUpperCase().slice(0,6)};
 function drawCert(pid){
  const p=PROGS.find(x=>x.id===pid),tb=testBest(),ex=tb['exam-'+pid];
  const nombre=[cuenta.nombre,cuenta.apellidos].filter(Boolean).join(' ')||user.email;
@@ -967,7 +1020,7 @@ function drawCert(pid){
  x.strokeStyle='#0f7a45';x.lineWidth=18;x.strokeRect(40,40,1520,1050);x.strokeStyle='#c9921c';x.lineWidth=3;x.strokeRect(70,70,1460,990);
  x.fillStyle='#073b24';x.fillRect(70,70,1460,150);
  if(LOGO_IMG.complete&&LOGO_IMG.naturalWidth)x.drawImage(LOGO_IMG,120,90,110,110);
- x.textAlign='left';x.fillStyle='#e9c46a';x.font='600 62px Fraunces, Georgia, serif';x.fillText('Áurea',255,158);x.fillStyle='#cfe5d8';x.font='600 20px Arial';x.fillText('SIMULADOR DE BOLSA',258,192);
+ x.textAlign='left';x.fillStyle='#e9c46a';x.font='800 60px Arial';x.fillText('Aiora',255,158);x.fillStyle='#cfe5d8';x.font='600 20px Arial';x.fillText('SIMULADOR DE BOLSA',258,192);
  x.textAlign='center';x.fillStyle='#0f7a45';x.font='700 34px Arial';x.fillText('CERTIFICADO DE FINALIZACIÓN',800,320);
  x.fillStyle='#4d6b5c';x.font='28px Arial';x.fillText('Se otorga el presente certificado a',800,390);
  x.fillStyle='#0b2e1f';let fs=76;x.font=`700 ${fs}px Georgia`;while(x.measureText(nombre).width>1300&&fs>40){fs-=4;x.font=`700 ${fs}px Georgia`}x.fillText(nombre,800,490);
@@ -978,7 +1031,7 @@ function drawCert(pid){
  x.beginPath();x.arc(800,880,78,0,Math.PI*2);x.fillStyle='#c9921c';x.fill();x.beginPath();x.arc(800,880,62,0,Math.PI*2);x.fillStyle='#f5c542';x.fill();x.fillStyle='#5a4200';x.font='700 54px Arial';x.fillText('★',800,900);
  x.textAlign='left';x.fillStyle='#0b2e1f';x.font='26px Arial';x.fillText(fecha,160,900);x.fillStyle='#4d6b5c';x.font='22px Arial';x.fillText('Fecha',160,935);
  x.textAlign='right';x.fillStyle='#0b2e1f';x.font='26px Arial';x.fillText(certCode(pid),1440,900);x.fillStyle='#4d6b5c';x.font='22px Arial';x.fillText('Código del certificado',1440,935);
- x.textAlign='center';x.fillStyle='#4d6b5c';x.font='20px Arial';x.fillText('Áurea · Simulador educativo de inversiones · Certificado de participación sin valor académico oficial',800,1030);
+ x.textAlign='center';x.fillStyle='#4d6b5c';x.font='20px Arial';x.fillText('Aiora · Simulador educativo de inversiones · Certificado de participación sin valor académico oficial',800,1030);
  return c;
 }
 function openCert(pid){
@@ -991,7 +1044,7 @@ function openCert(pid){
   <div class="actions" style="margin-top:12px"><a class="act main" href="${url}" download="Certificado-${esc(p.titulo.replace(/\s+/g,'-'))}.png">Descargar</a><button type="button" class="act" id="certShare">Compartir</button></div>
   <button type="button" class="ghost" id="ok0" style="width:100%;color:var(--soft)">Cerrar</button></div></div>`;
  $('ok0').onclick=closeSheet;$('veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
- $('certShare').onclick=()=>c.toBlob(async b=>{const f=new File([b],'certificado.png',{type:'image/png'});const text=`¡Terminé el programa ${p.titulo} en Áurea! 🎓`;try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else if(navigator.share)await navigator.share({text,url:location.origin});else window.open('https://wa.me/?text='+encodeURIComponent(text+' '+location.origin),'_blank','noopener')}catch(e){}});
+ $('certShare').onclick=()=>c.toBlob(async b=>{const f=new File([b],'certificado.png',{type:'image/png'});const text=`¡Terminé el programa ${p.titulo} en Aiora! 🎓`;try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else if(navigator.share)await navigator.share({text,url:location.origin});else window.open('https://wa.me/?text='+encodeURIComponent(text+' '+location.origin),'_blank','noopener')}catch(e){}});
  confetti();
 }
 const nextLesson=()=>LECC.find(l=>!prog.has(l.id));
@@ -1037,6 +1090,7 @@ const screens={
    <div class="big num">${sol(v)}</div>
    <div class="chg"><span class="badge ${cls(pl)}">${pl>=0?'▲':'▼'} ${pct(pl/cuenta.capital)}</span><span class="${cls(pl)}">${sgn(pl)} en total</span><span class="${cls(d)}">${sgn(d)} hoy</span></div>
    <div class="fig"><svg data-chart="cartera" role="img" aria-label="Evolución del valor de tu cuenta"></svg></div>
+   <div class="ranges dark mini" role="group" aria-label="Periodo">${[[7,'1S'],[30,'1M'],[90,'3M'],[9999,'Todo']].map(([r,l])=>`<button type="button" data-crange="${r}" aria-pressed="${r===crange}">${l}</button>`).join('')}</div>
    <div class="kpis">
     <div><small>Disponible</small><b class="num">${sol(cash)}</b></div>
     <div><small>Invertido</small><b class="num">${sol(inv)}</b></div>
@@ -1046,14 +1100,16 @@ const screens={
   </section>
   <div class="actions"><a class="main" href="#mercado">Invertir</a><button type="button" class="act" data-fondos="deposito">+ Agregar dinero</button></div>
   <div class="duo">
-   <a href="#dividendos"><span class="ico">${ICO.cal}</span><span><b>Dividendos</b><small>${divCountTxt()}</small></span><i>›</i></a>
+   <a href="#dividendos"><span class="ico">${ICO.cal}</span><span><b>Calendario de dividendos</b><small>${divCountTxt()}</small></span><i>›</i></a>
    <a href="#logros"><span class="ico">${ICO.trophy}</span><span><b>Logros</b><small>${logros().filter(x=>x.ok).length} de ${logros().length} · racha ${racha()} ${racha()===1?'día':'días'}</small></span><i>›</i></a>
   </div>
   <div class="sec"><h2 style="margin:0">Lo que más se movió hoy en Lima</h2><a href="#mercado">Mercado</a></div>
   <div class="list">${top.map(stockRow).join('')}</div>
   ${gan.length?`<div class="sec"><h2 style="margin:0">Las que más suben en EE. UU.</h2></div><div class="list">${gan.map(stockRow).join('')}</div>`:''}
 `,
-  after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();if(r)s._data={vals:r.vals,labs:r.labs,dark:true,noAxis:true}}};
+  after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();if(!r)return;let vals=r.vals,labs=r.labs;
+   if(crange<9999){const cut=limaDay(Date.now()-crange*864e5);let i=labs.findIndex(d=>d>=cut);if(i>0&&labs.length-i>=2){vals=vals.slice(i);labs=labs.slice(i)}}
+   s._data={vals,labs,dark:true,noAxis:true,smooth:true,base:+cuenta.capital}}};
  },
  mercado(){
   const CATS=[['lima','Bolsa de Lima'],['eeuu','EE. UU.'],['latam','Latinoamérica'],['etf','ETF'],['bonos','Bonos'],['todas','Todo']];
@@ -1325,7 +1381,7 @@ const screens={
  perfil(){
   const pf=cuenta.riesgo_perfil,full=[cuenta.nombre,cuenta.apellidos].filter(Boolean).join(' ')||user.email;
   const filled=['nombre','apellidos','celular','ciudad','ocupacion','institucion','nacimiento','objetivo'].filter(k=>cuenta[k]).length;
-  return {title:'Perfil',back:true,html:`
+  return {title:'Perfil',html:`
   <div class="phead">
    <div class="camb">${avatar(96)}<label for="fFoto" aria-label="Cambiar foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label><input id="fFoto" type="file" accept="image/*" hidden></div>
    <h2 style="margin:6px 0 0">${esc(full)}</h2>
@@ -1337,19 +1393,28 @@ const screens={
    <div class="stat"><small>Valor de tu cuenta</small><b>${sol(valor())}</b></div>
    <div class="stat"><small>Nivel</small><b>${esc(nivel().name)}</b><small class="soft">${nivel().xp} puntos</small></div>
   </div>
+  <div class="card"><h2>Tu actividad</h2><div class="kv">
+   <span>Miembro desde</span><span>${esc(new Intl.DateTimeFormat('es-PE',{month:'long',year:'numeric',timeZone:'America/Lima'}).format(new Date(cuenta.creado)))}</span>
+   <span>Operaciones realizadas</span><span>${ops.length}</span>
+   <span>Inversiones activas</span><span>${held().length}</span>
+   <span>Lecciones completadas</span><span>${lessonsDone()} de ${LECC.length}</span>
+   <span>Certificados</span><span>${PROGS.filter(p=>progStats(p).cert).length} de ${PROGS.length}</span>
+   <span>Racha actual</span><span>🔥 ${racha()} ${racha()===1?'día':'días'}</span></div></div>
   <div class="list menu">
    <a href="#logros"><span class="mic">🏆</span><span><span class="t">Logros y certificados</span><span class="s">${logros().filter(x=>x.ok).length} de ${logros().length} insignias · ${PROGS.filter(p=>progStats(p).cert).length} certificados · 🔥 ${racha()} días</span></span><span class="soft">›</span></a>
    <a href="#datos"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><span class="t">Mis datos personales</span><span class="s">${filled} de 8 datos completados</span></span><span class="soft">›</span></a>
    <a href="#riesgo"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-6"/></svg></span><span><span class="t">Test de perfil de riesgo</span><span class="s">${pf?'Tu perfil: '+esc(pf)+' · repetir test':'Descubre qué tipo de inversionista eres'}</span></span><span class="soft">›</span></a>
    <a href="#seguridad"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><span class="t">Seguridad y contraseña</span><span class="s">Cambiar tu contraseña</span></span><span class="soft">›</span></a>
+   <a href="#ayuda"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h0"/></svg></span><span><span class="t">Ayuda y preguntas frecuentes</span><span class="s">Cómo funciona Aiora, horarios, comisiones</span></span><span class="soft">›</span></a>
+   <button type="button" class="mi" data-share="app"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><span><span class="t">Invita a un amigo</span><span class="s">Comparte Aiora y compitan con su cartera</span></span><span class="soft">›</span></button>
    <a href="#comentarios"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><span class="t">Enviar comentarios</span><span class="s">Reporta un error o cuéntanos una idea</span></span><span class="soft">›</span></a>
    <a href="#reiniciar"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></span><span><span class="t">Empezar de nuevo</span><span class="s">Reiniciar tu cartera con otro capital</span></span><span class="soft">›</span></a>
   </div>
   <div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="small"><b>Instálala en tu celular</b><br>Android: menú ⋮ → Agregar a pantalla principal. iPhone: Compartir → Agregar a inicio.</div></div></div>
   <div class="list menu"><a href="/terminos.html" target="_blank" rel="noopener"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></span><span><span class="t">Términos y privacidad</span><span class="s">Cómo usamos tus datos</span></span><span class="soft">›</span></a>
-   <a href="#eliminar"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><span class="t">Eliminar mi cuenta</span><span class="s">Borra tus datos de forma permanente</span></span><span class="soft">›</span></a></div>
+   <a href="#eliminar"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><span class="t">Suspender o eliminar mi cuenta</span><span class="s">Pausa tu cuenta o bórrala con tu contraseña</span></span><span class="soft">›</span></a></div>
   <div class="list menu"><button type="button" class="mi" id="pOut"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="t" style="color:var(--dn)">Cerrar sesión</span><span></span></button></div>
-  <p class="note">Áurea es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
+  <p class="note">Aiora es un simulador educativo con dinero ficticio. Precios reales con retraso de Yahoo Finance. Comisión simulada de 0,5 % (mínimo S/ 5). No es una recomendación de inversión.</p>`};
  },
  datos(){
   const v=k=>esc(cuenta[k]||'');
@@ -1401,15 +1466,36 @@ const screens={
  comentarios(){
   return {title:'Comentarios',back:true,html:`<form class="card" id="fCom" novalidate>
    <p>Estás probando una versión nueva. Cuéntanos qué falló o qué te gustaría que tenga la app.</p>
-   <div class="chips" role="group" aria-label="Tipo">${[['error','Algo falló'],['idea','Tengo una idea'],['otro','Otro']].map(([k,l])=>`<button type="button" data-ctipo="${k}" aria-pressed="${ctipo===k}">${l}</button>`).join('')}</div>
-   <label for="cMsg">Tu mensaje</label><textarea id="cMsg" maxlength="2000" rows="6" placeholder="${ctipo==='error'?'¿Qué pasó? ¿En qué pantalla? ¿Qué esperabas que pasara?':'Escribe aquí…'}"></textarea>
+   <div class="chips" role="group" aria-label="Tipo">${[['error','Algo falló'],['idea','Tengo una idea'],['testimonio','Dejar mi opinión'],['otro','Otro']].map(([k,l])=>`<button type="button" data-ctipo="${k}" aria-pressed="${ctipo===k}">${l}</button>`).join('')}</div>
+   <label for="cMsg">Tu mensaje</label><textarea id="cMsg" maxlength="2000" rows="6" placeholder="${ctipo==='error'?'¿Qué pasó? ¿En qué pantalla? ¿Qué esperabas que pasara?':ctipo==='testimonio'?'¿Qué te pareció Aiora? ¿Qué aprendiste?':'Escribe aquí…'}"></textarea>
+   ${ctipo==='testimonio'?`<label class="chk"><input type="checkbox" id="cPub"> Autorizo que publiquen mi opinión en la página de Aiora con mi nombre</label>`:''}
    <div class="err" id="cmErr" role="alert"></div>
    <button class="pri" type="submit">Enviar</button></form>`};
  },
+ ayuda(){
+  const Q=[
+   ['¿El dinero es real?','No. Empiezas con S/ 10 000 ficticios y puedes agregar más en Cartera. No puedes depositar ni retirar dinero real.'],
+   ['¿Los precios son reales?','Sí. Vienen de Yahoo Finance con unos 15 minutos de retraso. Las acciones de Lima que se negocian poco muestran su último cierre.'],
+   ['¿En qué horario puedo comprar y vender?','Bolsa de Lima: lunes a viernes de 9:00 a. m. a 4:00 p. m. Wall Street: de 9:30 a. m. a 4:00 p. m. hora de Nueva York (en el Perú, 9:30 a. m. a 4:00 p. m. de noviembre a marzo y 8:30 a. m. a 3:00 p. m. el resto del año). Los feriados están en Eventos → Calendario bursátil.'],
+   ['¿Cuánto cobra la comisión?','0,5 % del monto de cada operación, con un mínimo de S/ 5, parecido a lo que cobran los brókers en el Perú.'],
+   ['¿Cómo se calcula el tipo de cambio?','Las acciones en dólares se convierten a soles con el tipo de cambio del mercado del momento de la operación.'],
+   ['¿Cómo obtengo un certificado?','Completa todas las lecciones de un programa y aprueba su examen final con 80 % o más. El certificado sale con tu nombre y un código único.'],
+   ['¿Se pagan dividendos en el simulador?','Todavía no. En Cartera → Calendario de dividendos ves cuánto y cuándo te pagarían tus acciones.'],
+   ['¿Puedo pausar mi cuenta?','Sí. En Perfil → Suspender o eliminar mi cuenta puedes suspenderla sin perder nada, o eliminarla para siempre con tu contraseña.'],
+  ];
+  return {title:'Ayuda',back:true,html:`${Q.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+  <a class="card course" href="#comentarios" style="text-decoration:none;color:inherit"><span class="logo" style="background:var(--pink);width:52px;height:52px">?</span><span><h3>¿No encontraste tu respuesta?</h3><span class="soft small">Escríbenos desde Enviar comentarios</span></span></a>`};
+ },
  eliminar(){
-  return {title:'Eliminar cuenta',back:true,html:`<div class="card"><h2 style="color:var(--dn)">Esto no se puede deshacer</h2>
-   <p>Se borrarán de forma permanente tu cuenta, tu cartera, tu historial, tus depósitos, tus datos personales, tu foto, tu perfil de riesgo y tu avance en Aprende.</p>
-   <label for="delTxt">Escribe <b>ELIMINAR</b> para confirmar</label><input id="delTxt" autocomplete="off" autocapitalize="characters">
+  return {title:'Suspender o eliminar',back:true,html:`
+  <div class="card"><h2>Suspender mi cuenta</h2>
+   <p class="small">Pausa tu cuenta sin perder nada: tu cartera, tu historial y tu avance quedan guardados. Cerramos tu sesión y, cuando vuelvas a entrar, podrás reactivarla con un toque.</p>
+   ${pwField('susPass','current-password','Escribe tu contraseña para confirmar')}
+   <div class="err" id="susErr" role="alert"></div>
+   <button type="button" id="susGo" style="width:100%">Suspender mi cuenta</button></div>
+  <div class="card"><h2 style="color:var(--dn)">Eliminar mi cuenta para siempre</h2>
+   <p class="small">Se borrarán de forma permanente tu cuenta, tu cartera, tu historial, tus depósitos, tus datos personales, tu foto, tu perfil de riesgo y tu avance en Aprende. Esto no se puede deshacer.</p>
+   ${pwField('delPass','current-password','Escribe tu contraseña para eliminar')}
    <div class="err" id="delErr" role="alert"></div>
    <button type="button" id="delGo" class="pri" style="background:var(--dn);border-color:var(--dn)">Eliminar mi cuenta para siempre</button></div>`};
  },
@@ -1437,21 +1523,35 @@ const screens={
  },
  eventos(){
   const t=limaDay(Date.now());
-  const F=[['todos','Todo'],['conf','Conferencias'],['cursos','Cursos y programas'],['gratis','Gratis'],['feriados','Feriados']];
+  const seg=`<div class="seg" role="group" aria-label="Sección" style="margin-bottom:12px"><button type="button" data-evv="eventos" aria-pressed="${evView==='eventos'}">Eventos y cursos</button><button type="button" data-evv="cal" aria-pressed="${evView==='cal'}">Calendario bursátil</button></div>`;
+  if(evView==='cal'){
+   const L=sesion('lima'),N=sesion('ny');
+   const items=CAL.filter(c=>c.f>=t).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:a.k<b.k?-1:1);
+   const g={};for(const c of items)(g[c.f.slice(0,7)]=g[c.f.slice(0,7)]||[]).push(c);
+   const mName=k=>new Intl.DateTimeFormat('es-PE',{month:'long',year:'numeric',timeZone:'UTC'}).format(D(k+'-15'));
+   const nyLima=zonedNow('America/New_York').m-zonedNow('America/Lima').m;
+   return {title:'Eventos',html:`${seg}
+   <div class="mkt2">
+    <div class="card"><span class="dot ${L.open?'on':''}"></span><b>Bolsa de Lima</b><small>${L.open?'Abierta ahora':'Cerrada'+(L.fer?' por feriado':'')}</small><small class="soft">Lun a vie · 9:00 a. m. a 4:00 p. m.</small></div>
+    <div class="card"><span class="dot ${N.open?'on':''}"></span><b>Wall Street</b><small>${N.open?'Abierta ahora':'Cerrada'+(N.fer?' por feriado':'')}</small><small class="soft">Lun a vie · ${nyLima>0?'8:30 a. m. a 3:00 p. m.':'9:30 a. m. a 4:00 p. m.'} (hora de Lima)</small></div>
+   </div>
+   <div class="legend2">${Object.entries(CALK).map(([k,[i,l]])=>`<span>${i} ${l}</span>`).join('')}</div>
+   ${Object.entries(g).map(([k,a])=>`<div class="mhead">${esc(mName(k))}</div><div class="list">${a.map(c=>{const dd=D(c.f),days=Math.round((dd-D(t))/864e5);return `<div class="item cal ${c.k}"><span class="cday"><small>${MES[dd.getUTCMonth()]}</small><b>${dd.getUTCDate()}</b></span><span><span class="t">${CALK[c.k][0]} ${esc(c.t)}</span><span class="s">${esc(c.n)}</span></span><span class="r soft small">${days===0?'Hoy':days===1?'Mañana':days<=30?`en ${days} d`:esc(new Intl.DateTimeFormat('es-PE',{weekday:'short',timeZone:'UTC'}).format(dd))}</span></div>`}).join('')}</div>`).join('')}
+   <p class="note">Feriados nacionales del Perú 2027 (la BVL no opera) y de la Bolsa de Nueva York. Fechas de la Reserva Federal según su calendario publicado el 12 de noviembre de 2026. El Perú puede declarar días no laborables adicionales.</p>`};
+  }
+  const F=[['todos','Todo'],['conf','Conferencias'],['cursos','Cursos y programas'],['gratis','Gratis']];
   const all=EVENTOS.map((e,i)=>({e,i})).filter(({e})=>!e.f||evFin(e)>=t);
-  const fil=({e})=>evFilt==='todos'?e.tipo!=='Feriado':evFilt==='conf'?/Conferencia|Semana|Charlas/.test(e.tipo):evFilt==='cursos'?/Curso|Programa|Taller/.test(e.tipo):evFilt==='gratis'?/Gratis|gratis/.test(e.precio||''):e.tipo==='Feriado';
+  const fil=({e})=>evFilt==='todos'?true:evFilt==='conf'?/Conferencia|Semana|Charlas/.test(e.tipo):evFilt==='cursos'?/Curso|Programa|Taller/.test(e.tipo):/Gratis|gratis/.test(e.precio||'');
   const L=all.filter(fil);
-  const dated=L.filter(x=>x.e.f).sort((a,b)=>a.e.f<b.e.f?-1:1),perm=L.filter(x=>!x.e.f);
-  const groups={};for(const x of dated){const k=x.e.aprox?'Más adelante':x.e.f.slice(0,7);(groups[k]=groups[k]||[]).push(x)}
-  const mName=k=>k==='Más adelante'?k:new Intl.DateTimeFormat('es-PE',{month:'long',year:'numeric',timeZone:'UTC'}).format(D(k+'-15'));
-  const nxt=dated.find(x=>x.e.tipo!=='Feriado'&&!x.e.cerrado);
-  return {title:'Eventos',html:`
-  <section class="evhero"><small>Agenda de bolsa y finanzas</small><h2>${nxt?esc(nxt.e.t):'Eventos de bolsa'}</h2>${nxt?`<p>${esc(dEv.format(D(nxt.e.f)))} · ${esc(nxt.e.org)}</p>`:''}<span>${all.filter(x=>x.e.tipo!=='Feriado').length} eventos, cursos y programas · ${all.filter(x=>x.e.tipo==='Feriado').length} feriados</span></section>
+  const open=L.filter(x=>x.e.f&&x.e.insc==='abierta').sort((a,b)=>a.e.f<b.e.f?-1:1),soon=L.filter(x=>x.e.insc==='proxima').sort((a,b)=>a.e.f<b.e.f?-1:1),perm=L.filter(x=>x.e.perm);
+  const nxt=all.filter(x=>x.e.f&&x.e.insc==='abierta').sort((a,b)=>a.e.f<b.e.f?-1:1)[0];
+  const sec=(h,a)=>a.length?`<div class="mhead">${h}</div>${a.map(({e,i})=>evCard(e,i)).join('')}`:'';
+  return {title:'Eventos',html:`${seg}
+  ${nxt?`<section class="evhero"><small>Próximo evento</small><h2>${esc(nxt.e.t)}</h2><p>${esc(dEv.format(D(nxt.e.f)))} · ${esc(nxt.e.org)}</p><span>${open.length+perm.length} con inscripción abierta · ${soon.length} por abrir</span></section>`:''}
   <div class="chips secs" role="group" aria-label="Filtro">${F.map(([k,l])=>`<button type="button" data-evf="${k}" aria-pressed="${evFilt===k}">${l}</button>`).join('')}</div>
-  ${Object.entries(groups).map(([k,a])=>`<div class="mhead">${esc(mName(k))}</div>${a.map(({e,i})=>evCard(e,i)).join('')}`).join('')}
-  ${perm.length?`<div class="mhead">Disponibles todo el año</div>${perm.map(({e,i})=>evCard(e,i)).join('')}`:''}
+  ${sec('Inscripciones abiertas',open)}${sec('Siempre disponibles',perm)}${sec('Próximas convocatorias',soon)}
   ${L.length?'':'<div class="card empty">No hay eventos con este filtro.</div>'}
-  <p class="note">Revisa siempre la fecha y el precio en la página del organizador antes de inscribirte. Áurea no organiza estos eventos. ¿Conoces otro? Cuéntanos en Perfil → Enviar comentarios.</p>`};
+  <p class="note">Revisa siempre la fecha y el precio en la página del organizador antes de inscribirte. Aiora no organiza estos eventos. ¿Conoces otro? Cuéntanos en Perfil → Enviar comentarios.</p>`};
  },
  reiniciar(){
   return {title:'Empezar de nuevo',back:true,html:`<div class="card"><p>Si solo quieres más dinero, usa <b>Agregar dinero</b> en Cartera. Reiniciar borra tus acciones, tu historial y tus depósitos, y empiezas con el capital que elijas. Tu avance en Aprende, tus datos y tu perfil de riesgo se mantienen.</p>
@@ -1467,12 +1567,12 @@ function render(){
  const h=(location.hash||'#inicio').slice(1),[name,arg]=h.split('/');
  const fn=screens[name]||screens.inicio;
  const r=fn(arg?decodeURIComponent(arg):undefined);
- $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=!!r.back||name==='perfil';$('hAv').innerHTML=avatar(34);
- const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'aprende',programa:'aprende',logros:'inicio',tests:'aprende',dividendos:'cartera',datos:'perfil',riesgo:'aprende',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
+ $('title').innerHTML=r.title;$('back').hidden=!r.back;$('hLogo').hidden=!!r.back;$('hAv').hidden=true;$('hAv').innerHTML=avatar(34);
+ const tab={accion:'mercado',curso:'aprende',leccion:'aprende',glosario:'aprende',quiz:'aprende',programa:'aprende',logros:'inicio',tests:'aprende',dividendos:'cartera',datos:'perfil',ayuda:'perfil',riesgo:'aprende',seguridad:'perfil',reiniciar:'perfil',comentarios:'perfil',eliminar:'perfil'}[name]||(screens[name]?name:'inicio');
  for(const a of document.querySelectorAll('nav.tabs a'))a.toggleAttribute('aria-current',a.dataset.tab===tab),a.dataset.tab===tab&&a.setAttribute('aria-current','page');
  $('view').innerHTML=r.html;r.after&&r.after();mountCharts();
  if(curView!==h){window.scrollTo(0,0);curView=h}
- document.title=($('title').textContent||'Inicio')+' · Áurea';
+ document.title=($('title').textContent||'Inicio')+' · Aiora';
 }
 addEventListener('hashchange',()=>{closeSheet();if(quizRun&&quizRun.done&&!location.hash.startsWith('#quiz/'))quizRun=null;render()});
 $('back').addEventListener('click',()=>history.length>1?history.back():(location.hash='#inicio'));
@@ -1580,19 +1680,25 @@ $('view').addEventListener('click',async e=>{
  if(t.dataset.cmode){cmode=t.dataset.cmode;return render()}
  if(t.dataset.ind){ind[t.dataset.ind]=!ind[t.dataset.ind];return render()}
  if(t.dataset.evf){evFilt=t.dataset.evf;return render()}
+ if(t.dataset.evv){evView=t.dataset.evv;return render()}
  if(t.dataset.ics)return descargarICS(+t.dataset.ics);
  if(t.dataset.share)return compartir(t.dataset.share);
  if(t.dataset.cert)return openCert(t.dataset.cert);
  if(t.dataset.qa!=null&&quizRun&&quizRun.ans==null){const k=+t.dataset.qa;quizRun.ans=k;if(k===quizRun.qs[quizRun.i].ok)quizRun.ok++;return render()}
  if(t.id==='qNext'){quizRun.i++;quizRun.ans=null;if(quizRun.i>=quizRun.qs.length){quizRun.done=true;saveQuiz()}return render()}
  if(t.id==='qAgain'){const id=quizRun.id;quizRun=null;location.hash='#quiz/'+id;return render()}
- if(t.dataset.ctipo){ctipo=t.dataset.ctipo;for(const b of document.querySelectorAll('[data-ctipo]'))b.setAttribute('aria-pressed',b.dataset.ctipo===ctipo);return}
- if(t.id==='delGo'){
-  if($('delTxt').value.trim().toUpperCase()!=='ELIMINAR'){$('delErr').textContent='Escribe ELIMINAR para confirmar.';return}
-  t.disabled=true;t.textContent='Eliminando…';
+ if(t.dataset.ctipo){const keep=$('cMsg')?$('cMsg').value:'';ctipo=t.dataset.ctipo;render();if($('cMsg'))$('cMsg').value=keep;return}
+ if(t.id==='delGo'||t.id==='susGo'){
+  const del=t.id==='delGo',pw=$(del?'delPass':'susPass').value,er=$(del?'delErr':'susErr');er.textContent='';
+  if(!pw){er.textContent='Escribe tu contraseña.';return}
+  const label=t.textContent;t.disabled=true;t.textContent='Verificando…';
+  const chk=await sb.auth.signInWithPassword({email:user.email,password:pw});
+  if(chk.error){t.disabled=false;t.textContent=label;er.textContent='La contraseña no es correcta.';return}
+  if(!del){const r=await sb.auth.updateUser({data:{suspendida:new Date().toISOString()}});if(r.error){t.disabled=false;t.textContent=label;er.textContent='No se pudo suspender: '+r.error.message;return}await sb.auth.signOut();toast('Tu cuenta quedó suspendida');return}
+  t.textContent='Eliminando…';
   try{const l=await sb.storage.from('avatars').list(user.id);if(l.data&&l.data.length)await sb.storage.from('avatars').remove(l.data.map(f=>user.id+'/'+f.name))}catch(e){}
   const r=await sb.rpc('eliminar_mi_cuenta');
-  if(r.error){t.disabled=false;t.textContent='Eliminar mi cuenta para siempre';$('delErr').textContent='No se pudo eliminar: '+r.error.message;return}
+  if(r.error){t.disabled=false;t.textContent=label;er.textContent='No se pudo eliminar: '+r.error.message;return}
   await sb.auth.signOut();toast('Tu cuenta fue eliminada');return}
  if(t.dataset.crange){crange=+t.dataset.crange;return render()}
  if(t.dataset.fondos)return openFondos(t.dataset.fondos);
@@ -1651,7 +1757,9 @@ $('view').addEventListener('submit',async e=>{
  if(e.target.id==='fCom'){
   const m=$('cMsg').value.trim(),er=$('cmErr');er.className='err';
   if(m.length<3){er.textContent='Escribe un poco más.';return}
-  const r=await sb.from('comentarios').insert({user_id:user.id,tipo:ctipo,mensaje:m,pantalla:'perfil'});
+  const nm=[cuenta.nombre,cuenta.apellidos].filter(Boolean).join(' ');
+  const msg=ctipo==='testimonio'?`[OPINIÓN · ${$('cPub')&&$('cPub').checked?'autoriza publicar como '+(nm||user.email):'no autoriza publicar'}] ${m}`:m;
+  const r=await sb.from('comentarios').insert({user_id:user.id,tipo:ctipo==='testimonio'?'otro':ctipo,mensaje:msg.slice(0,2000),pantalla:ctipo==='testimonio'?'opinion':'perfil'});
   if(r.error){er.textContent='No se pudo enviar. Intenta de nuevo.';return}
   $('cMsg').value='';er.className='ok';er.textContent='¡Gracias! Recibimos tu comentario.';
  }
@@ -1694,6 +1802,8 @@ $('aForm').addEventListener('submit',async e=>{
   else{const r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin});if(r.error)err(authMsg(r.error.message));else{$('aErr').className='ok';$('aErr').textContent='Si el correo tiene cuenta, te llegará un enlace para cambiar tu contraseña.'}}
  }finally{$('aGo').disabled=false}
 });
+$('spOut').onclick=()=>sb.auth.signOut();
+$('spOk').onclick=async()=>{const r=await sb.auth.updateUser({data:{suspendida:null}});if(r.error){$('spErr').textContent='No se pudo reactivar: '+r.error.message;return}user=r.data.user;toast('¡Bienvenido de vuelta!');start()};
 $('cOk').onclick=async()=>{const r=await sb.rpc('aceptar_terminos');if(r.error){$('cErr').textContent='No se pudo guardar. Intenta de nuevo.';return}cuenta.acepto_terminos=new Date().toISOString();show('app');render()};
 $('cOut').onclick=()=>sb.auth.signOut();
 $('npForm').addEventListener('submit',async e=>{
@@ -1715,6 +1825,7 @@ async function start(){
  if(starting)return;starting=true;
  try{
   show('boot');$('boot').innerHTML='<div class="soft">Cargando tu cuenta…</div>';
+  if(user.user_metadata?.suspendida){show('suspended');if(!mkt)loadMarket().catch(()=>{});return}
   await Promise.all([mkt?null:loadMarket(),loadAccount()]);
   if(!cuenta.acepto_terminos){
    if(user.user_metadata?.acepto_terminos){const r=await sb.rpc('aceptar_terminos');if(!r.error)cuenta.acepto_terminos=new Date().toISOString()}

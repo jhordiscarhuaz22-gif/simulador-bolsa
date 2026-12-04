@@ -1,4 +1,4 @@
-# Áurea
+# Aiora
 
 Simulador de bolsa
 

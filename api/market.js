@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   const q = req.query || {};
   const hist = q.hist === '1';
   let ids = q.ids ? String(q.ids).toUpperCase().split(',').map((s) => s.trim()).filter(Boolean) : CATALOGO.map((c) => c.id);
-  ids = [...new Set(ids)].filter((s) => VALID.test(s)).slice(0, 80);
+  ids = [...new Set(ids)].filter((s) => VALID.test(s)).slice(0, 160);
 
   const range = hist ? '1y' : '1mo';
   const [fxR, ...rs] = await pool(['PEN=X', ...ids.map((id) => POR_ID[id]?.y || id)], 10, (s) => chart(s, range, hist && s !== 'PEN=X'));
