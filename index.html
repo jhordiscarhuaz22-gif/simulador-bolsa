@@ -228,7 +228,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .quick a span{font-size:22px}
 .status.mk{gap:14px;flex-wrap:wrap}.status.mk>span{display:inline-flex;align-items:center;gap:6px}
 .closed{display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0 0}
-.chips.secs{flex-wrap:wrap;gap:6px;margin:0 0 8px}.chips.secs button{white-space:nowrap;min-height:34px;font-size:13px;padding:0 12px}.ranges.mini{margin:8px 0 0}.ranges.mini button{min-height:32px;font-size:13px}
+.chips.secs{flex-wrap:wrap;gap:6px;margin:0 0 8px}.chips.secs button{white-space:nowrap;min-height:34px;font-size:13px;padding:0 12px}.ranges.mini{margin:8px 0 0}.ranges.r5{grid-template-columns:repeat(5,1fr)}.ranges.mini button{min-height:32px;font-size:13px}
 .tools2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 .tools2 a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
 .tools2 a span{font-size:20px}
@@ -311,6 +311,10 @@ details.faq p{color:var(--soft);font-size:15px}
 .isteps{list-style:none;padding:0;margin:6px 0 12px;display:flex;flex-direction:column;gap:10px}
 .isteps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center}.isteps li>span{width:32px;height:32px;border-radius:10px;background:var(--hi);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--pink)}.isteps p{margin:0;font-size:15px}
 .kbd{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--hi);font-weight:700}
+.veil.intro{z-index:80}.veil.intro .sheet{max-height:92vh;overflow:auto}
+.inwarn{background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:14px;padding:12px;font-size:14px;margin-top:12px}
+.inlist{display:flex;flex-direction:column;gap:8px}.inlist>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}.inlist span{font-size:20px;line-height:1.2}.inlist p{margin:0;font-size:14px}
+.inrules{padding-left:18px;margin:0;font-size:14px}.inrules li{margin-bottom:6px}
 /* boot and auth */
 .center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -795,6 +799,32 @@ function serieCartera(){
  return {vals,labs,ctbs};
 }
 
+/* ---------- evolución de hoy (cada 5 minutos) ---------- */
+let intra=null,intraReq=null;
+function serieHoy(){
+ const hp=held(),key=hp.map(p=>p.tk).sort().join(',');
+ if(!intra||intra.key!==key||Date.now()-intra.t>120000){
+  if(!intraReq)intraReq=fetch('/api/intraday?ids='+encodeURIComponent(key)).then(r=>r.json()).then(j=>{intra={key,t:Date.now(),j}}).catch(()=>{intra={key,t:Date.now(),j:{fx:[],items:{}}}}).finally(()=>{intraReq=null;if((location.hash||'#inicio')==='#inicio'&&crange===1&&!order)render()});
+  return intra&&intra.key===key?build():null;
+ }
+ return build();
+ function build(){
+  const j=intra.j,cash=+cuenta.efectivo,fxs=j.fx||[];
+  const ts=[...new Set([...fxs.map(p=>p[0]),...Object.values(j.items||{}).flatMap(a=>a.map(p=>p[0]))])].sort((a,b)=>a-b);
+  const start=valor()-hoy();
+  if(ts.length<2)return {vals:[start,valor()],labs:['Ayer','Ahora'],tl:true};
+  const okIntra=(tk,s)=>{const a=(j.items||{})[tk]||[];return a.length&&Math.abs(a[a.length-1][1]/s.price-1)<.12?a:[]};
+  const idx={},last={};let fxv=fxs.length?fxs[0][1]:mkt.fx.now,fi=0;const vals=[start],labs=['Ayer'];
+  for(const t of ts){
+   while(fi<fxs.length&&fxs[fi][0]<=t)fxv=fxs[fi++][1];
+   let v=cash;for(const p of hp){const s=stock(p.tk),a=okIntra(p.tk,s);let k=idx[p.tk]||0;while(k<a.length&&a[k][0]<=t){last[p.tk]=a[k][1];k++}idx[p.tk]=k;v+=p.cantidad*(last[p.tk]??s.prev)*(s.cur==='USD'?fxv:1)}
+   vals.push(v);labs.push(dTime.format(new Date(t*1000)));
+  }
+  vals.push(valor());labs.push('Ahora');
+  return {vals,labs,tl:true};
+ }
+}
+
 /* ---------- chart ---------- */
 function drawMulti(svg){
  const {series,labs}=svg._multi;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
@@ -826,7 +856,7 @@ function drawChart(svg){
  for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${dark?'rgba(255,255,255,.10)':'var(--line)'}" ${noAxis?'stroke-dasharray="2 6"':''}/>${noAxis?'':`<text x="${W-2}" y="${y+4}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${fmt.format(v)}</text>`}`}
  let d=vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
  if(data.smooth&&vals.length>2){const P=vals.map((v,i)=>[X(i),Y(v)]);d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,t=.18;const c1=[p1[0]+(p2[0]-p0[0])*t,p1[1]+(p2[1]-p0[1])*t],c2=[p2[0]-(p3[0]-p1[0])*t,p2[1]-(p3[1]-p1[1])*t];c1[1]=Math.max(Math.min(c1[1],Math.max(p1[1],p2[1])),Math.min(p1[1],p2[1]));c2[1]=Math.max(Math.min(c2[1],Math.max(p1[1],p2[1])),Math.min(p1[1],p2[1]));d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}}
- if(data.base&&data.base>mn&&data.base<mx){const y=Y(data.base);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5"/><text x="${L+4}" y="${y-6}" fill="rgba(255,255,255,.6)" font-size="11" font-weight="600">Capital inicial</text>`}
+ if(data.base&&data.base>mn&&data.base<mx){const y=Y(data.base);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5"/><text x="${L+4}" y="${y-6}" fill="rgba(255,255,255,.6)" font-size="11" font-weight="600">${data.baseLabel||'Capital inicial'}</text>`}
  if(vol){const vm=Math.max(...vol)||1,vb=H-B,vh=Math.round(H*.14),bw=Math.max(1,w/vals.length*.7);vol.forEach((v,i)=>{const hgt=v/vm*vh;const up=ohlc?ohlc[i][1]>=ohlc[i][0]:i&&vals[i]>=vals[i-1];g+=`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(vb-hgt).toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" fill="${up?'var(--up)':'var(--dn)'}" opacity=".28"/>`})}
  if(sr){for(const z of sr){const y=Y(z.v);if(y<T||y>T+hh)continue;const sc=z.t==='s'?'#0a8a8a':'#c2417a';g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="${sc}" stroke-width="1.4" stroke-dasharray="2 4"/><text x="${L+4}" y="${z.t==='s'?y+14:y-6}" fill="${sc}" font-weight="700" font-size="11">${z.t==='s'?'Soporte':'Resistencia'} ${fmt.format(z.v)}</text>`}}
  if(ohlc){const bw=Math.max(1.5,Math.min(10,w/ohlc.length*.62));ohlc.forEach((o,i)=>{const [op,cl,hi,lo]=o,up=cl>=op,cc=up?'var(--up)':'var(--dn)',x=X(i);const y1=Y(Math.max(op,cl)),y2=Y(Math.min(op,cl));g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(hi).toFixed(1)}" y2="${Y(lo).toFixed(1)}" stroke="${cc}" stroke-width="1"/><rect x="${(x-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,y2-y1).toFixed(1)}" fill="${up?'var(--card)':cc}" stroke="${cc}" stroke-width="1.1"/>`})}
@@ -835,7 +865,8 @@ function drawChart(svg){
  if(ma20)g+=maPath(ma20,'#d97706');if(ma50)g+=maPath(ma50,'#7a4bc2');
  if(avg){const y=Y(avg);g+=`<line x1="${L}" x2="${L+w}" y1="${y}" y2="${y}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 5"/><text x="${L+4}" y="${y-7}" fill="#d97706" font-weight="600">Tu costo ${fmt.format(avg)}</text>`}
  if(!ohlc)g+=`<circle cx="${X(vals.length-1)}" cy="${Y(vals[vals.length-1])}" r="5" fill="${c}" stroke="${dark?'#0a4a2e':'var(--card)'}" stroke-width="2"/>`;
- g+=`<text x="${L}" y="${H-5}" fill="${dark?'#bfe6cf':'var(--soft)'}">${dShort.format(D(labs[0]))}</text><text x="${L+w}" y="${H-5}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${dShort.format(D(labs[labs.length-1]))}</text>`;
+ const lb=x=>data.tl?esc(x):dShort.format(D(x));
+ g+=`<text x="${L}" y="${H-5}" fill="${dark?'#bfe6cf':'var(--soft)'}">${lb(labs[0])}</text><text x="${L+w}" y="${H-5}" text-anchor="end" fill="${dark?'#bfe6cf':'var(--soft)'}">${lb(labs[labs.length-1])}</text>`;
  svg.innerHTML=g;
 }
 const ro=new ResizeObserver(es=>{for(const e of es)drawChart(e.target)});
@@ -1015,6 +1046,32 @@ function confetti(){
  const P=Array.from({length:140},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6}));
  let f=0;const tick=()=>{x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++f<110)requestAnimationFrame(tick);else c.remove()};tick();
 }
+// ---- Sesión: se cierra si sales de la app por más de 2 minutos
+const IDLE_MS=2*60*1000;
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const markFresh=()=>ss.set('ai-fresh','1'),clearFresh=()=>ss.del('ai-fresh');
+const touchSeen=()=>{if(user)ls.set('ai-last',String(Date.now()))};
+const isStale=()=>{const l=+ls.get('ai-last')||0;return l>0&&Date.now()-l>IDLE_MS};
+let idleOut=false;
+async function idleLogout(){idleOut=true;ls.del('ai-last');ss.del('ai-intro');await sb.auth.signOut()}
+setInterval(()=>{if(document.visibilityState==='visible')touchSeen()},15000);
+document.addEventListener('visibilitychange',()=>{if(!user||!sb)return;if(document.visibilityState==='hidden')touchSeen();else if(isStale())idleLogout();else touchSeen()});
+addEventListener('pagehide',touchSeen);
+// ---- Bienvenida con las reglas del simulador (cada vez que inicias sesión)
+function openIntro(){
+ const S=[['🏠','Inicio','Tu patrimonio, cuánto ganas hoy y en total, y lo que más se mueve en la bolsa.'],['📈','Mercado','Más de 120 acciones, ETF y bonos con precios reales. Toca una para ver su gráfico y comprar o vender.'],['💼','Cartera','Tus inversiones, tu evolución, tu historial y el calendario de dividendos.'],['🎓','Aprende','5 programas con lecciones, exámenes y certificado con tu nombre.'],['🎟️','Eventos','Conferencias, cursos y el calendario de feriados de la bolsa.'],['👤','Perfil','Tus datos, tu perfil de riesgo, logros y ajustes de tu cuenta.']];
+ $('sheetRoot').innerHTML=`<div class="veil intro" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="inT"><div class="grab"></div>
+  <div style="display:flex;gap:12px;align-items:center"><img src="/icon-192.png" alt="" width="52" height="52" style="border-radius:14px"><div><h2 id="inT" style="margin:0">Bienvenido a Aiora</h2><div class="soft small">Lee esto antes de empezar</div></div></div>
+  <div class="inwarn"><b>Es un simulador educativo.</b> Todo el dinero es ficticio: no ganas ni pierdes dinero real, no se compran acciones de verdad y nada de lo que ves es una recomendación de inversión.</div>
+  <h3 style="margin:12px 0 6px">Cómo se usa</h3>
+  <div class="inlist">${S.map(([i,t,d])=>`<div><span>${i}</span><p><b>${t}.</b> ${d}</p></div>`).join('')}</div>
+  <h3 style="margin:12px 0 6px">Reglas del simulador</h3>
+  <ul class="inrules"><li>Solo puedes comprar y vender en horario de bolsa: Lima de 9:00 a. m. a 4:00 p. m. y Wall Street de 9:30 a. m. a 4:00 p. m. (hora de Nueva York).</li><li>Los precios son reales, con unos 15 minutos de retraso. Cada operación cobra una comisión simulada de 0,5 % (mínimo S/ 5).</li><li>Por seguridad, si sales de la app por más de 2 minutos, tendrás que volver a iniciar sesión.</li></ul>
+  <p class="small soft" style="margin:10px 0">Al continuar aceptas los <a href="/terminos.html" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">Términos y la Política de privacidad</a>.</p>
+  <button type="button" class="pri" id="inOk">Acepto y empezar</button></div></div>`;
+ order={kind:'intro'};$('inOk').onclick=()=>{ss.set('ai-intro','1');closeSheet();window.scrollTo(0,0)};
+}
 // ---- Instalar como app (PWA)
 let installEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1116,7 +1173,7 @@ const screens={
    <div class="big num">${sol(v)}</div>
    <div class="chg"><span class="badge ${cls(pl)}">${pl>=0?'▲':'▼'} ${pct(pl/cuenta.capital)}</span><span class="${cls(pl)}">${sgn(pl)} en total</span><span class="${cls(d)}">${sgn(d)} hoy</span></div>
    <div class="fig"><svg data-chart="cartera" role="img" aria-label="Evolución del valor de tu cuenta"></svg></div>
-   <div class="ranges dark mini" role="group" aria-label="Periodo">${[[7,'1S'],[30,'1M'],[90,'3M'],[9999,'Todo']].map(([r,l])=>`<button type="button" data-crange="${r}" aria-pressed="${r===crange}">${l}</button>`).join('')}</div>
+   <div class="ranges dark mini r5" role="group" aria-label="Periodo">${[[1,'1D'],[7,'1S'],[30,'1M'],[90,'3M'],[9999,'Todo']].map(([r,l])=>`<button type="button" data-crange="${r}" aria-pressed="${r===crange}">${l}</button>`).join('')}</div>
    <div class="kpis">
     <div><small>Disponible</small><b class="num">${sol(cash)}</b></div>
     <div><small>Invertido</small><b class="num">${sol(inv)}</b></div>
@@ -1133,7 +1190,9 @@ const screens={
   <div class="list">${top.map(stockRow).join('')}</div>
   ${gan.length?`<div class="sec"><h2 style="margin:0">Las que más suben en EE. UU.</h2></div><div class="list">${gan.map(stockRow).join('')}</div>`:''}
 `,
-  after(){const s=document.querySelector('[data-chart=cartera]');const r=serieCartera();if(!r)return;let vals=r.vals,labs=r.labs;
+  after(){const s=document.querySelector('[data-chart=cartera]');
+   if(crange===1){const h=serieHoy();if(h)s._data={vals:h.vals,labs:h.labs,tl:true,dark:true,noAxis:true,smooth:true,base:h.vals[0],baseLabel:'Cierre de ayer'};return}
+   const r=serieCartera();if(!r)return;let vals=r.vals,labs=r.labs;
    if(crange<9999){const cut=limaDay(Date.now()-crange*864e5);let i=labs.findIndex(d=>d>=cut);if(i>0&&labs.length-i>=2){vals=vals.slice(i);labs=labs.slice(i)}}
    s._data={vals,labs,dark:true,noAxis:true,smooth:true,base:+cuenta.capital}}};
  },
@@ -1406,7 +1465,7 @@ const screens={
  },
  perfil(){
   const pf=cuenta.riesgo_perfil,full=[cuenta.nombre,cuenta.apellidos].filter(Boolean).join(' ')||user.email;
-  const filled=['nombre','apellidos','celular','ciudad','ocupacion','institucion','nacimiento','objetivo'].filter(k=>cuenta[k]).length;
+  const filled=['nombre','apellidos','ciudad','ocupacion','institucion','objetivo'].filter(k=>cuenta[k]).length;
   return {title:'Perfil',html:`
   <div class="phead">
    <div class="camb">${avatar(96)}<label for="fFoto" aria-label="Cambiar foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label><input id="fFoto" type="file" accept="image/*" hidden></div>
@@ -1428,7 +1487,7 @@ const screens={
    <span>Racha actual</span><span>🔥 ${racha()} ${racha()===1?'día':'días'}</span></div></div>
   <div class="list menu">
    <a href="#logros"><span class="mic">🏆</span><span><span class="t">Logros y certificados</span><span class="s">${logros().filter(x=>x.ok).length} de ${logros().length} insignias · ${PROGS.filter(p=>progStats(p).cert).length} certificados · 🔥 ${racha()} días</span></span><span class="soft">›</span></a>
-   <a href="#datos"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><span class="t">Mis datos personales</span><span class="s">${filled} de 8 datos completados</span></span><span class="soft">›</span></a>
+   <a href="#datos"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><span class="t">Mis datos personales</span><span class="s">${filled} de 6 datos completados</span></span><span class="soft">›</span></a>
    <a href="#riesgo"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-6"/></svg></span><span><span class="t">Test de perfil de riesgo</span><span class="s">${pf?'Tu perfil: '+esc(pf)+' · repetir test':'Descubre qué tipo de inversionista eres'}</span></span><span class="soft">›</span></a>
    <a href="#seguridad"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><span class="t">Seguridad y contraseña</span><span class="s">Cambiar tu contraseña</span></span><span class="soft">›</span></a>
    <a href="#ayuda"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h0"/></svg></span><span><span class="t">Ayuda y preguntas frecuentes</span><span class="s">Cómo funciona Aiora, horarios, comisiones</span></span><span class="soft">›</span></a>
@@ -1448,8 +1507,6 @@ const screens={
   return {title:'Mis datos',back:true,html:`<form class="card" id="fDatos" novalidate>
    <label for="dNombre">Nombres</label><input id="dNombre" maxlength="60" autocomplete="given-name" value="${v('nombre')}">
    <label for="dApe">Apellidos</label><input id="dApe" maxlength="80" autocomplete="family-name" value="${v('apellidos')}">
-   <label for="dNac">Fecha de nacimiento</label><input id="dNac" type="date" value="${v('nacimiento')}" max="${limaDay(Date.now())}">
-   <label for="dCel">Celular</label><input id="dCel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="9XX XXX XXX" value="${v('celular')}">
    <label for="dCiu">Ciudad o distrito</label><input id="dCiu" maxlength="60" autocomplete="address-level2" value="${v('ciudad')}">
    <label for="dOcu">Ocupación</label><select id="dOcu"><option value="">Elige una opción</option>${OC.map(o=>`<option ${cuenta.ocupacion===o?'selected':''}>${o}</option>`).join('')}</select>
    <label for="dIns">Universidad, instituto o empresa</label><input id="dIns" maxlength="80" value="${v('institucion')}">
@@ -1659,7 +1716,7 @@ function drawSheet(msg){
  $('oc').onclick=()=>submitOrder(orderQty());
 }
 function closeSheet(){$('sheetRoot').innerHTML='';order=null}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&order)closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&order&&order.kind!=='intro')closeSheet()});
 async function submitOrder(q){
  const s=stock(order.tk);
  if(!sesion(bolsaDe(s)).open)return drawSheet();
@@ -1774,9 +1831,8 @@ $('view').addEventListener('change',async e=>{
 $('view').addEventListener('submit',async e=>{
  e.preventDefault();
  if(e.target.id==='fDatos'){
-  const d={nombre:$('dNombre').value,apellidos:$('dApe').value,nacimiento:$('dNac').value,celular:$('dCel').value,ciudad:$('dCiu').value,ocupacion:$('dOcu').value,institucion:$('dIns').value,objetivo:$('dObj').value};
+  const d={nombre:$('dNombre').value,apellidos:$('dApe').value,nacimiento:'',celular:'',ciudad:$('dCiu').value,ocupacion:$('dOcu').value,institucion:$('dIns').value,objetivo:$('dObj').value};
   if(!d.nombre.trim()){$('dErr').textContent='Escribe tu nombre.';return}
-  if(d.celular&&!/^[+\d\s-]{6,20}$/.test(d.celular)){$('dErr').textContent='Revisa tu número de celular.';return}
   const r=await sb.rpc('actualizar_perfil',{p_datos:d});
   if(r.error){$('dErr').textContent=r.error.message;return}
   Object.assign(cuenta,r.data);toast('Datos guardados');location.hash='#perfil';
@@ -1824,14 +1880,14 @@ $('aForm').addEventListener('submit',async e=>{
  if(authMode==='signup'&&!$('aTerm').checked)return err('Para crear tu cuenta debes aceptar los Términos y la Política de privacidad.');
  $('aGo').disabled=true;
  try{
-  if(authMode==='login'){const r=await sb.auth.signInWithPassword({email:mail,password:pass});if(r.error)err(authMsg(r.error.message))}
-  else if(authMode==='signup'){const r=await sb.auth.signUp({email:mail,password:pass,options:{data:{nombre:name,acepto_terminos:new Date().toISOString()},emailRedirectTo:location.origin}});if(r.error)err(authMsg(r.error.message));else if(!r.data.session){$('aErr').className='ok';$('aErr').textContent='Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.'}}
+  if(authMode==='login'){markFresh();const r=await sb.auth.signInWithPassword({email:mail,password:pass});if(r.error){clearFresh();err(authMsg(r.error.message))}}
+  else if(authMode==='signup'){markFresh();const r=await sb.auth.signUp({email:mail,password:pass,options:{data:{nombre:name,acepto_terminos:new Date().toISOString()},emailRedirectTo:location.origin}});if(r.error)err(authMsg(r.error.message));else if(!r.data.session){$('aErr').className='ok';$('aErr').textContent='Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.'}}
   else{const r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin});if(r.error)err(authMsg(r.error.message));else{$('aErr').className='ok';$('aErr').textContent='Si el correo tiene cuenta, te llegará un enlace para cambiar tu contraseña.'}}
  }finally{$('aGo').disabled=false}
 });
 $('spOut').onclick=()=>sb.auth.signOut();
 $('spOk').onclick=async()=>{const r=await sb.auth.updateUser({data:{suspendida:null}});if(r.error){$('spErr').textContent='No se pudo reactivar: '+r.error.message;return}user=r.data.user;toast('¡Bienvenido de vuelta!');start()};
-$('cOk').onclick=async()=>{const r=await sb.rpc('aceptar_terminos');if(r.error){$('cErr').textContent='No se pudo guardar. Intenta de nuevo.';return}cuenta.acepto_terminos=new Date().toISOString();show('app');render()};
+$('cOk').onclick=async()=>{const r=await sb.rpc('aceptar_terminos');if(r.error){$('cErr').textContent='No se pudo guardar. Intenta de nuevo.';return}cuenta.acepto_terminos=new Date().toISOString();history.replaceState(null,'','#inicio');show('app');render();if(ss.get('ai-intro')!=='1')openIntro()};
 $('cOut').onclick=()=>sb.auth.signOut();
 $('npForm').addEventListener('submit',async e=>{
  e.preventDefault();const p=$('npPass').value;if(p.length<6){$('npErr').textContent='Mínimo 6 caracteres.';return}
@@ -1852,6 +1908,10 @@ async function start(){
  if(starting)return;starting=true;
  try{
   show('boot');$('boot').innerHTML='<div class="soft">Cargando tu cuenta…</div>';
+  const fresh=ss.get('ai-fresh')==='1';clearFresh();
+  if(!fresh&&isStale()){await idleLogout();return}
+  touchSeen();
+  if(fresh){ss.del('ai-intro');history.replaceState(null,'','#inicio');curView=null}
   if(user.user_metadata?.suspendida){show('suspended');if(!mkt)loadMarket().catch(()=>{});return}
   await Promise.all([mkt?null:loadMarket(),loadAccount()]);
   if(!cuenta.acepto_terminos){
@@ -1859,6 +1919,7 @@ async function start(){
    if(!cuenta.acepto_terminos){show('consent');return}
   }
   marcarDia();show('app');render();
+  if(ss.get('ai-intro')!=='1')openIntro();
  }catch(e){
   console.error(e);show('boot');
   $('boot').innerHTML=`<div style="text-align:center;max-width:360px"><p>No se pudo cargar la información.</p><p class="soft small">${esc(e.message||e)}</p><button type="button" onclick="location.reload()">Reintentar</button></div>`;
@@ -1873,7 +1934,8 @@ if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){
   if(ev==='PASSWORD_RECOVERY'){show('newpass');return}
   const u=session?.user||null;
   if(u&&(!user||user.id!==u.id)){user=u;cuenta=null;start()}
-  else if(!u){user=null;cuenta=null;pos=[];ops=[];prog=new Set();quizRun=null;setAuth('login');show('landing')}
+  else if(!u){user=null;cuenta=null;pos=[];ops=[];prog=new Set();quizRun=null;closeSheet();ss.del('ai-intro');ls.del('ai-last');history.replaceState(null,'','#inicio');curView=null;tabCartera='posiciones';setAuth('login');
+   if(idleOut){idleOut=false;show('auth');toast('Por seguridad cerramos tu sesión. Vuelve a iniciar sesión.')}else show('landing')}
  });
  setInterval(async()=>{if(user&&cuenta&&!order&&document.visibilityState==='visible'){try{await loadMarket();render()}catch(e){}}},60000);
 }
