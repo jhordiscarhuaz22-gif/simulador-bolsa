@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   ids = [...new Set(ids)].filter((s) => VALID.test(s)).slice(0, 160);
 
   const range = hist ? '1y' : '1mo';
-  const [fxR, ...rs] = await pool(['PEN=X', ...ids.map((id) => POR_ID[id]?.y || id)], 10, (s) => chart(s, range, hist && s !== 'PEN=X'));
+  const [fxR, ...rs] = await pool(['PEN=X', ...ids.map((id) => POR_ID[id]?.y || id)], 16, (s) => chart(s, range, hist && s !== 'PEN=X'));
 
   if (!fxR.ok) {
     res.setHeader('Cache-Control', 'no-store');

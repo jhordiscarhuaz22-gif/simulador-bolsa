@@ -305,6 +305,12 @@ details.faq summary{font-size:15.5px;padding:14px 0}
 details.faq p{color:var(--soft);font-size:15px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:12px 0 0}.chk input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none}
 .list.menu button.mi{width:100%;text-align:left}
+.instal{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;min-height:0;cursor:pointer}
+.instal b{display:block;font-size:15px}.instal small{display:block;color:var(--soft);font-size:13px;font-weight:500;margin-top:2px}
+.instal .ibtn{background:var(--pink);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}.instal .ok{color:var(--up);font-size:20px;font-weight:800}
+.isteps{list-style:none;padding:0;margin:6px 0 12px;display:flex;flex-direction:column;gap:10px}
+.isteps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center}.isteps li>span{width:32px;height:32px;border-radius:10px;background:var(--hi);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--pink)}.isteps p{margin:0;font-size:15px}
+.kbd{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--hi);font-weight:700}
 /* boot and auth */
 .center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -805,8 +811,8 @@ function drawChart(svg){
  if(svg._multi)return drawMulti(svg);
  const data=svg._data;if(!data)return;
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
- const {vals,labs,avg,dark,noAxis,ohlc,ma20,ma50,sr,vol}=data;
- let mn=Math.min(...vals),mx=Math.max(...vals);if(avg){mn=Math.min(mn,avg);mx=Math.max(mx,avg)}
+ const {vals,labs,dark,noAxis,ohlc,ma20,ma50,sr,vol}=data;let avg=data.avg;
+ let mn=Math.min(...vals),mx=Math.max(...vals);if(avg&&(avg<mn-(mx-mn)*.6||avg>mx+(mx-mn)*.6))avg=null;if(avg){mn=Math.min(mn,avg);mx=Math.max(mx,avg)}
  if(data.base&&Math.abs(data.base-vals[vals.length-1])/data.base<.25){mn=Math.min(mn,data.base);mx=Math.max(mx,data.base)}
  if(ohlc){mn=Math.min(mn,...ohlc.map(o=>o[3]));mx=Math.max(mx,...ohlc.map(o=>o[2]))}
  for(const m of [ma20,ma50])if(m)for(const v of m)if(v!=null){mn=Math.min(mn,v);mx=Math.max(mx,v)}
@@ -923,7 +929,7 @@ function evCard(e,i){
 }
 function descargarICS(i){
  const e=EVENTOS[i];if(!e||!e.f)return;const z=s=>s.replace(/-/g,'');const end=D(evFin(e));end.setUTCDate(end.getUTCDate()+1);
- const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Aurea Invest//ES','BEGIN:VEVENT','UID:aurea-'+i+'-'+z(e.f)+'@aurea','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+z(e.f),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replace(/-/g,''),'SUMMARY:'+e.t.replace(/[,;]/g,' '),'DESCRIPTION:'+(e.d+(e.url?' '+e.url:'')).replace(/[,;\n]/g,' '),e.lugar?'LOCATION:'+e.lugar.replace(/[,;]/g,' '):'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Aiora//ES','BEGIN:VEVENT','UID:aiora-'+i+'-'+z(e.f)+'@aiora','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+z(e.f),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replace(/-/g,''),'SUMMARY:'+e.t.replace(/[,;]/g,' '),'DESCRIPTION:'+(e.d+(e.url?' '+e.url:'')).replace(/[,;\n]/g,' '),e.lugar?'LOCATION:'+e.lugar.replace(/[,;]/g,' '):'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='evento.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
@@ -1008,6 +1014,26 @@ function confetti(){
  const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),cols=['#12a150','#f5c542','#2f6fb5','#d3343b','#7a4bc2','#7ef0b0'];
  const P=Array.from({length:140},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6}));
  let f=0;const tick=()=>{x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++f<110)requestAnimationFrame(tick);else c.remove()};tick();
+}
+// ---- Instalar como app (PWA)
+let installEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installEvt=null;toast('¡Aiora quedó instalada en tu celular!');if(typeof render==='function'&&cuenta)render()});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+async function instalar(){
+ if(standalone())return toast('Ya estás usando Aiora como app');
+ if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;if(r.outcome!=='accepted')toast('Puedes instalarla cuando quieras desde Perfil');return}
+ const ios=isIOS();
+ const steps=ios?[['1','Abre esta página en <b>Safari</b>.'],['2','Toca el botón <b>Compartir</b> <span class="kbd">⬆︎</span> en la barra de abajo.'],['3','Elige <b>Agregar a inicio</b> y toca <b>Agregar</b>.']]
+  :[['1','Abre esta página en <b>Chrome</b>.'],['2','Toca el menú <span class="kbd">⋮</span> arriba a la derecha.'],['3','Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.']];
+ $('sheetRoot').innerHTML=`<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="Instalar Aiora"><div class="grab"></div>
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><img src="/icon-192.png" alt="" width="52" height="52" style="border-radius:14px"><div><h2 style="margin:0">Instala Aiora</h2><div class="soft small">${ios?'En iPhone se instala desde Safari':'Se instala en segundos, gratis'}</div></div></div>
+  <ol class="isteps">${steps.map(([n,t])=>`<li><span>${n}</span><p>${t}</p></li>`).join('')}</ol>
+  <p class="soft small">Aparecerá el ícono del toro en tu pantalla de inicio y se abrirá a pantalla completa, como Trii o Hapi.</p>
+  <button type="button" class="pri" id="iOk">Entendido</button></div></div>`;
+ order={kind:'info'};$('iOk').onclick=closeSheet;$('veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
 }
 const LOGO_IMG=new Image();LOGO_IMG.src='/icon-512.png';
 const certCode=pid=>{let h=7;for(const ch of user.id+pid)h=(h*31+ch.charCodeAt(0))>>>0;return 'AI-'+pid.slice(0,3).toUpperCase()+'-'+h.toString(36).toUpperCase().slice(0,6)};
@@ -1410,7 +1436,7 @@ const screens={
    <a href="#comentarios"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><span class="t">Enviar comentarios</span><span class="s">Reporta un error o cuéntanos una idea</span></span><span class="soft">›</span></a>
    <a href="#reiniciar"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></span><span><span class="t">Empezar de nuevo</span><span class="s">Reiniciar tu cartera con otro capital</span></span><span class="soft">›</span></a>
   </div>
-  <div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="small"><b>Instálala en tu celular</b><br>Android: menú ⋮ → Agregar a pantalla principal. iPhone: Compartir → Agregar a inicio.</div></div></div>
+  <button type="button" class="card instal" id="pInst"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span><b>${standalone()?'Ya tienes Aiora instalada':'Instalar Aiora en tu celular'}</b><small>${standalone()?'La estás usando como app':'Ábrela como una app, desde tu pantalla de inicio'}</small></span>${standalone()?'<span class="ok">✓</span>':'<span class="ibtn">Instalar</span>'}</button>
   <div class="list menu"><a href="/terminos.html" target="_blank" rel="noopener"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></span><span><span class="t">Términos y privacidad</span><span class="s">Cómo usamos tus datos</span></span><span class="soft">›</span></a>
    <a href="#eliminar"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><span class="t">Suspender o eliminar mi cuenta</span><span class="s">Pausa tu cuenta o bórrala con tu contraseña</span></span><span class="soft">›</span></a></div>
   <div class="list menu"><button type="button" class="mi" id="pOut"><span class="mic" style="color:var(--dn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="t" style="color:var(--dn)">Cerrar sesión</span><span></span></button></div>
@@ -1683,6 +1709,7 @@ $('view').addEventListener('click',async e=>{
  if(t.dataset.evv){evView=t.dataset.evv;return render()}
  if(t.dataset.ics)return descargarICS(+t.dataset.ics);
  if(t.dataset.share)return compartir(t.dataset.share);
+ if(t.id==='pInst')return instalar();
  if(t.dataset.cert)return openCert(t.dataset.cert);
  if(t.dataset.qa!=null&&quizRun&&quizRun.ans==null){const k=+t.dataset.qa;quizRun.ans=k;if(k===quizRun.qs[quizRun.i].ok)quizRun.ok++;return render()}
  if(t.id==='qNext'){quizRun.i++;quizRun.ans=null;if(quizRun.i>=quizRun.qs.length){quizRun.done=true;saveQuiz()}return render()}
